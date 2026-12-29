@@ -69,6 +69,7 @@ mod fine;
 use qrcode_ai_gs1 as gs1; // the GS1 layer: its own crate, `qrcode-ai-gs1`
 mod input;
 mod ladder;
+mod laid;
 mod matrix;
 mod opened;
 pub mod options;
@@ -78,6 +79,8 @@ mod report;
 mod rescue;
 mod retail;
 mod score;
+#[cfg(feature = "engine-rxing")]
+mod slant;
 mod surface;
 mod transform;
 

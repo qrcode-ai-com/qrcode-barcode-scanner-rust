@@ -221,7 +221,7 @@ impl Area {
 /// The dark pixels of a line, one bit each: those under the middle grey of
 /// their block and the two beside it.
 #[derive(Default)]
-struct Line {
+pub(crate) struct Line {
     /// The middle grey of each block; 0, under which no pixel is, where
     /// there is no contrast.
     levels: Vec<u8>,
@@ -230,7 +230,7 @@ struct Line {
 }
 
 impl Line {
-    fn take(&mut self, pixels: &[u8]) {
+    pub(crate) fn take(&mut self, pixels: &[u8]) {
         let ends: Vec<(u8, u8)> = pixels
             .chunks(BLOCK)
             .map(|block| {
@@ -273,7 +273,7 @@ impl Line {
 
     /// The pixels where the line turns from light to dark and back, in order,
     /// starting from light.
-    fn turns(&self) -> impl Iterator<Item = usize> + '_ {
+    pub(crate) fn turns(&self) -> impl Iterator<Item = usize> + '_ {
         let mut before = 0u64;
         self.dark
             .iter()

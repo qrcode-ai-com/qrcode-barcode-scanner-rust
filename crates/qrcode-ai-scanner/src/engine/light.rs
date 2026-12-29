@@ -36,9 +36,12 @@
 //! ([`FOREIGN`]): the bars of a longer symbol, or of a `DataBar`, can give
 //! eight digits with a right check digit, and every row of it gives them. So
 //! are the four when they were read without a quiet zone, with less left to
-//! explain ([`CROPPED`]).
+//! explain ([`CROPPED`]), and every number read along bars that were looked for on
+//! a slant: a reader that crosses the bars of a small symbol there can give
+//! another number than the one drawn. On a round product the middle of such a row
+//! lies some modules from where its ends put it, and is looked for ([`BENT`]).
 //!
-//! The characters of a Code 128 are asked the same question ([`code128`]).
+//! The characters of a Code 128 are asked the same questions ([`code128`]).
 
 mod code128;
 
@@ -91,7 +94,15 @@ const FOREIGN: f64 = 0.3;
 /// 72,000 drawn pictures of symbols cut anywhere, 41 numbers of no symbol were
 /// read with added light, and none under this limit; on 21,600 of whole symbols
 /// cropped to their bars, it cost no read.
+///
+/// And for a number read along bars laid from their slant. Of 5,181 right ones, on
+/// drawn pages, 17 leave more; the wrong ones, from 0.12 on.
 const CROPPED: f64 = 0.1;
+
+/// How far the middle of a symbol laid from its slant is looked for on each side
+/// of where its ends put it, in modules. Measured on 104 photographs of packs, each
+/// turned four ways: the furthest one lies five from there.
+const BENT: i32 = 6;
 
 /// The light and dark modules of the digits 0 to 9 left of the middle guard,
 /// odd parity (set A), the first module on the high bit. Set C is their
@@ -503,6 +514,26 @@ impl Model {
         }
         (least, best)
     }
+
+    /// [`Self::settle`] on a row laid along the bars of a symbol that may be
+    /// round: where its ends put the modules, or, when more than [`CROPPED`] of the
+    /// light is left there, from the place of its middle that leaves least.
+    fn settle_bent(&self, row: &Row) -> (f64, Shift) {
+        let everywhere = |_: usize| true;
+        let modules = self.basis[0].len();
+        let even = self.settle(row, Shift::default(), &everywhere);
+        if even.0 <= CROPPED * varies(&row.light(modules, even.1)) {
+            return even;
+        }
+        let (_, middle) = (-BENT..=BENT)
+            .map(|middle| [0.0, 0.0, f64::from(middle), 0.0])
+            .map(|shift| (self.left(&row.light(modules, shift), everywhere), shift))
+            .fold((f64::INFINITY, even.1), |best, next| {
+                if next.0 < best.0 { next } else { best }
+            });
+        let bent = self.settle(row, middle, &everywhere);
+        if bent.0 < even.0 { bent } else { even }
+    }
 }
 
 fn dot(a: &[f64], b: &[f64]) -> f64 {
@@ -586,28 +617,39 @@ fn says_a_number(
     })
 }
 
+/// Where a number was read.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Setting {
+    /// Between its quiet zones.
+    Quiet,
+    /// Without one of them.
+    Bare,
+    /// Along bars that were looked for on a slant.
+    Laid,
+}
+
 /// The most of its variation that the row of a read of `symbology` may leave
-/// unexplained, `bare` when it lacks a quiet zone ([`CROPPED`]); `None` when it
-/// is not asked.
-pub(crate) fn most_unexplained(symbology: Symbology, bare: bool) -> Option<f64> {
-    if bare {
-        return Some(CROPPED);
+/// unexplained; `None` when it is not asked.
+fn most_unexplained(symbology: Symbology, setting: Setting) -> Option<f64> {
+    match setting {
+        Setting::Bare | Setting::Laid => Some(CROPPED),
+        Setting::Quiet => matches!(symbology, Symbology::Ean8 | Symbology::UpcE).then_some(FOREIGN),
     }
-    matches!(symbology, Symbology::Ean8 | Symbology::UpcE).then_some(FOREIGN)
 }
 
 /// Whether the light of the row that read `number` clearly says another one,
-/// or none, when it leaves more than `most` of its variation unexplained
-/// ([`most_unexplained`]). `pixels` are those of the row in the direction it
-/// was read, `ends` the middles of its two guards. `false` for a
-/// number of no known layout, or a symbol under half a pixel a module: the row
-/// then says nothing of it.
+/// or, asked in its `setting` whether it holds one at all, leaves more of its
+/// variation unexplained than it may ([`most_unexplained`]).
+/// `pixels` are those of the row in the direction it was read, `ends` the
+/// middles of its two guards.
+/// `false` for a number of no known layout, or a symbol under half a pixel a
+/// module: the row then says nothing of it.
 pub(crate) fn says_another_number(
     symbology: Symbology,
     number: &[u8],
     pixels: &[u8],
     ends: (f32, f32),
-    most: Option<f64>,
+    setting: Option<Setting>,
 ) -> bool {
     let Some((layout, own)) = drawn_digits(symbology, number) else {
         return false;
@@ -619,12 +661,17 @@ pub(crate) fn says_another_number(
     let everywhere = |_: usize| true;
     let modules = layout.drawn(&own);
     let model = Model::of(&modules, everywhere);
-    let (left, shift) = model.settle(&row, [0.0; 4], &everywhere);
+    let (left, shift) = if setting == Some(Setting::Laid) {
+        model.settle_bent(&row)
+    } else {
+        model.settle(&row, [0.0; 4], &everywhere)
+    };
     let light = row.light(layout.modules, shift);
     let varies = varies(&light);
     if left <= SETTLED * varies {
         return false;
     }
+    let most = setting.and_then(|setting| most_unexplained(symbology, setting));
     if most.is_some_and(|most| left > most * varies) {
         return true;
     }
@@ -754,10 +801,85 @@ mod tests {
         pixels
     }
 
-    /// Whether the row refuses `number`.
-    fn refuses(symbology: Symbology, number: &str, (pixels, start, end): &Drawn) -> bool {
-        let most = most_unexplained(symbology, false);
-        says_another_number(symbology, number.as_bytes(), pixels, (*start, *end), most)
+    /// Whether the row refuses `number`, read between its quiet zones.
+    fn refuses(symbology: Symbology, number: &str, row: &Drawn) -> bool {
+        refuses_in(Setting::Quiet, symbology, number, row)
+    }
+
+    /// Whether the row refuses `number`, read in `setting`.
+    fn refuses_in(
+        setting: Setting,
+        symbology: Symbology,
+        number: &str,
+        (pixels, start, end): &Drawn,
+    ) -> bool {
+        let (number, ends) = (number.as_bytes(), (*start, *end));
+        says_another_number(symbology, number, pixels, ends, Some(setting))
+    }
+
+    /// The row across a round product: the middle of its symbol lies `by` modules
+    /// further along than the middle between its ends.
+    pub(super) fn bent((pixels, start, end): &Drawn, by: f64) -> Drawn {
+        let (from, to) = (f64::from(*start), f64::from(*end));
+        #[expect(
+            clippy::cast_possible_truncation,
+            clippy::cast_precision_loss,
+            clippy::cast_sign_loss,
+            reason = "a place of the drawn row"
+        )]
+        let at = |x: usize| {
+            // where the pixel lay before: the bend, which goes on past the two
+            // ends, moves less than a pixel for each
+            let mut lay = x as f64;
+            for _ in 0..40 {
+                let t = (lay - from) / (to - from);
+                let bend = by * 2.5 * 4.0 * t * (1.0 - t);
+                lay = (x as f64 - bend).clamp(0.0, (pixels.len() - 1) as f64);
+            }
+            let (left, part) = (lay as usize, lay.fract());
+            let next = (left + 1).min(pixels.len() - 1);
+            let light = f64::from(pixels[left]) * (1.0 - part) + f64::from(pixels[next]) * part;
+            light.round() as u8
+        };
+        ((0..pixels.len()).map(at).collect(), *start, *end)
+    }
+
+    /// A row that holds no number, for its check digit is another one, and a number
+    /// that differs from it by three digits or four.
+    const UNLIKE: [(Symbology, &str, &str); 3] = [
+        (Symbology::UpcA, "502759425613", "502759421810"),
+        (Symbology::Ean13, "9506002114948", "9506002774943"),
+        (Symbology::Ean13, "4006381333932", "4006391333938"),
+    ];
+
+    #[test]
+    fn a_number_read_along_laid_bars_explains_their_light() {
+        for (symbology, drawn, read) in UNLIKE {
+            let row = row(symbology, drawn, 0.0);
+            // between its quiet zones it is refused for another number alone
+            assert!(!refuses(symbology, read, &row), "{read}");
+            assert!(
+                !refuses_in(Setting::Laid, symbology, drawn, &row),
+                "{drawn}"
+            );
+            assert!(refuses_in(Setting::Laid, symbology, read, &row), "{read}");
+        }
+    }
+
+    #[test]
+    fn the_middle_of_a_round_symbol_is_looked_for_along_laid_bars() {
+        for (symbology, drawn, read) in UNLIKE {
+            for by in [-5.0, -3.0, 3.0, 5.0] {
+                let row = bent(&row(symbology, drawn, 0.0), by);
+                let refuses = |number| refuses_in(Setting::Laid, symbology, number, &row);
+                assert!(!refuses(drawn), "{drawn} {by}");
+                // more places to lie in make no other number agree
+                assert!(refuses(read), "{read} {by}");
+            }
+            // further than any was seen
+            let row = bent(&row(symbology, drawn, 0.0), 9.0);
+            assert!(refuses_in(Setting::Laid, symbology, drawn, &row));
+        }
     }
 
     #[test]

@@ -150,10 +150,23 @@ pub(super) fn read<B: Binarizer>(
             return Ok(result);
         }
     }
-    refused
-        .best
-        .map(|(result, _)| result)
-        .ok_or(Exceptions::NOT_FOUND)
+    refused.answer()
+}
+
+/// [`read`] of an image laid along its bars, whose edges are not the picture's:
+/// its rows cross them, and its columns cross none.
+pub(super) fn read_laid<B: Binarizer>(
+    view: &mut View<'_, B>,
+    hints: &DecodeHints,
+    keep: &dyn Fn(&RXingResult) -> Word,
+    left: &Cell<usize>,
+) -> Result<RXingResult> {
+    let mut refused = Refused { best: None, left };
+    let every = (hints, false);
+    match rows(view.image(), every, &mut refused, &|result| result, keep) {
+        Some(result) => Ok(result),
+        None => refused.answer(),
+    }
 }
 
 /// The reads refused so far.
@@ -171,6 +184,13 @@ impl Refused<'_> {
         if before.is_none() || word == Word::Held && before == Some(Word::Refused) {
             self.best = Some((result, word));
         }
+    }
+
+    /// The one that comes back when none was kept.
+    fn answer(self) -> Result<RXingResult> {
+        self.best
+            .map(|(result, _)| result)
+            .ok_or(Exceptions::NOT_FOUND)
     }
 
     /// Whether the pass has made as many of them as end its rows.

@@ -17,10 +17,10 @@ ImageInput (Encoded | Rgba8 | Luma8)
     background BEFORE anything else (auto = the design's intended
     placement; opaque inputs untouched, bit for bit)
   → BT.601 luma · cap to max_engine_side (2048): the readers see no larger
-    image, but for the parts that the last look below bounds
+    image, but for the parts that two looks below bound
   S1 pyramid    ≤512px downscale — cheapest, often best on artistic
   S2 direct     full-resolution luma, and once more around the QR codes
-                already read (full and fast)
+                already read (full and fast), then the barcodes on a slant
   S3 enhance    otsu · invert · contrast stretch · R/G/B channels
   S4 deep       15 rungs: 12 contrast boosts + 3 morphological closes,
                 then a size × stretch × binarization grid
@@ -69,6 +69,19 @@ at the full size for the corner patterns of a QR code or the bars of a
 barcode beside them. Where one of these shows, the full size is read once, for
 every kind of code. Where none does, the scan ends there, and a barcode alone
 does not pay for that read.
+
+A barcode is read along the rows and the columns of the picture. Turn it far
+enough and none of them crosses all of its bars, the sooner the lower the bars
+are. When the first two stages read nothing, every profile therefore looks for
+bars laid on a slant, takes the direction from the bars themselves, and reads
+them along it. `full` and `fast` do so beside the codes they have read too;
+`frame` leaves that to the next picture. A place that looks like stripes or
+blinds is not read, and a number that does not agree with the light of its bars
+is refused. The position of the code is the one in your picture. An ITF carries
+no check digit, so one on a slant is given only when the line crosses all of its
+bars and a second size of the place gives the same number. This holds for EAN,
+UPC, Code 128, Code 39, Code 93, Codabar, ITF and Telepen, with dark bars on a
+light ground. The parts it reads hold 1,048,576 pixels between them at most.
 
 The small copy is read after the stages, and only by a scan that found no QR
 code or other matrix code. A picture that a stage reads keeps its report, its score

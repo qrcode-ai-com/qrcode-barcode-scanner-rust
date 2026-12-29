@@ -577,6 +577,11 @@ pub(crate) enum FormatFilter {
     /// The symbologies the caller asked for (`ScanConfig::formats`), or the
     /// part of them a stage reads: never empty.
     Set(Formats),
+    /// The linear symbologies of a part laid along its bars (`Ladder`'s look on a
+    /// slant), dark on a light ground: its rows are read as they are, for its
+    /// columns run along the bars and no light bars come to it.
+    #[cfg(feature = "engine-rxing")]
+    Laid(Formats),
 }
 
 /// A set of symbologies: what a scan restricted with `ScanConfig::formats`
@@ -612,6 +617,12 @@ impl Formats {
     /// Its QR-family members.
     pub(crate) fn qr_family(self) -> Self {
         Self(self.0 & Self::of(&Self::QR_FAMILY).0)
+    }
+
+    /// The members it shares with `other`.
+    #[cfg(feature = "engine-rxing")]
+    pub(crate) fn both(self, other: Self) -> Self {
+        Self(self.0 & other.0)
     }
 
     /// Its members outside the QR family.

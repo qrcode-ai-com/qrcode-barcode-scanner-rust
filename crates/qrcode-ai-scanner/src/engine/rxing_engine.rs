@@ -166,7 +166,10 @@ pub(super) fn decode(
     expanded_pass: bool,
     reach: &Reach<'_>,
 ) -> Vec<RawDetection> {
-    let judge = super::scan_line::Judge::of(luma);
+    let mut judge = super::scan_line::Judge::of(luma);
+    if matches!(filter, super::FormatFilter::Laid(_)) {
+        judge = judge.of_laid_bars();
+    }
     let reads = decode_until(
         luma,
         filter,
@@ -340,8 +343,9 @@ fn decode_until(
         super::FormatFilter::Only(symbology) => {
             Some(formats_for(symbology)).filter(|set| !set.is_empty())
         }
-        super::FormatFilter::Set(set) => Some(formats_of(set)),
+        super::FormatFilter::Set(set) | super::FormatFilter::Laid(set) => Some(formats_of(set)),
     };
+    let laid = matches!(filter, super::FormatFilter::Laid(_));
     // the dispatcher of the general pass runs the zxing-cpp port for QR Code
     // or Micro QR only: a set with rMQR and neither of them reads rMQR in
     // the pass of its own (`decode_rmqr`), after the general one
@@ -369,7 +373,8 @@ fn decode_until(
             _ => false,
         };
     // TryHarder defaults on in the helper; inverted symbols are real in the
-    // artistic corpus — always on (a config knob nobody turns is debt).
+    // artistic corpus — always on (a config knob nobody turns is debt), but
+    // for a part whose bars are known to be dark.
     // `AssumeGs1`: rxing 0.9.4's Code 128 reader (the only reader that reads
     // it) then transmits an FNC1 after the data as GS (0x1D) instead of
     // dropping it, which GS1-128 needs; `non_qr` takes off what it adds
@@ -377,7 +382,7 @@ fn decode_until(
     // pass that can read Code 128 is built here: probes and score cells read
     // the same bytes as the walk.
     let mut hints = rxing::DecodeHints {
-        AlsoInverted: Some(true),
+        AlsoInverted: Some(!laid),
         AssumeGs1: Some(true),
         PossibleFormats: possible,
         ..Default::default()
@@ -389,7 +394,11 @@ fn decode_until(
     };
     let mut view = View::of(&mut image);
     let mut results = if general {
-        decode_all(luma, &mut view, &mut hints, &stop, &keep, reach).unwrap_or_default()
+        let mut reader = super::multi_reader::FormatReader::keeping(&keep).within(reach);
+        if laid {
+            reader = reader.of_laid_bars();
+        }
+        decode_by(&mut reader, luma, &mut view, &mut hints, &stop, reach).unwrap_or_default()
     } else {
         Vec::new()
     };
@@ -432,6 +441,22 @@ fn bitmap(luma: &LumaImage) -> rxing::common::Result<Bitmap<'_>> {
 /// scanner's multiple reader runs it — the format dispatch in one fixed
 /// order, every point in the image's frame, physically distinct copies of
 /// one content kept (`multi_reader`).
+fn decode_by<B: rxing::Binarizer>(
+    reader: &mut super::multi_reader::FormatReader<'_>,
+    luma: &LumaImage,
+    view: &mut View<'_, B>,
+    hints: &mut rxing::DecodeHints,
+    stop: &dyn Fn(&rxing::RXingResult) -> bool,
+    reach: &Reach<'_>,
+) -> rxing::common::Result<Vec<rxing::RXingResult>> {
+    hints.TryHarder = hints.TryHarder.or(Some(true));
+    let reads = super::multi_reader::decode_view(reader, view, hints, luma, stop, reach);
+    reach.count(reader.panics());
+    reads
+}
+
+/// [`decode_by`] the reader whose linear rows go on past what `keep` refuses.
+#[cfg(test)]
 fn decode_all<B: rxing::Binarizer>(
     luma: &LumaImage,
     view: &mut View<'_, B>,
@@ -440,11 +465,8 @@ fn decode_all<B: rxing::Binarizer>(
     keep: &dyn Fn(&rxing::RXingResult) -> Word,
     reach: &Reach<'_>,
 ) -> rxing::common::Result<Vec<rxing::RXingResult>> {
-    hints.TryHarder = hints.TryHarder.or(Some(true));
     let mut reader = super::multi_reader::FormatReader::keeping(keep).within(reach);
-    let reads = super::multi_reader::decode_view(&mut reader, view, hints, luma, stop, reach);
-    reach.count(reader.panics());
-    reads
+    decode_by(&mut reader, luma, view, hints, stop, reach)
 }
 
 fn decode_expanded<B: rxing::Binarizer>(
@@ -3271,6 +3293,36 @@ mod tests {
                 found.iter().any(|d| d.symbology == symbology),
                 "{rel}: {found:?}"
             );
+        }
+    }
+
+    #[test]
+    fn a_part_laid_along_its_bars_is_read_by_its_rows_and_for_dark_bars() {
+        // what is laid so has its bars upright and light around them: neither its
+        // columns nor its opposite are read again, which a whole image needs
+        let sheet = fixture("symbology/ean13.png");
+        let (width, height) = (sheet.width(), sheet.height());
+        let turned = (0..width).flat_map(|x| {
+            let pixel = |y: u32| sheet.data()[(y * width + x) as usize];
+            (0..height).map(pixel).collect::<Vec<_>>()
+        });
+        let turned = LumaImage::new(turned.collect(), height, width);
+        let set = crate::engine::Formats::of(&[Symbology::Ean13]);
+        let own = &decode(&sheet, FormatFilter::Set(set))[0];
+        for (image, laid) in [
+            (&sheet, true),
+            (&turned, false),
+            (&crate::transform::invert(&sheet), false),
+        ] {
+            for (filter, is_read) in [
+                (FormatFilter::Set(set), true),
+                (FormatFilter::Laid(set), laid),
+            ] {
+                let read = decode(image, filter);
+                let read: Vec<_> = read.iter().map(|read| &read.raw).collect();
+                let want = is_read.then_some(&own.raw);
+                assert_eq!(read, Vec::from_iter(want), "{filter:?}");
+            }
         }
     }
 

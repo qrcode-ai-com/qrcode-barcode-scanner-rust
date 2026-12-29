@@ -115,11 +115,10 @@ impl Footprint {
         self
     }
 
-    /// The footprint `x` pixels to the right and `y` pixels down.
-    pub(crate) fn moved(mut self, (x, y): (f32, f32)) -> Self {
+    /// The footprint with each of its points where `map` puts it.
+    pub(crate) fn mapped(mut self, map: impl Fn(Point) -> Point) -> Self {
         for p in &mut self.points {
-            p.x += x;
-            p.y += y;
+            *p = map(*p);
         }
         self
     }
@@ -694,6 +693,19 @@ pub(crate) fn compare_linear(
     same_linear(luma, a, b)
 }
 
+/// Whether the line `a` lies across `b` on a slant and over less than two thirds
+/// of it. Two printed symbols do not lie on each other: what stands there is the
+/// one that the longer line crosses from end to end.
+pub(crate) fn crosses_a_longer(a: [Point; 2], b: [Point; 2]) -> bool {
+    let lines = Lines::of(a, b);
+    lines.crossing && lines.slanted() && 3.0 * lines.lengths.0 * lines.cos < 2.0 * lines.lengths.1
+}
+
+/// How far from the end of a line another one of the same bars can end, seen
+/// along them, as a part of its length: a row that leaves the last bars of an ITF
+/// of six digits by their side is told to end six modules of fifty-four early.
+const SAME_END: f64 = 0.15;
+
 /// Scan lines sampled between two linear footprints.
 const MAX_BRIDGE_LINES: usize = 48;
 /// Pixels either side of a footprint's line searched for its own pattern.
@@ -718,6 +730,9 @@ struct Lines {
     offset: f64,
     /// Each line has an endpoint strictly on either side of the other.
     crossing: bool,
+    /// Where the two can be a row and a line along the bars of one turned symbol
+    /// ([`Lines::of`]): the ends of the second, each beside that of the first.
+    turned: Option<[Point; 2]>,
 }
 
 impl Lines {
@@ -743,26 +758,49 @@ impl Lines {
                 - f64::from(s[1].y - s[0].y) * f64::from(p.x - s[0].x)
         };
         let crossing = side(a, b[0]) * side(a, b[1]) < 0.0 && side(b, a[0]) * side(b, a[1]) < 0.0;
+        let cos = if lb > 0.0 {
+            (unit.0 * bx + unit.1 * by).abs() / lb
+        } else {
+            1.0
+        };
+        // both cross every bar of one symbol: seen along its bars, which one of
+        // them runs square to, they end at the same place, [`SAME_END`] of its
+        // length more or less. Two rows, two columns and a row and a column are no
+        // such pair
+        let meets = |from: f64, to: f64, length: f64| {
+            let near = SAME_END * length;
+            from.min(to).abs() <= near && (from.max(to) - length).abs() <= near
+        };
+        let on_b = |p: Point| {
+            ((f64::from(p.x) - f64::from(b[0].x)) * bx + (f64::from(p.y) - f64::from(b[0].y)) * by)
+                / lb
+        };
+        let turned = (is_slanted(cos) && (meets(b0, b1, la) || meets(on_b(a[0]), on_b(a[1]), lb)))
+            .then(|| if b0 <= b1 { b } else { [b[1], b[0]] });
         Self {
             origin,
             unit,
             lengths: (la, lb),
-            cos: if lb > 0.0 {
-                (unit.0 * bx + unit.1 * by).abs() / lb
-            } else {
-                1.0
-            },
+            cos,
             start,
             overlap: end - start,
             offset: f64::midpoint(across(b[0]), across(b[1])),
             crossing,
+            turned,
         }
     }
 
+    /// Whether one of them runs along the rows of the picture and the other on a
+    /// slant.
+    fn slanted(&self) -> bool {
+        is_slanted(self.cos)
+    }
+
     /// What the geometry alone decides: lines that cross are one symbol
-    /// (two printed copies cannot overlap); lines more than 20° apart, or
-    /// sharing less than half the shorter one's stretch, are two; lines at
-    /// most 1.5 px apart are one.
+    /// (two printed copies cannot overlap); a row and a line along the bars of
+    /// what can be one turned symbol are asked of the pixels; other lines more
+    /// than 20° apart, or sharing less than half the shorter one's stretch, are
+    /// two; lines at most 1.5 px apart are one.
     fn decided(&self) -> Option<Verdict> {
         let (la, lb) = self.lengths;
         if la < 1.0 || lb < 1.0 {
@@ -771,11 +809,20 @@ impl Lines {
         if self.crossing {
             return Some(Verdict::Same);
         }
+        if self.turned.is_some() && self.overlap > 0.0 {
+            return None;
+        }
         if self.cos < 20.0_f64.to_radians().cos() || self.overlap < 0.5 * la.min(lb) {
             return Some(Verdict::Different);
         }
         (self.offset.abs() <= 1.5).then_some(Verdict::Same)
     }
+}
+
+/// Whether an angle, by its cosine, is not that of two rows, of two columns or
+/// of a row and a column: two degrees from each.
+fn is_slanted(cos: f64) -> bool {
+    cos < 2.0_f64.to_radians().cos() && cos > 88.0_f64.to_radians().cos()
 }
 
 /// Whether two scan-line footprints of one linear content (each its two
@@ -794,17 +841,97 @@ pub(crate) fn same_linear(luma: &LumaImage, a: [Point; 2], b: [Point; 2]) -> Ver
     lines.decided().unwrap_or_else(|| lines.bridged(luma))
 }
 
+/// The darkest and the lightest of some pixels.
+fn range(values: &[u8]) -> (u8, u8) {
+    values
+        .iter()
+        .fold((u8::MAX, u8::MIN), |(lo, hi), &v| (lo.min(v), hi.max(v)))
+}
+
+/// How often a line of pixels crosses `threshold`.
+fn crossings(values: &[u8], threshold: u16) -> usize {
+    values
+        .windows(2)
+        .filter(|w| (u16::from(w[0]) < threshold) != (u16::from(w[1]) < threshold))
+        .count()
+}
+
+/// How often a line of pixels crosses its own middle, none under 32 levels, and
+/// how many levels it has.
+fn bars_of(values: &[u8]) -> (usize, u8) {
+    let (lo, hi) = range(values);
+    let bars = match hi.saturating_sub(lo) {
+        0..32 => 0,
+        _ => crossings(values, u16::midpoint(u16::from(lo), u16::from(hi))),
+    };
+    (bars, hi.saturating_sub(lo))
+}
+
 impl Lines {
-    /// What the pixels between two parallel lines say ([`same_linear`]).
-    fn bridged(self, luma: &LumaImage) -> Verdict {
-        let Lines {
-            origin,
-            unit: (ux, uy),
-            start,
-            overlap,
-            offset,
-            ..
-        } = self;
+    /// `samples` pixels of `luma` along the line `at` pixels across from the
+    /// first one, over the stretch they share. Where the second lies on a slant,
+    /// both cross the bars from the first to the last, and so does each line from
+    /// the ends of one to those of the other, part of the way.
+    fn line(&self, luma: &LumaImage, samples: usize, at: f64) -> Option<Vec<u8>> {
+        let (ux, uy) = self.unit;
+        let between = |a: (f64, f64), b: (f64, f64), part: f64| {
+            (a.0 + (b.0 - a.0) * part, a.1 + (b.1 - a.1) * part)
+        };
+        let along = |s: f64| (self.origin.0 + ux * s, self.origin.1 + uy * s);
+        let (from, to, across) = match self.turned {
+            None => (along(self.start), along(self.start + self.overlap), at),
+            Some(other) => {
+                // past the two lines, beside the nearer one; two that meet have
+                // nothing between them
+                let part = at / self.offset;
+                let part = if part.is_finite() {
+                    part.clamp(0.0, 1.0)
+                } else {
+                    0.0
+                };
+                let [from, to] = other.map(|p| (f64::from(p.x), f64::from(p.y)));
+                (
+                    between(along(0.0), from, part),
+                    between(along(self.lengths.0), to, part),
+                    at - self.offset * part,
+                )
+            }
+        };
+        (0..samples)
+            .map(|j| {
+                #[expect(clippy::cast_precision_loss, reason = "at most 192 samples")]
+                let (x, y) = between(from, to, (j as f64 + 0.5) / samples as f64);
+                pixel(luma, x - uy * across, y + ux * across)
+            })
+            .collect()
+    }
+
+    /// The pattern of the footprint whose line is the one at `at`
+    /// ([`Lines::line`]): that line, or the one within [`REFERENCE_BAND`] pixels
+    /// of it that crosses the most bars (its own contrast) — a line read on a
+    /// coarser plane, mapped to the source, can sit on the edge row of its symbol,
+    /// outside its bars. The noise beside the bars can cross more than they do: a
+    /// line of twice its contrast that crosses a third as many is the pattern.
+    fn pattern(&self, luma: &LumaImage, samples: usize, at: f64) -> Option<Vec<u8>> {
+        // 0, -1, +1, -2, +2, …: the line itself wins a tie
+        let band: Vec<_> = (0..=2 * REFERENCE_BAND)
+            .map(|step| (step + 1) / 2 * if step % 2 == 0 { 1 } else { -1 })
+            .filter_map(|d| self.line(luma, samples, at + f64::from(d)))
+            .map(|values| (bars_of(&values), values))
+            .collect();
+        let most = |bars: usize, contrast: u8| {
+            band.iter()
+                .filter(|((own, levels), _)| own * 3 >= bars && *levels >= contrast)
+                .reduce(|best, next| if next.0.0 > best.0.0 { next } else { best })
+        };
+        let ((bars, contrast), values) = most(0, 0)?;
+        let darker = most(*bars, contrast.saturating_mul(2).max(32));
+        Some(darker.map_or(values, |(_, values)| values).clone())
+    }
+
+    /// What the pixels between two lines say ([`same_linear`]).
+    fn bridged(&self, luma: &LumaImage) -> Verdict {
+        let (overlap, offset) = (self.overlap, self.offset);
         #[expect(
             clippy::cast_possible_truncation,
             clippy::cast_sign_loss,
@@ -817,58 +944,8 @@ impl Lines {
             reason = "positive offset bounded by Limits::max_dimension"
         )]
         let lines = (offset.abs().floor() as usize).clamp(1, MAX_BRIDGE_LINES);
-        // one line of samples at `across` from the first footprint's line
-        let line = |at: f64| -> Option<Vec<u8>> {
-            (0..samples)
-                .map(|j| {
-                    #[expect(clippy::cast_precision_loss, reason = "at most 192 samples")]
-                    let s = start + overlap * (j as f64 + 0.5) / samples as f64;
-                    let x = origin.0 + ux * s - uy * at;
-                    let y = origin.1 + uy * s + ux * at;
-                    pixel(luma, x, y)
-                })
-                .collect()
-        };
-        let range = |values: &[u8]| {
-            values
-                .iter()
-                .fold((u8::MAX, u8::MIN), |(lo, hi), &v| (lo.min(v), hi.max(v)))
-        };
-        let crossings = |values: &[u8], threshold: u16| {
-            values
-                .windows(2)
-                .filter(|w| (u16::from(w[0]) < threshold) != (u16::from(w[1]) < threshold))
-                .count()
-        };
-        // each footprint's own pattern: its line, or the line within
-        // REFERENCE_BAND pixels of it that crosses the most bars (its own
-        // contrast) — a line read on a coarser plane, mapped to the source, can
-        // sit on the edge row of its symbol, outside its bars
-        let reference = |at: f64| -> Option<Vec<u8>> {
-            let mut best: Option<(Vec<u8>, usize)> = None;
-            for step in 0..=2 * REFERENCE_BAND {
-                // 0, -1, +1, -2, +2, …: the line itself wins a tie
-                let d = if step % 2 == 0 {
-                    step / 2
-                } else {
-                    -(step / 2) - 1
-                };
-                let Some(values) = line(at + f64::from(d)) else {
-                    continue;
-                };
-                let (lo, hi) = range(&values);
-                let count = if hi.saturating_sub(lo) < 32 {
-                    0
-                } else {
-                    crossings(&values, u16::midpoint(u16::from(lo), u16::from(hi)))
-                };
-                if best.as_ref().is_none_or(|(_, own)| count > *own) {
-                    best = Some((values, count));
-                }
-            }
-            best.map(|(values, _)| values)
-        };
-        let (Some(first), Some(second)) = (reference(0.0), reference(offset)) else {
+        let pattern = |at: f64| self.pattern(luma, samples, at);
+        let (Some(first), Some(second)) = (pattern(0.0), pattern(offset)) else {
             return Verdict::Unproven;
         };
         let (lo, hi) = range(&[first.as_slice(), second.as_slice()].concat());
@@ -876,8 +953,7 @@ impl Lines {
             return Verdict::Unproven;
         }
         let threshold = u16::midpoint(u16::from(lo), u16::from(hi));
-        let transitions = |values: &[u8]| crossings(values, threshold);
-        let reference = transitions(&first).min(transitions(&second));
+        let reference = crossings(&first, threshold).min(crossings(&second, threshold));
         if reference < 4 {
             return Verdict::Unproven;
         }
@@ -888,10 +964,17 @@ impl Lines {
         for k in 1..=lines {
             #[expect(clippy::cast_precision_loss, reason = "at most 48 lines")]
             let at = offset * k as f64 / (lines as f64 + 1.0);
-            let Some(values) = line(at) else {
+            let Some(values) = self.line(luma, samples, at) else {
                 return Verdict::Unproven;
             };
-            if transitions(&values) * 2 < reference {
+            // the bars are darker in their middle than at their ends, where the
+            // two lines can lie: a line between them is asked at its own
+            // contrast too, one of half of theirs or more
+            let own = match bars_of(&values) {
+                (bars, contrast) if contrast >= (hi - lo) / 2 => bars,
+                _ => 0,
+            };
+            if crossings(&values, threshold).max(own) * 2 < reference {
                 run += step;
                 if run >= gap {
                     return Verdict::Different;
@@ -958,11 +1041,11 @@ mod tests {
     }
 
     #[test]
-    fn a_moved_footprint_keeps_its_shape() {
+    fn a_mapped_footprint_keeps_its_shape() {
         let quad_at =
             |x: f32, y: f32| quad([(x, y), (x + 40.0, y), (x + 40.0, y + 30.0), (x, y + 30.0)]);
         assert_eq!(
-            quad_at(10.0, 20.0).moved((300.5, 7.0)),
+            quad_at(10.0, 20.0).mapped(|own| p(own.x + 300.5, own.y + 7.0)),
             quad_at(310.5, 27.0)
         );
     }
@@ -1975,6 +2058,143 @@ mod tests {
     }
 
     #[test]
+    fn a_symbol_read_at_both_ends_of_soft_bars_is_one() {
+        // bars out of focus: pale on their first rows and on their last, where
+        // both lines lie, and between them a space that light does not reach. A
+        // threshold taken from the ends sees two bars and the space as one
+        let mut data = vec![255u8; 400 * 300];
+        let soft = |data: &mut Vec<u8>, rows: std::ops::Range<usize>, dark: u8, thin: u8| {
+            for y in rows {
+                for x in 40..360 {
+                    let level = [dark, thin, dark, 255][x / 5 % 4];
+                    data[y * 400 + x] = level;
+                }
+            }
+        };
+        soft(&mut data, 20..24, 120, 240);
+        soft(&mut data, 24..276, 40, 175);
+        soft(&mut data, 276..280, 120, 240);
+        let luma = LumaImage::new(data.clone(), 400, 300);
+        let one = same_linear(&luma, row_at(20.5), row_at(279.5));
+        assert_eq!(one, Verdict::Same);
+        // noise beside the bars crosses more than they do, and is no pattern
+        for y in (12..20).chain(280..288) {
+            for x in 40..360 {
+                data[y * 400 + x] = if x % 4 < 2 { 215 } else { 255 };
+            }
+        }
+        let luma = LumaImage::new(data.clone(), 400, 300);
+        assert_eq!(same_linear(&luma, row_at(20.5), row_at(279.5)), one);
+        // nor are the bars there when noise is all there is between two copies
+        for y in 120..180 {
+            for x in 40..360 {
+                data[y * 400 + x] = if x % 4 < 2 { 215 } else { 255 };
+            }
+        }
+        let luma = LumaImage::new(data, 400, 300);
+        let two = same_linear(&luma, row_at(20.5), row_at(279.5));
+        assert_eq!(two, Verdict::Different);
+    }
+
+    /// Where the bars below start in their picture.
+    const FROM: (f64, f64) = (120.0, 60.0);
+
+    /// Bars of 5 px laid along `degrees`, from `u` 0 to 320 and over the rows
+    /// `v` of their own that `inked` names, from the point [`FROM`].
+    fn on_a_slant(degrees: f64, inked: impl Fn(f64) -> bool) -> LumaImage {
+        let (sin, cos) = degrees.to_radians().sin_cos();
+        let data = (0..500 * 500).map(|at| {
+            let (x, y) = (
+                f64::from(at % 500) + 0.5 - FROM.0,
+                f64::from(at / 500) + 0.5 - FROM.1,
+            );
+            let (u, v) = (x * cos + y * sin, y * cos - x * sin);
+            let bar = (0.0..320.0).contains(&u) && u % 10.0 < 5.0;
+            if bar && inked(v) { 0 } else { 255 }
+        });
+        LumaImage::new(data.collect(), 500, 500)
+    }
+
+    #[test]
+    fn a_row_and_a_line_along_the_bars_compare_from_end_to_end() {
+        // bars laid at 12 degrees, 100 px high. A row crosses them all, from end
+        // to end, and so does a line laid along them at the foot of the symbol:
+        // the two do not cross each other
+        let (sin, cos) = 12.0_f64.to_radians().sin_cos();
+        let at = |u: f64, v: f64| {
+            let (x, y) = (FROM.0 + u * cos - v * sin, FROM.1 + u * sin + v * cos);
+            p(x as f32, y as f32)
+        };
+        let row = |v: f64| {
+            // the row through the first bar at `v`
+            let y = FROM.1 + v * cos;
+            let end = 320.0;
+            [
+                at(0.0, v),
+                p((FROM.0 + (end - (y - FROM.1) * sin) / cos) as f32, y as f32),
+            ]
+        };
+        let tall = on_a_slant(12.0, |v| (0.0..100.0).contains(&v));
+        let along = |v: f64| [at(2.0, v), at(318.0, v)];
+        assert_eq!(same_linear(&tall, row(75.0), along(95.0)), Verdict::Same);
+        assert_eq!(same_linear(&tall, along(95.0), row(75.0)), Verdict::Same);
+        // two copies one under the other, one read by a row, one along itself
+        let two = on_a_slant(12.0, |v| {
+            (0.0..100.0).contains(&v) || (140.0..240.0).contains(&v)
+        });
+        assert_eq!(
+            same_linear(&two, row(75.0), along(200.0)),
+            Verdict::Different
+        );
+        assert_eq!(
+            same_linear(&two, along(200.0), row(75.0)),
+            Verdict::Different
+        );
+        assert_eq!(
+            same_linear(&two, along(50.0), along(200.0)),
+            Verdict::Different
+        );
+    }
+
+    #[test]
+    fn a_line_on_a_slant_past_twenty_degrees_is_asked_of_the_pixels() {
+        // bars laid at 25 degrees, high enough for a row to cross them all, from
+        // the top of one end to the foot of the other
+        let (sin, cos) = 25.0_f64.to_radians().sin_cos();
+        let at = |u: f64, v: f64| {
+            let (x, y) = (FROM.0 + u * cos - v * sin, FROM.1 + u * sin + v * cos);
+            p(x as f32, y as f32)
+        };
+        let along = |v: f64| [at(2.0, v), at(318.0, v)];
+        let row = |to: f64| [at(2.0, 160.0), at(to, 160.0 - (to - 2.0) * sin / cos)];
+        let (row, short) = (row(318.0), row(280.0));
+        assert!((row[0].y - row[1].y).abs() < 0.01, "a row: {row:?}");
+        let tall = on_a_slant(25.0, |v| (0.0..170.0).contains(&v));
+        let two = on_a_slant(25.0, |v| {
+            (0.0..170.0).contains(&v) || (210.0..260.0).contains(&v)
+        });
+        for (luma, row, along, want) in [
+            (&tall, row, along(166.0), Verdict::Same),
+            // a row that leaves the last bars by their side ends before them
+            (&tall, short, along(4.0), Verdict::Same),
+            (&two, row, along(240.0), Verdict::Different),
+        ] {
+            let (mut first, mut second) = (1, 1);
+            assert_eq!(compare_linear(luma, row, along, &mut first), want);
+            assert_eq!(compare_linear(luma, along, row, &mut second), want);
+            assert_eq!((first, second), (0, 0), "the pixels are asked");
+        }
+        // a line that ends elsewhere along the bars, and a row and a column, are
+        // of two symbols whatever lies between them
+        let mut none = 0;
+        let shifted = [at(80.0, 166.0), at(396.0, 166.0)];
+        let column = [p(200.0, 60.0), p(200.0, 99.0)];
+        for (a, b) in [(row, shifted), ([p(40.0, 50.0), p(360.0, 50.0)], column)] {
+            assert_eq!(compare_linear(&tall, a, b, &mut none), Verdict::Different);
+        }
+    }
+
+    #[test]
     fn bars_under_32_grey_levels_prove_nothing_and_32_levels_are_enough() {
         for (contrast, want) in [(20, Verdict::Unproven), (32, Verdict::Different)] {
             let light = 100 + contrast;
@@ -2160,6 +2380,7 @@ mod tests {
             overlap: 100.0,
             offset: 1.0,
             crossing: false,
+            turned: None,
         };
         assert_eq!(lines.decided(), Some(Verdict::Same));
     }

@@ -12,9 +12,11 @@
 //! explains each eleven modules best is taken, and when those characters are
 //! another symbol with a right check character that leaves less than half
 //! ([`CLEARLY`]) of the light the characters read leave unexplained, the read
-//! is refused. The other symbol is not published.
+//! is refused. The other symbol is not published. So is one read along bars laid
+//! from their slant whose characters leave more of the light than a number may
+//! ([`CROPPED`]).
 
-use super::{CLEARLY, Model, Row, SETTLED, Shift, TERMS, dot, place, terms};
+use super::{CLEARLY, CROPPED, Model, Row, SETTLED, Shift, TERMS, dot, place, terms};
 
 /// Modules of a character.
 const CHARACTER: usize = 11;
@@ -237,12 +239,14 @@ pub(super) fn laid(characters: &[u8]) -> Option<(Vec<bool>, f64, f64)> {
 /// Code 128 from its start to its stop, clearly says another symbol. `row`
 /// holds the pixels of the row in the direction it was read, `start` and
 /// `end` the middles of the first eleven modules of its start and of its stop
-/// character. `false` for a symbol under half a pixel a module, and for
-/// values no reader gives: the row then says nothing of it.
+/// character. `is_laid`: it was read along bars that were looked for on a slant, and
+/// explains the light or is refused. `false` for a symbol under half a pixel a
+/// module, and for values no reader gives: the row then says nothing of it.
 pub(crate) fn says_other_characters(
     characters: &[u8],
     row: &[u8],
     (start, end): (f32, f32),
+    is_laid: bool,
 ) -> bool {
     let Some((modules, span, guard)) = laid(characters) else {
         return false;
@@ -253,10 +257,17 @@ pub(crate) fn says_other_characters(
     };
     let everywhere = |_: usize| true;
     let model = Model::of(&modules, everywhere);
-    let (left, mut shift) = model.settle(&row, Shift::default(), &everywhere);
-    let light = row.light(modules.len(), shift);
-    if left <= SETTLED * super::varies(&light) {
+    let (left, mut shift) = if is_laid {
+        model.settle_bent(&row)
+    } else {
+        model.settle(&row, Shift::default(), &everywhere)
+    };
+    let varies = super::varies(&row.light(modules.len(), shift));
+    if left <= SETTLED * varies {
         return false;
+    }
+    if is_laid && left > CROPPED * varies {
+        return true;
     }
     // what the characters found say of the light of a module, and where they
     // lie, may bring one more to its own: they are looked for twice
@@ -301,7 +312,7 @@ pub(crate) fn symbol(text: &str) -> (Vec<u8>, Vec<bool>) {
 mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-    use super::super::tests::across;
+    use super::super::tests::{across, bent};
     use super::*;
 
     /// Two texts whose symbols differ by a module here and there: one
@@ -335,9 +346,19 @@ mod tests {
     /// Whether `row`, 2.5 px a module between ten quiet ones
     /// ([`across`]), refuses `values`.
     fn refuses(values: &[u8], row: &[u8]) -> bool {
+        refuses_in(false, values, row)
+    }
+
+    /// The same, `is_laid` along bars that were looked for on a slant.
+    fn refuses_in(is_laid: bool, values: &[u8], row: &[u8]) -> bool {
         let read = [values, &[STOP]].concat();
+        says_other_characters(&read, row, ends(values), is_laid)
+    }
+
+    /// The points of a read of `values`, in the pixels of such a row.
+    fn ends(values: &[u8]) -> (f32, f32) {
         let end = f32::from(u8::try_from(values.len()).expect("few characters")) * 11.0 + 15.5;
-        says_other_characters(&read, row, (15.5 * 2.5, end * 2.5))
+        (15.5 * 2.5, end * 2.5)
     }
 
     #[test]
@@ -362,7 +383,25 @@ mod tests {
             let mut wrong = values(one);
             let check = wrong.last_mut().expect("a check character");
             *check = (*check + 1) % START_A;
-            assert!(!refuses(&values(other), &across(&drawn(&wrong), 0.0)));
+            let row = across(&drawn(&wrong), 0.0);
+            assert!(!refuses(&values(other), &row));
+            // along bars laid from their slant they explain the light, or are refused
+            assert!(!refuses_in(true, &wrong, &row), "{one}");
+            assert!(refuses_in(true, &values(other), &row), "{other}");
+        }
+    }
+
+    #[test]
+    fn the_middle_of_a_round_symbol_is_looked_for_along_laid_bars() {
+        for (one, other) in NEIGHBOURS {
+            let own = values(one);
+            let row = across(&drawn(&own), 0.0);
+            let (start, end) = ends(&own);
+            for by in [-4.0, 4.0] {
+                let (row, _, _) = bent(&(row.clone(), start, end), by);
+                assert!(!refuses_in(true, &own, &row), "{one} {by}");
+                assert!(refuses_in(true, &values(other), &row), "{other} {by}");
+            }
         }
     }
 
@@ -399,23 +438,24 @@ mod tests {
         let read = [&own[..], &[STOP]].concat();
         let row = across(&drawn(&values("STOCK-4827")), 0.0);
         let ends = (38.75, (f32::from(12u8) * 11.0 + 15.5) * 2.5);
-        assert!(says_other_characters(&read, &row, ends));
+        let says = |read: &[u8], row: &[u8], ends| says_other_characters(read, row, ends, false);
+        assert!(says(&read, &row, ends));
         // a row of no light, points in the wrong order or on one place
-        assert!(!says_other_characters(&read, &[], ends));
-        assert!(!says_other_characters(&read, &row, (ends.1, ends.0)));
-        assert!(!says_other_characters(&read, &row, (ends.0, ends.0)));
-        assert!(!says_other_characters(&read, &vec![90; row.len()], ends));
+        assert!(!says(&read, &[], ends));
+        assert!(!says(&read, &row, (ends.1, ends.0)));
+        assert!(!says(&read, &row, (ends.0, ends.0)));
+        assert!(!says(&read, &vec![90; row.len()], ends));
         // under half a pixel a module
         let far = |module: f32| (0.0, 11.0 * 12.0 * module);
         let (_, span, guard) = laid(&read).expect("a symbol");
         let measured = |module: f32| Row::of(&row, far(module), span, guard).is_some();
         assert_eq!([0.49, 0.5, 0.51].map(measured), [false, true, true]);
         // no stop character, a value no reader gives, no character of a text
-        assert!(!says_other_characters(&own, &row, ends));
-        assert!(!says_other_characters(&[104, 7, STOP, 7, STOP], &row, ends));
-        assert!(!says_other_characters(&[104, 1, STOP], &row, ends));
-        assert!(!says_other_characters(&[STOP], &row, ends));
-        assert!(!says_other_characters(&[], &row, ends));
+        assert!(!says(&own, &row, ends));
+        assert!(!says(&[104, 7, STOP, 7, STOP], &row, ends));
+        assert!(!says(&[104, 1, STOP], &row, ends));
+        assert!(!says(&[STOP], &row, ends));
+        assert!(!says(&[], &row, ends));
     }
 
     #[test]

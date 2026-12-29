@@ -588,7 +588,14 @@ first walk published nothing, § Alpha):
   are one. Otherwise the source pixels between the two lines decide: the
   bar pattern lost over a run of at least max(4 px, 8% of the shared
   stretch) — a quiet zone, text or background between copies — makes two
-  copies; a pattern that runs through makes one.
+  copies; a pattern that runs through makes one. A line between the two
+  holds the pattern when it crosses half as many bars, at their contrast or
+  at its own when that is half of theirs or more: bars out of focus are
+  paler at their ends.
+- The pixels decide as well for two axes 2° to 88° apart that do not cross
+  and end at the same place seen along one of them, within 15 % of its
+  length: a row and a line along the bars of one turned symbol. The lines
+  compared between them run from the ends of one to the ends of the other.
 - Grouping links proven pairs (single linkage) and depends on the set of
   footprints, not on their order. A pair the scanner cannot decide — bars
   under 32 grey levels of contrast or too few, pixels outside the image, or

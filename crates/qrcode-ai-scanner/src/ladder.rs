@@ -47,6 +47,7 @@ use crate::engine::reconcile::{Geometry, Rank, Read, ReadStore, Reconciled, Seed
 use crate::engine::{self, RawDetection, Refusal};
 use crate::error::{Result, ScanError};
 use crate::input::LumaImage;
+use crate::laid::Laid;
 use crate::report::{EngineKind, PipelineTrace, Point, Saturation, StageTrace, Symbology};
 use crate::rescue::{Margin, RescueCandidate};
 use crate::transform::{self, Channel, SourcePlanes};
@@ -114,6 +115,8 @@ pub struct ScanConfig {
     /// codes, what may stand beside them; then, in a walk that goes on past
     /// this stage (`enhance` or `deep`), once more around the QR Codes
     /// already read, for a small one beside a large one (spec/07 property 2).
+    /// A barcode laid on a slant, which no row and no column crosses whole, is
+    /// then read along its bars (spec/07 property 13).
     pub direct: bool,
     /// S3 — enhance set: otsu · invert · contrast · R/G/B channels. A scan
     /// that plans this stage or the next one may also take, last of all, a
@@ -134,8 +137,8 @@ pub struct ScanConfig {
     /// `TryHarder` reading of 64MP is not interruptible). They see no larger
     /// one, but for parts of the image that hold 1,048,576 pixels between
     /// them at most, read at twice this scale at most (spec/07 property 12, a
-    /// scan that plans `deep`). Detections are rescaled to original
-    /// coordinates.
+    /// scan that plans `deep`, and property 13, a barcode on a slant).
+    /// Detections are rescaled to original coordinates.
     pub max_engine_side: u32,
     /// Stress-scoring depth applied after a successful decode.
     pub score_depth: ScoreDepth,
@@ -593,6 +596,19 @@ const FINER_PIXELS: u64 = 1_024 * 1_024;
 #[cfg(feature = "engine-rxing")]
 const FINER: u32 = 2;
 
+/// The pixels that the look along bars on a slant reads ([`Run::look_along`]),
+/// all its places together, and the least length one is read at.
+#[cfg(feature = "engine-rxing")]
+const SLANTED_PIXELS: u64 = 1_024 * 1_024;
+#[cfg(feature = "engine-rxing")]
+const SLANTED_LEAST: u32 = 64;
+
+/// The module, in pixels, under which such a place is read at twice its size
+/// too: a bar of one module then has the pixels the readers tell it by, on the
+/// slant its edges fall between two of them.
+#[cfg(feature = "engine-rxing")]
+const FINE_MODULE: f32 = 3.0;
+
 /// One S4 deep-recovery transform recipe. The SAME enumeration drives the
 /// ladder and the score probe ([`crate::score`]'s `CellProbe`) — a symbol
 /// that only decodes via rung N must measure its stress margin in that
@@ -863,14 +879,6 @@ struct Finer {
     /// What is read where a finder pattern shows, and where bars do.
     qr_family: Option<engine::FormatFilter>,
     others: Option<engine::FormatFilter>,
-}
-
-/// The part of the original image that the attempts of a look read.
-#[derive(Debug, Clone, Copy)]
-struct Window {
-    /// Its first pixel.
-    at: (u32, u32),
-    size: (u32, u32),
 }
 
 /// The reads of a walk as its report publishes them.
@@ -1209,7 +1217,10 @@ struct Run<'a> {
     /// at, in a scan that plans it ([`StageFormats::looks_closer`]).
     closer: Option<u32>,
     /// The part of the original image its attempts read; `None`: all of it.
-    window: Option<Window>,
+    window: Option<Laid>,
+    /// The bars of that part, laid on a slant ([`Run::look_along`]).
+    #[cfg(feature = "engine-rxing")]
+    along: Option<crate::slant::Crossed>,
     /// The walk's working plane, once [`run_seeded`] built it: the image
     /// several attempts hand the engines unchanged ([`Run::engine_pass`]).
     plane: Option<&'a LumaImage>,
@@ -1313,6 +1324,8 @@ impl<'a> Run<'a> {
             kept: None,
             last: None,
             window: None,
+            #[cfg(feature = "engine-rxing")]
+            along: None,
             plane: None,
             plane_passes: Vec::new(),
         }
@@ -1355,11 +1368,7 @@ impl Run<'_> {
         let Some(window) = self.window else {
             return rescaled(corners, dims, self.orig);
         };
-        let (x, y) = window.start();
-        rescaled(corners, dims, window.size).map(|p| Point {
-            x: p.x + x,
-            y: p.y + y,
-        })
+        rescaled(corners, dims, window.size).map(|p| window.out(p))
     }
 
     /// Four corners of the original image, in an attempt image of the size
@@ -1368,12 +1377,7 @@ impl Run<'_> {
         let Some(window) = self.window else {
             return rescaled(corners, self.orig, dims);
         };
-        let (x, y) = window.start();
-        let inside = corners.map(|p| Point {
-            x: p.x - x,
-            y: p.y - y,
-        });
-        rescaled(inside, window.size, dims)
+        rescaled(corners.map(|p| window.inside(p)), window.size, dims)
     }
 
     /// The part of the original image that the attempts read.
@@ -1438,7 +1442,7 @@ impl Run<'_> {
         let footprint = hit.footprint.rescaled(dims, self.part());
         read.observations.extend(observation(
             match self.window {
-                Some(window) => footprint.moved(window.start()),
+                Some(window) => footprint.mapped(|p| window.out(p)),
                 None => footprint,
             },
             rank,
@@ -1790,12 +1794,34 @@ impl Run<'_> {
             Some(window) => side(img) >= window.size.0.max(window.size.1),
             None => self.plane.is_none_or(|plane| side(img) >= side(plane)),
         };
+        #[cfg(feature = "engine-rxing")]
+        let laid = self.along.is_some();
+        #[cfg(not(feature = "engine-rxing"))]
+        let laid = false;
         outcome.detections.retain(|hit| {
-            engine::scan_line::keeps(img, hit, own_size, &cancelled, &mut panics)
+            engine::scan_line::keeps(img, hit, (own_size, laid), &cancelled, &mut panics)
                 && !self.plane.is_some_and(|plane| {
                     engine::scan_line::its_plane_says_another_number(plane, img, hit)
                 })
         });
+        // the readers of EAN and UPC ask for little light around a symbol, and bars
+        // that were looked for can have as much in them: what they read is no part
+        // of those. An ITF has no check digit and no fixed length: it runs over all
+        // of them, and is read at two scales
+        #[cfg(feature = "engine-rxing")]
+        if let Some(bars) = &self.along {
+            outcome.detections.retain_mut(|hit| {
+                let is_itf = hit.symbology == Symbology::Itf;
+                hit.needs_confirmation |= is_itf;
+                match line_of(hit, img.width()) {
+                    Some((line, near)) if is_itf => bars.holds(line, near),
+                    Some((line, near)) if hit.symbology.is_retail_gtin() => {
+                        !bars.run_past(line, near)
+                    }
+                    _ => !is_itf,
+                }
+            });
+        }
         outcome.panics = outcome.panics.saturating_add(panics);
         u32::try_from(delivered - outcome.detections.len()).unwrap_or(u32::MAX)
     }
@@ -2026,16 +2052,17 @@ impl Run<'_> {
             } else {
                 finer.qr_family
             };
-            let window = Window::over(&place, plane, self.orig);
-            let side = window.read_side(plane, self.orig);
-            let Some((filter, rest)) = filter.zip(pixels.checked_sub(window.pixels(side))) else {
+            let window = over(&place, plane, self.orig);
+            let side = read_side(window.size, plane, self.orig);
+            let read = pixels_at(window.size, side);
+            let Some((filter, rest)) = filter.zip(pixels.checked_sub(read)) else {
                 continue;
             };
             pixels = rest;
             self.window = Some(window);
             #[cfg(test)]
             DONE.with_borrow_mut(|done| done.push("finer"));
-            let own = window.of(luma);
+            let own = window.of(luma, window.size);
             let known = self.known_places(&own);
             let part = || transform::downscale_to(&exclude_matrix_regions(&own, &known), side);
             if self.stage("direct", vec![Attempt::plain(part)], filter, &mut stages)? {
@@ -2049,6 +2076,172 @@ impl Run<'_> {
             return Ok(0);
         }
         Ok(stages.iter().map(|stage| stage.detections_found).sum())
+    }
+
+    /// Read the places of the working plane `luma` that show bars on a slant
+    /// ([`crate::slant`]) in the picture itself, `source`, each laid along its
+    /// own bars (07-pipeline property 13), the largest first,
+    /// [`SLANTED_PIXELS`] in all.
+    ///
+    /// Asked by a walk that has read nothing, by one that looks beside what it
+    /// read, and by any that read an ITF: a row that leaves its bars by their
+    /// side can read a part of it.
+    ///
+    /// Like the look around the QR Codes ([`Run::look_around`]) it adds codes
+    /// and takes none away, but for such a part.
+    #[cfg(feature = "engine-rxing")]
+    fn look_along(
+        &mut self,
+        images: (&LumaImage, &LumaImage),
+        reads: &StageFormats,
+        config: &ScanConfig,
+        stages: &mut Vec<StageTrace>,
+    ) -> Result<()> {
+        let Some(bars) = reads.bars(config) else {
+            return Ok(());
+        };
+        let itf = self.store.itf_lines();
+        let asks = !self.store.settled() || StageFormats::looks_again(config) || !itf.is_empty();
+        // the bars of a code read at a place no reader measured would be taken
+        // for another's
+        let (mut read, every) = self.store.places();
+        if !(asks && every) {
+            return Ok(());
+        }
+        self.check_cancel()?;
+        if !self.admit() {
+            return Ok(());
+        }
+        read.retain(|line| !itf.contains(line));
+        let size = (images.0.width(), images.0.height());
+        for point in read.iter_mut().flatten() {
+            *point = rescaled_pixel(*point, self.orig, size);
+        }
+        let places = crate::slant::places(images.0, &read);
+        if places.is_empty() {
+            return Ok(());
+        }
+        let before = self.store.clone();
+        // its parts are no copy of the plane, and what is read on them is
+        // confirmed there
+        let whole = self.plane.take();
+        let confirmations = std::mem::take(&mut self.confirmations);
+        let mut pixels = SLANTED_PIXELS;
+        let mut look = Vec::new();
+        for place in places {
+            // what is left holds the place at its size and at three quarters of it
+            let place = Slanted::of(place, images, pixels / 25 * 16);
+            // each place has its own confirmations: what it holds bounds them
+            self.confirmations.clear();
+            if self.read_along(&place, (bars, config.enhance), &mut pixels, &mut look)? {
+                break;
+            }
+        }
+        self.along = None;
+        self.window = None;
+        self.plane = whole;
+        self.confirmations = confirmations;
+        if !self.store.publishes_all_of(&before) {
+            self.store = before;
+        }
+        joined(stages, look);
+        Ok(())
+    }
+
+    /// Read `place` for the symbologies `formats`, where two of its rows cross the
+    /// same bars: as it lies in the picture, at twice that size when its bars
+    /// are fine, and, when neither gives anything and the walk plans that stage
+    /// (`enhance`), as the first two transforms of S3 have it. An ITF is read
+    /// at two sizes: once more, at a size of its own, when one alone gave it.
+    /// Takes what it reads from `pixels`; whether the walk has no time left
+    /// ([`Run::stage`]).
+    #[cfg(feature = "engine-rxing")]
+    #[expect(clippy::cast_precision_loss, reason = "a part of a bounded image")]
+    fn read_along(
+        &mut self,
+        place: &Slanted<'_>,
+        (formats, enhance): (engine::FormatFilter, bool),
+        pixels: &mut u64,
+        stages: &mut Vec<StageTrace>,
+    ) -> Result<bool> {
+        if place.size.0 < SLANTED_LEAST {
+            return Ok(false);
+        }
+        let Some(bars) = crate::slant::crossed(&place.window, place.of, place.size) else {
+            return Ok(false);
+        };
+        // two modules of the bars, as a part of their place
+        let rows = 2.0 * bars.module / place.size.0 as f32;
+        let finer = place.scaled(2.0, pixels.saturating_sub(place.pixels()));
+        let fine = bars.module < FINE_MODULE && finer.size.0 > place.size.0;
+        self.along = Some(bars);
+        let first = self.attempts;
+        let as_it_is: fn(&LumaImage) -> LumaImage = LumaImage::clone;
+        let ways = [
+            (true, place, as_it_is),
+            (fine, &finer, as_it_is),
+            (enhance, place, transform::otsu_threshold),
+            (enhance, place, transform::contrast_stretch),
+        ];
+        for (at, (planned, read, enhanced)) in ways.into_iter().enumerate() {
+            if at > 1 && self.store.reads_since(first) {
+                break;
+            }
+            if !planned {
+                continue;
+            }
+            if self.read_laid(read, (rows, enhanced), formats, pixels, stages)? {
+                return Ok(true);
+            }
+            let others: &[f32] = match at {
+                // twice the size comes next
+                0 if fine => &[],
+                1 => &[3.0],
+                _ => &[0.75, 2.0],
+            };
+            for &times in others {
+                let again = place.scaled(times, *pixels);
+                if !(again.is_another_than(read) && self.store.waits(Symbology::Itf)) {
+                    break;
+                }
+                let only = engine::Formats::of(&[Symbology::Itf]);
+                let only = engine::FormatFilter::Laid(only);
+                if self.read_laid(&again, (rows, enhanced), only, pixels, stages)? {
+                    return Ok(true);
+                }
+            }
+        }
+        Ok(false)
+    }
+
+    /// Read `place`, each pixel the mean of `rows` of its width along the bars,
+    /// then `enhanced`, for `formats`; not at all when it holds more than
+    /// `pixels`, from which it is taken. Whether the walk has no time left.
+    #[cfg(feature = "engine-rxing")]
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_precision_loss,
+        clippy::cast_sign_loss,
+        reason = "a few pixels of a part of a bounded image"
+    )]
+    fn read_laid(
+        &mut self,
+        place: &Slanted<'_>,
+        (rows, enhanced): (f32, fn(&LumaImage) -> LumaImage),
+        formats: engine::FormatFilter,
+        pixels: &mut u64,
+        stages: &mut Vec<StageTrace>,
+    ) -> Result<bool> {
+        let Some(rest) = pixels.checked_sub(place.pixels()) else {
+            return Ok(false);
+        };
+        *pixels = rest;
+        self.window = Some(place.in_the_picture);
+        #[cfg(test)]
+        DONE.with_borrow_mut(|done| done.push("along"));
+        let rows = (rows * place.size.0 as f32) as u32;
+        let laid = || enhanced(&place.window.along_the_bars(place.of, place.size, rows));
+        self.stage("direct", vec![Attempt::plain(laid)], formats, stages)
     }
 
     /// Such a look is planned with every reader only.
@@ -2098,7 +2291,8 @@ impl Run<'_> {
             let pending: Vec<(Symbology, Vec<u8>)> = outcome
                 .detections
                 .iter()
-                .filter(|hit| hit.needs_confirmation)
+                // an ITF waits for another scale of its place ([`Run::read_along`])
+                .filter(|hit| hit.needs_confirmation && hit.symbology != Symbology::Itf)
                 .map(|hit| (hit.symbology, hit.raw.clone()))
                 .collect();
             // the trace counts the reads the adapters delivered, those a
@@ -2179,18 +2373,7 @@ impl Run<'_> {
         if !self.store.publishes_all_of(&before) {
             self.store = before;
         }
-        match stages.last_mut() {
-            Some(direct) if direct.stage == "direct" => {
-                for pass in look {
-                    direct.transforms_tried += pass.transforms_tried;
-                    direct.ms += pass.ms;
-                    direct.detections_found = direct
-                        .detections_found
-                        .saturating_add(pass.detections_found);
-                }
-            }
-            _ => stages.append(&mut look),
-        }
+        joined(stages, look);
         let around = std::mem::replace(&mut self.kept, kept);
         if let Some(around) = around {
             self.keep(Kept {
@@ -2319,6 +2502,23 @@ impl Run<'_> {
     }
 }
 
+/// Count the passes of a look, `look`, with the direct stage of the walk, the
+/// last of `stages`, or as a stage of their own where it had none.
+fn joined(stages: &mut Vec<StageTrace>, mut look: Vec<StageTrace>) {
+    match stages.last_mut() {
+        Some(direct) if direct.stage == "direct" => {
+            for pass in look {
+                direct.transforms_tried += pass.transforms_tried;
+                direct.ms += pass.ms;
+                direct.detections_found = direct
+                    .detections_found
+                    .saturating_add(pass.detections_found);
+            }
+        }
+        _ => stages.append(&mut look),
+    }
+}
+
 /// One lazily-built decode attempt: the transform closure plus whether its
 /// chain photometrically INVERTS the symbol. The flag travels with adopted
 /// geometry — structural/ISO sampling on the ORIGINAL luma must flip its
@@ -2346,6 +2546,32 @@ impl<'a> Attempt<'a> {
             build: Box::new(build),
         }
     }
+}
+
+/// The fixed transforms of S3 over the working plane `luma` of `planes`, no side
+/// longer than `cap`.
+fn enhance_attempts<'a>(
+    planes: &'a SourcePlanes,
+    luma: &'a LumaImage,
+    cap: u32,
+) -> Vec<Attempt<'a>> {
+    let mut attempts = vec![
+        Attempt::plain(|| transform::otsu_threshold(luma)),
+        Attempt::inverting(|| transform::invert(luma)),
+        Attempt::plain(|| transform::contrast_stretch(luma)),
+    ];
+    if planes.has_color() {
+        for channel in [Channel::R, Channel::G, Channel::B] {
+            // LAZY: channel extraction walks the full-res RGB buffer
+            // — built only when this attempt actually runs, so the
+            // cost lands AFTER the per-attempt budget check
+            attempts.push(Attempt::plain(move || {
+                let plane = planes.channel(channel).unwrap_or_else(|| luma.clone());
+                transform::downscale_to(&plane, cap)
+            }));
+        }
+    }
+    attempts
 }
 
 /// S4 attempt list: the deep rungs (boosts + morphological closes), then
@@ -2394,6 +2620,8 @@ fn deep_attempts(luma: &LumaImage, longest: u32) -> Vec<Attempt<'_>> {
     attempts
 }
 
+/// The part of an image of the size `orig` that the place `at` of its working
+/// plane, of the size `plane`, covers.
 #[cfg(feature = "engine-rxing")]
 #[expect(
     clippy::cast_possible_truncation,
@@ -2401,64 +2629,139 @@ fn deep_attempts(luma: &LumaImage, longest: u32) -> Vec<Attempt<'_>> {
     clippy::cast_sign_loss,
     reason = "places inside an image whose sides Limits::max_dimension bounds"
 )]
-impl Window {
-    /// The part of an image of the size `orig` that the place `at` of its working
-    /// plane, of the size `plane`, covers.
-    fn over(at: &crate::fine::Place, plane: (u32, u32), orig: (u32, u32)) -> Self {
-        let span = |low: f32, high: f32, own: u32, whole: u32| {
-            let times = whole as f32 / own as f32;
-            let from = ((low * times) as u32).min(whole - 1);
-            let to = ((high * times).ceil() as u32).clamp(from + 1, whole);
-            (from, to - from)
-        };
-        let (x, width) = span(at.low.x, at.high.x, plane.0, orig.0);
-        let (y, height) = span(at.low.y, at.high.y, plane.1, orig.1);
-        Self {
-            at: (x, y),
-            size: (width, height),
-        }
-    }
-
-    /// The longest side at which this part of an image of the size `orig` is
-    /// read: its own, or what it has in the image [`FINER`] times the working
-    /// plane, of the size `plane`.
-    fn read_side(self, plane: (u32, u32), orig: (u32, u32)) -> u32 {
-        let own = self.size.0.max(self.size.1);
-        let most = u64::from(plane.0.max(plane.1)) * u64::from(FINER);
-        let side = u64::from(own) * most / u64::from(orig.0.max(orig.1));
-        own.min(side.max(1) as u32)
-    }
-
-    /// The pixels of this part read at the longest side `side`.
-    fn pixels(self, side: u32) -> u64 {
-        let own = u64::from(self.size.0.max(self.size.1));
-        let at = |length: u32| u64::from(length) * u64::from(side) / own;
-        at(self.size.0) * at(self.size.1)
-    }
-
-    /// This part of `img`.
-    fn of(self, img: &LumaImage) -> LumaImage {
-        let (stride, width) = (img.width() as usize, self.size.0 as usize);
-        let rows = img.data().chunks_exact(stride);
-        let data = rows
-            .skip(self.at.1 as usize)
-            .take(self.size.1 as usize)
-            .flat_map(|row| &row[self.at.0 as usize..][..width])
-            .copied()
-            .collect();
-        LumaImage::new(data, self.size.0, self.size.1)
+fn over(at: &crate::fine::Place, plane: (u32, u32), orig: (u32, u32)) -> Laid {
+    let span = |low: f32, high: f32, own: u32, whole: u32| {
+        let times = whole as f32 / own as f32;
+        let from = ((low * times) as u32).min(whole - 1);
+        let to = ((high * times).ceil() as u32).clamp(from + 1, whole);
+        (from, to - from)
+    };
+    let (x, width) = span(at.low.x, at.high.x, plane.0, orig.0);
+    let (y, height) = span(at.low.y, at.high.y, plane.1, orig.1);
+    Laid {
+        from: Point {
+            x: x as f32,
+            y: y as f32,
+        },
+        along: Point { x: 1.0, y: 0.0 },
+        size: (width, height),
     }
 }
 
-impl Window {
-    /// Where it starts.
-    #[expect(
-        clippy::cast_precision_loss,
-        reason = "dimensions bounded by Limits::max_dimension — exact in f32"
-    )]
-    fn start(self) -> (f32, f32) {
-        (self.at.0 as f32, self.at.1 as f32)
+/// The longest side at which a part of the size `own` of an image of the size
+/// `orig` is read: its own, or what it has in the image [`FINER`] times the
+/// working plane, of the size `plane`.
+#[cfg(feature = "engine-rxing")]
+#[expect(
+    clippy::cast_possible_truncation,
+    reason = "no longer than the side it is part of"
+)]
+fn read_side(own: (u32, u32), plane: (u32, u32), orig: (u32, u32)) -> u32 {
+    let own = own.0.max(own.1);
+    let most = u64::from(plane.0.max(plane.1)) * u64::from(FINER);
+    let side = u64::from(own) * most / u64::from(orig.0.max(orig.1));
+    own.min(side.max(1) as u32)
+}
+
+/// The line of `hit`, read along the rows of an image `width` wide: where it starts
+/// and ends, from left to right and as parts of that width, and the width of one of
+/// its digits. A part of an ITF lacks two digits at least.
+#[cfg(feature = "engine-rxing")]
+#[expect(clippy::cast_precision_loss, reason = "a width and a count of digits")]
+fn line_of(hit: &engine::RawDetection, width: u32) -> Option<([f32; 2], f32)> {
+    let [from, to, ..] = hit.footprint.points.as_slice() else {
+        return None;
+    };
+    let (from, to) = (from.x.min(to.x), from.x.max(to.x));
+    let line = [from, to].map(|x| x / width as f32);
+    Some((line, (line[1] - line[0]) / hit.raw.len().max(1) as f32))
+}
+
+/// A place of the working plane that shows bars on a slant, as it is read.
+#[cfg(feature = "engine-rxing")]
+#[derive(Clone, Copy)]
+struct Slanted<'p> {
+    /// What its pixels come from: the picture, or the working plane when it is
+    /// read no larger than there.
+    of: &'p LumaImage,
+    /// The place in that image, and in the picture.
+    window: Laid,
+    in_the_picture: Laid,
+    /// The size it is read at.
+    size: (u32, u32),
+}
+
+#[cfg(feature = "engine-rxing")]
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::cast_sign_loss,
+    reason = "a part of an image whose sides Limits::max_dimension bounds"
+)]
+impl<'p> Slanted<'p> {
+    /// The place `at` of the working plane `luma` of `source`, read as large as
+    /// in the picture, [`FINER`] times the plane at most, and in no more than
+    /// `pixels`.
+    fn of(at: Laid, (luma, source): (&'p LumaImage, &'p LumaImage), pixels: u64) -> Self {
+        let side = |img: &LumaImage| img.width().max(img.height()) as f32;
+        let larger = side(source) / side(luma);
+        let own = u64::from(at.size.0) * u64::from(at.size.1);
+        let most = (pixels as f64 / own as f64).sqrt() as f32;
+        let times = larger.min(FINER as f32).min(most);
+        let scaled = |times: f32| {
+            let part = |own: u32| ((own as f32 * times) as u32).max(1);
+            Laid {
+                from: Point {
+                    x: at.from.x * times,
+                    y: at.from.y * times,
+                },
+                along: at.along,
+                size: (part(at.size.0), part(at.size.1)),
+            }
+        };
+        let in_the_picture = scaled(larger);
+        let (of, window) = if times > 1.0 {
+            (source, in_the_picture)
+        } else {
+            (luma, at)
+        };
+        Self {
+            of,
+            window,
+            in_the_picture,
+            size: scaled(times).size,
+        }
     }
+
+    /// The same at `times` the size, in no more than `pixels`.
+    fn scaled(&self, times: f32, pixels: u64) -> Self {
+        let most = (pixels as f64 / self.pixels() as f64).sqrt() as f32;
+        let part = |own: u32| ((own as f32 * most.min(times)) as u32).max(1);
+        Self {
+            size: (part(self.size.0), part(self.size.1)),
+            ..*self
+        }
+    }
+
+    /// Whether it is read at another size than `read`: a quarter more on a side
+    /// at least, or as much less (07-pipeline § Acceptance, rule 2).
+    fn is_another_than(&self, read: &Self) -> bool {
+        let (own, other) = (u64::from(self.size.0), u64::from(read.size.0));
+        own.min(other) * 5 <= own.max(other) * 4
+    }
+
+    /// The pixels it is read in.
+    fn pixels(&self) -> u64 {
+        u64::from(self.size.0) * u64::from(self.size.1)
+    }
+}
+
+/// The pixels of a part of the size `own` read at the longest side `side`.
+#[cfg(feature = "engine-rxing")]
+fn pixels_at(own: (u32, u32), side: u32) -> u64 {
+    let longest = u64::from(own.0.max(own.1));
+    let at = |length: u32| u64::from(length) * u64::from(side) / longest;
+    at(own.0) * at(own.1)
 }
 
 /// Whether two grids (original-space corners) are one symbol: the centre
@@ -2504,7 +2807,7 @@ fn narrowed(filter: engine::FormatFilter) -> Option<Option<engine::RxingPass>> {
     use engine::FormatFilter as F;
     match filter {
         F::All => Some(Some(engine::RxingPass::WithoutExpanded(filter))),
-        F::NonQr => Some(None),
+        F::NonQr | F::Laid(_) => Some(None),
         F::Set(set) if set.qr_family().is_empty() && !set.non_qr().is_empty() => Some(None),
         F::Set(set) if !set.qr_family().is_empty() && set.contains(Symbology::DataBarExpanded) => {
             Some(Some(engine::RxingPass::WithoutExpanded(filter)))
@@ -2710,6 +3013,21 @@ pub(crate) fn run(
     run_seeded(planes, config, cancel, deadline, Seed::default())
 }
 
+/// The symbologies the look along bars on a slant is read for.
+#[cfg(feature = "engine-rxing")]
+const SLANTED: [Symbology; 10] = [
+    Symbology::Ean13,
+    Symbology::Ean8,
+    Symbology::UpcA,
+    Symbology::UpcE,
+    Symbology::Code128,
+    Symbology::Code39,
+    Symbology::Code93,
+    Symbology::Codabar,
+    Symbology::Itf,
+    Symbology::Telepen,
+];
+
 /// What each stage of a walk reads: everything, or the listed symbologies
 /// and their part inside or outside the QR family (`None`: the stage has
 /// nothing to read and is not planned).
@@ -2759,6 +3077,15 @@ impl StageFormats {
     /// read for.
     fn look_around(&self, config: &ScanConfig) -> Option<engine::FormatFilter> {
         self.qr_family.filter(|_| Self::looks_again(config))
+    }
+
+    /// What the look along bars on a slant ([`Run::look_along`]) is read for: the
+    /// symbologies whose bars a second line of the same image confirms.
+    #[cfg(feature = "engine-rxing")]
+    fn bars(&self, config: &ScanConfig) -> Option<engine::FormatFilter> {
+        let set = engine::Formats::of(&SLANTED);
+        let set = self.listed.map_or(set, |listed| listed.both(set));
+        (config.direct && !set.is_empty()).then_some(engine::FormatFilter::Laid(set))
     }
 
     /// Whether the walk keeps an image for the second look of the scan
@@ -2915,6 +3242,7 @@ pub(crate) fn run_seeded(
                 #[cfg(feature = "engine-rxing")]
                 if !stop {
                     run.read_beside(luma, &reads, config, &mut stages)?;
+                    run.look_along((luma, &planes.luma), &reads, config, &mut stages)?;
                 }
                 break 'ladder;
             }
@@ -2935,30 +3263,19 @@ pub(crate) fn run_seeded(
                 // page may hold more of them.
                 if !stop {
                     run.look_around(luma, reads.look_around(config), 2, &mut stages)?;
+                    #[cfg(feature = "engine-rxing")]
+                    run.look_along((luma, &planes.luma), &reads, config, &mut stages)?;
                 }
                 break 'ladder;
             }
+            // no row crosses the bars of a code that lies on a slant
+            #[cfg(feature = "engine-rxing")]
+            run.look_along((luma, &planes.luma), &reads, config, &mut stages)?;
         }
 
         // S3 — enhance: fixed transform set at full resolution.
         if config.enhance && run.admit() {
-            let mut attempts: Vec<Attempt<'_>> = vec![
-                Attempt::plain(|| transform::otsu_threshold(luma)),
-                Attempt::inverting(|| transform::invert(luma)),
-                Attempt::plain(|| transform::contrast_stretch(luma)),
-            ];
-            if planes.has_color() {
-                let cap = config.max_engine_side;
-                for channel in [Channel::R, Channel::G, Channel::B] {
-                    // LAZY: channel extraction walks the full-res RGB buffer
-                    // — built only when this attempt actually runs, so the
-                    // cost lands AFTER the per-attempt budget check
-                    attempts.push(Attempt::plain(move || {
-                        let plane = planes.channel(channel).unwrap_or_else(|| luma.clone());
-                        transform::downscale_to(&plane, cap)
-                    }));
-                }
-            }
+            let attempts = enhance_attempts(planes, luma, config.max_engine_side);
             let stop = run.stage("enhance", attempts, reads.every, &mut stages)?;
             if stop || run.store.settled() {
                 break 'ladder;
@@ -8858,6 +9175,15 @@ mod finer_look {
         assert_eq!(tall(&first), 700);
     }
 
+    /// A box along the rows of a picture.
+    fn level((x, y): (f32, f32), size: (u32, u32)) -> Laid {
+        Laid {
+            from: Point { x, y },
+            along: Point { x: 1.0, y: 0.0 },
+            size,
+        }
+    }
+
     #[test]
     fn a_window_is_the_part_of_the_picture_that_a_place_covers() {
         let place = |low: (f32, f32), high: (f32, f32)| crate::fine::Place {
@@ -8869,35 +9195,36 @@ mod finer_look {
             bars: false,
         };
         let over = |place| {
-            let own = Window::over(&place, (400, 300), (1000, 750));
-            (own.at, own.size)
+            let own = super::over(&place, (400, 300), (1000, 750));
+            assert_eq!(own.along, Point { x: 1.0, y: 0.0 });
+            ((own.from.x, own.from.y), own.size)
         };
         // two pixels and a half for one, outwards
         assert_eq!(
             over(place((10.0, 20.0), (30.0, 60.0))),
-            ((25, 50), (50, 100))
+            ((25.0, 50.0), (50, 100))
         );
         assert_eq!(
             over(place((9.0, 21.0), (31.0, 61.0))),
-            ((22, 52), (56, 101))
+            ((22.0, 52.0), (56, 101))
         );
         assert_eq!(
             over(place((0.0, 0.0), (400.0, 300.0))),
-            ((0, 0), (1000, 750))
+            ((0.0, 0.0), (1000, 750))
         );
         assert_eq!(
             over(place((400.0, 300.0), (400.0, 300.0))),
-            ((999, 749), (1, 1))
+            ((999.0, 749.0), (1, 1))
         );
         // one pixel at least
-        assert_eq!(over(place((10.0, 20.0), (10.0, 20.0))), ((25, 50), (1, 1)));
+        assert_eq!(
+            over(place((10.0, 20.0), (10.0, 20.0))),
+            ((25.0, 50.0), (1, 1))
+        );
 
-        let own = Window {
-            at: (2, 1),
-            size: (3, 2),
-        };
+        let own = level((2.0, 1.0), (3, 2));
         let luma = LumaImage::new((0..30).collect(), 6, 5);
-        let part = own.of(&luma);
+        let part = own.of(&luma, own.size);
         assert_eq!((part.width(), part.height()), (3, 2));
         assert_eq!(part.data(), [8, 9, 10, 14, 15, 16]);
     }
@@ -8926,34 +9253,23 @@ mod finer_look {
             [1, 0]
         );
         for (part, less) in [((400, 200), (399, 199)), ((200, 400), (199, 399))] {
-            run.window = Some(Window {
-                at: (0, 0),
-                size: part,
-            });
+            run.window = Some(level((0.0, 0.0), part));
             assert_eq!([less, part].map(|size| held(&run, size)), [1, 0]);
         }
     }
 
     #[test]
     fn a_part_is_read_at_twice_the_plane_at_most() {
-        let own = Window {
-            at: (0, 0),
-            size: (600, 300),
-        };
         for (orig, side, pixels) in [
             ((1500, 1000), 600, 180_000),
             ((2000, 1500), 600, 180_000),
             ((4000, 3000), 300, 45_000),
             ((3000, 8000), 150, 11_250),
         ] {
-            assert_eq!(own.read_side((1000, 750), orig), side, "{orig:?}");
-            assert_eq!(own.pixels(side), pixels, "{orig:?}");
+            assert_eq!(read_side((600, 300), (1000, 750), orig), side, "{orig:?}");
+            assert_eq!(pixels_at((600, 300), side), pixels, "{orig:?}");
         }
-        let thin = Window {
-            at: (0, 0),
-            size: (1, 1),
-        };
-        assert_eq!(thin.read_side((10, 10), (4000, 4000)), 1);
+        assert_eq!(read_side((1, 1), (10, 10), (4000, 4000)), 1);
     }
 
     /// What an attempt over a part measures is in the pixels of the original
@@ -8973,10 +9289,7 @@ mod finer_look {
             run.side((2000, 1500)),
         );
         assert_eq!(whole, (square(20.0, 40.0, 10.0), 2000));
-        run.window = Some(Window {
-            at: (1000, 500),
-            size: (400, 200),
-        });
+        run.window = Some(level((1000.0, 500.0), (400, 200)));
         assert_eq!(run.part(), (400, 200));
         // an attempt over half of the size of the part
         let placed = run.placed(square(10.0, 20.0, 5.0), (200, 100));
@@ -8984,5 +9297,370 @@ mod finer_look {
         assert_eq!(run.seen(placed, (200, 100)), square(10.0, 20.0, 5.0));
         assert_eq!(run.side((200, 100)), 2000);
         assert_eq!(run.side((400, 200)), 4000);
+    }
+}
+
+#[cfg(test)]
+#[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
+mod slanted_look {
+    //! The look along bars on a slant (07-pipeline property 13): when it is
+    //! asked for, what it reads, and what bounds it.
+    #![allow(clippy::unwrap_used, clippy::cast_precision_loss)]
+
+    use super::*;
+    use crate::rescue::test_symbols::code_of;
+    use crate::transform::normalize;
+    use crate::{ImageInput, Limits};
+
+    /// The bars and spaces of the EAN-13 4006381333931.
+    const EAN13: &str = "10100011010100111010111101111010001001011001101010100001010000101000010111010010000101100110101";
+    /// Those of an ITF of two digits a pair, 09506000134352, as widths.
+    const ITF: &str =
+        "11111113313311311133131111313313111111333311331311113113133111313113311113311";
+
+    fn blank(size: (u32, u32)) -> LumaImage {
+        let data = vec![235; size.0 as usize * size.1 as usize];
+        LumaImage::new(data, size.0, size.1)
+    }
+
+    /// `img` with `modules` drawn around `middle`, `module` pixels each and
+    /// `tall` high, turned `degrees`.
+    fn drawn(
+        img: &LumaImage,
+        modules: &[bool],
+        middle: (f32, f32),
+        (module, tall): (f32, f32),
+        degrees: f32,
+    ) -> LumaImage {
+        let (sin, cos) = degrees.to_radians().sin_cos();
+        let half = modules.len() as f32 / 2.0;
+        let data = (0..).zip(img.data()).map(|(at, &light): (u32, &u8)| {
+            let x = (at % img.width()) as f32 + 0.5 - middle.0;
+            let y = (at / img.width()) as f32 + 0.5 - middle.1;
+            let u = ((x * cos + y * sin) / module + half).floor();
+            let is_in = (y * cos - x * sin).abs() <= tall / 2.0 && u >= 0.0;
+            #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+            let bar = is_in && modules.get(u as usize) == Some(&true);
+            if bar { 40 } else { light }
+        });
+        LumaImage::new(data.collect(), img.width(), img.height())
+    }
+
+    fn ean13() -> Vec<bool> {
+        EAN13.bytes().map(|module| module == b'1').collect()
+    }
+
+    fn itf() -> Vec<bool> {
+        let widths = ITF.bytes().map(|width| usize::from(width - b'0'));
+        widths
+            .enumerate()
+            .flat_map(|(at, width)| std::iter::repeat_n(at % 2 == 0, width))
+            .collect()
+    }
+
+    /// A page of 900 by 600 with an EAN-13 at 45 degrees on its right.
+    fn slanted() -> LumaImage {
+        drawn(
+            &blank((900, 600)),
+            &ean13(),
+            (600.0, 300.0),
+            (4.0, 90.0),
+            45.0,
+        )
+    }
+
+    /// The same with a QR Code on its left.
+    fn a_pair() -> LumaImage {
+        let (page, code) = (slanted(), code_of(b"beside", 2));
+        let mut data = page.data().to_vec();
+        for (at, color) in code.iter().enumerate() {
+            let (x, y) = (at % 25 * 8 + 60, at / 25 * 8 + 200);
+            if *color == qrcode::Color::Dark {
+                for row in y..y + 8 {
+                    data[row * 900 + x..][..8].fill(40);
+                }
+            }
+        }
+        LumaImage::new(data, 900, 600)
+    }
+
+    fn unbounded(profile: &ScanProfile) -> ScanConfig {
+        ScanConfig {
+            budget_ms: None,
+            ..profile.clone().config()
+        }
+    }
+
+    /// What a walk reads, and how many places it reads along their bars.
+    fn walked(img: &LumaImage, config: &ScanConfig) -> (Vec<String>, usize) {
+        let input = ImageInput::luma8(img.data(), img.width(), img.height());
+        let planes = normalize(&input, &Limits::default()).unwrap();
+        DONE.with_borrow_mut(Vec::clear);
+        let outcome = run(&planes, config, &CancelToken::new(), None).unwrap();
+        assert_eq!(outcome.trace.budget_exhausted, Some(false));
+        let along = DONE.take().into_iter().filter(|&what| what == "along");
+        let read = outcome.merged.into_iter().map(|one| one.text);
+        (read.collect(), along.count())
+    }
+
+    #[test]
+    fn it_is_asked_where_nothing_was_read_and_beside_a_code_where_a_walk_goes_on() {
+        for profile in [ScanProfile::Frame, ScanProfile::Fast, ScanProfile::Full] {
+            let config = unbounded(&profile);
+            let (read, along) = walked(&slanted(), &config);
+            assert_eq!((&read[..], along), (&["4006381333931".to_owned()][..], 1));
+            let (read, along) = walked(&a_pair(), &config);
+            let is_camera = matches!(profile, ScanProfile::Frame);
+            assert_eq!(along, usize::from(!is_camera), "{profile:?}");
+            assert_eq!(read.len(), 2 - usize::from(is_camera), "{profile:?}");
+        }
+        // it is a part of the direct stage
+        let without = ScanConfig {
+            direct: false,
+            ..unbounded(&ScanProfile::Fast)
+        };
+        assert_eq!(walked(&slanted(), &without).1, 0);
+    }
+
+    #[test]
+    fn it_is_asked_for_the_symbologies_it_reads() {
+        for (formats, along) in [
+            (vec![Symbology::QrCode, Symbology::DataMatrix], 0),
+            (vec![Symbology::Ean13], 1),
+            // read as the first two transforms of the enhance stage too
+            (vec![Symbology::Itf], 3),
+        ] {
+            let config = ScanConfig {
+                formats: formats.clone(),
+                ..unbounded(&ScanProfile::Fast)
+            };
+            let (read, own) = walked(&slanted(), &config);
+            assert_eq!(own, along, "{formats:?}");
+            assert_eq!(read.len(), usize::from(along == 1), "{formats:?}");
+        }
+    }
+
+    #[test]
+    fn it_reads_no_part_of_a_plane_without_bars_on_a_slant() {
+        let level = drawn(
+            &blank((900, 600)),
+            &ean13(),
+            (450.0, 300.0),
+            (4.0, 90.0),
+            0.0,
+        );
+        for profile in [ScanProfile::Frame, ScanProfile::Fast] {
+            let config = unbounded(&profile);
+            assert_eq!(walked(&blank((900, 600)), &config), (vec![], 0));
+            assert_eq!(walked(&level, &config).1, 0);
+            // stripes are no symbol
+            let stripes: Vec<bool> = (0..120).map(|at| at / 2 % 2 == 0).collect();
+            let page = drawn(
+                &blank((900, 600)),
+                &stripes,
+                (450.0, 300.0),
+                (4.0, 200.0),
+                45.0,
+            );
+            assert_eq!(walked(&page, &config), (vec![], 0));
+        }
+    }
+
+    /// A row that leaves the bars of an ITF by their side reads a part of it:
+    /// one that was read is asked again, in every profile.
+    #[test]
+    fn an_itf_read_is_asked_again() {
+        let modules = itf();
+        let whole = ["09506000134352".to_owned()];
+        for degrees in [15.0, 35.0, 60.0] {
+            let page = drawn(
+                &blank((900, 600)),
+                &modules,
+                (450.0, 300.0),
+                (4.0, 200.0),
+                degrees,
+            );
+            let (read, along) = walked(&page, &unbounded(&ScanProfile::Frame));
+            // once more at another size, where no row gives it
+            let sizes = 1 + usize::from(degrees > 20.0);
+            assert_eq!((&read[..], along), (&whole[..], sizes), "{degrees}");
+        }
+        // one along the rows is not
+        let page = drawn(
+            &blank((900, 600)),
+            &modules,
+            (450.0, 300.0),
+            (4.0, 200.0),
+            2.0,
+        );
+        let (read, along) = walked(&page, &unbounded(&ScanProfile::Frame));
+        assert_eq!((&read[..], along), (&whole[..], 0));
+    }
+
+    /// No check digit guards an ITF: the look reads it at two sizes. It is given
+    /// when both say one number. An EAN-13 has a check digit.
+    #[test]
+    fn an_itf_is_read_at_two_sizes() {
+        let turned = |modules: &[bool], module: f32| {
+            let (middle, tall) = ((450.0, 300.0), 15.0 * module);
+            drawn(&blank((900, 600)), modules, middle, (module, tall), 45.0)
+        };
+        let config = unbounded(&ScanProfile::Frame);
+        for (modules, module, along) in [
+            (itf(), 4.0, 2),
+            // its bars are fine: twice the size is the second one
+            (itf(), 2.5, 2),
+            (ean13(), 4.0, 1),
+        ] {
+            let (read, own) = walked(&turned(&modules, module), &config);
+            assert_eq!((read.len(), own), (1, along), "{module}");
+        }
+        // the second size is still there where the first takes all it can
+        let page = drawn(
+            &blank((1600, 1600)),
+            &itf(),
+            (800.0, 800.0),
+            (9.0, 700.0),
+            45.0,
+        );
+        let (read, own) = walked(&page, &config);
+        assert_eq!((&read[..], own), (&["09506000134352".to_owned()][..], 2));
+    }
+
+    fn looked(run: &mut Run<'_>, img: &LumaImage, config: &ScanConfig) -> Result<usize> {
+        DONE.with_borrow_mut(Vec::clear);
+        let mut stages = Vec::new();
+        let done = run.look_along((img, img), &StageFormats::of(config), config, &mut stages);
+        done.map(|()| DONE.take().len())
+    }
+
+    #[test]
+    fn it_does_not_start_past_the_deadline_nor_once_cancelled() {
+        let (img, config) = (slanted(), unbounded(&ScanProfile::Frame));
+        let cancel = CancelToken::new();
+        let mut late = Run::new(&cancel, Some(Instant::now()), (900, 600), Seed::default());
+        assert_eq!(looked(&mut late, &img, &config).unwrap(), 0);
+        assert!(late.cut, "the walk says that a planned part is missing");
+        // one that has nothing to ask is not cut for it
+        let mut late = Run::new(&cancel, Some(Instant::now()), (900, 600), Seed::default());
+        let codes = ScanConfig {
+            formats: vec![Symbology::QrCode],
+            ..config.clone()
+        };
+        assert_eq!(looked(&mut late, &img, &codes).unwrap(), 0);
+        assert!(!late.cut);
+        cancel.cancel();
+        let mut run = Run::new(&cancel, None, (900, 600), Seed::default());
+        let ended = looked(&mut run, &img, &config).unwrap_err();
+        assert_eq!(ended.code(), "QRS-005");
+    }
+
+    /// What it reads is left out when a code published before would be so no
+    /// more: here the last of the sixteen that a report holds.
+    #[test]
+    fn it_takes_no_code_away() {
+        let (img, config) = (slanted(), unbounded(&ScanProfile::Fast));
+        let cancel = CancelToken::new();
+        for (others, is_added) in [(15, true), (16, false)] {
+            let mut run = Run::new(&cancel, None, (900, 600), Seed::default());
+            run.attempts = 1;
+            for index in 0..others {
+                let key = ContentKey {
+                    raw: format!("{index:02}").into_bytes(),
+                    eci: EciEvidence::NoEci,
+                    fnc1: Fnc1::None,
+                };
+                // read after what the look reads, which comes before them
+                let rank = Rank {
+                    attempt: 9,
+                    source: 0,
+                    index,
+                };
+                let mut own = Read::new(Symbology::Code39, key, EngineKind::Rxing, rank);
+                let line = [(10.0, 5.0), (90.0, 5.0)].map(|(x, y)| Point { x, y });
+                own.observations = vec![Observation {
+                    footprint: Footprint::candidate(
+                        Kind::Segment,
+                        line.to_vec(),
+                        EngineKind::Rxing,
+                    ),
+                    rank,
+                    side: 900,
+                }];
+                run.store.collect(own);
+            }
+            assert!(looked(&mut run, &img, &config).unwrap() > 0);
+            let read = run.store.reconcile();
+            assert_eq!(read.len(), 16);
+            let own = read.iter().any(|own| own.key.raw == b"4006381333931");
+            assert_eq!(own, is_added, "{others}");
+            // the walk is back on its own image
+            assert!(run.window.is_none());
+        }
+    }
+
+    #[test]
+    fn a_count_of_pixels_bounds_what_it_reads() {
+        // bars of chance on a slant over all of a page: the place takes all the
+        // pixels there are, and is read once
+        let mut seed = 7u32;
+        let mut modules = vec![true];
+        while modules.len() < 200 {
+            seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+            let dark = !modules[modules.len() - 1];
+            modules.extend(std::iter::repeat_n(dark, 1 + (seed >> 16) as usize % 4));
+        }
+        let page = drawn(
+            &blank((1800, 1800)),
+            &modules,
+            (900.0, 900.0),
+            (6.0, 1100.0),
+            45.0,
+        );
+        let config = unbounded(&ScanProfile::Fast);
+        assert_eq!(walked(&page, &config).1, 1);
+
+        let source = blank((3000, 3000));
+        let coarse = blank((1000, 1000));
+        let place = |size: (u32, u32)| Laid {
+            from: Point { x: 200.0, y: 100.0 },
+            along: Point { x: 0.6, y: 0.8 },
+            size,
+        };
+        let of = |size, pixels| Slanted::of(place(size), (&coarse, &source), pixels);
+        // twice the plane at most, though the picture has three pixels for one
+        let own = of((300, 100), SLANTED_PIXELS);
+        assert_eq!((own.size, own.of.width()), ((600, 200), 3000));
+        assert_eq!(own.window, own.in_the_picture);
+        assert_eq!(own.window.from, Point { x: 600.0, y: 300.0 });
+        assert_eq!(own.window.size, (900, 300));
+        // in the pixels that are left, of the plane when it has as many
+        for pixels in [100_000, 30_000, 5_000] {
+            let own = of((300, 100), pixels);
+            assert!(own.pixels() <= pixels && own.pixels() * 10 > pixels * 9);
+            assert_eq!(own.of.width(), if pixels > 30_000 { 3000 } else { 1000 });
+            assert_eq!(own.in_the_picture.size, (900, 300));
+        }
+        // and twice its own size, in no more than those left after it
+        assert_eq!(own.scaled(2.0, SLANTED_PIXELS).size, (1200, 400));
+        // a second size is a quarter more on a side at least, or as much less
+        assert_eq!(own.scaled(0.75, SLANTED_PIXELS).size, (450, 150));
+        for (times, pixels, is_another) in [
+            (0.75, SLANTED_PIXELS, true),
+            (2.0, SLANTED_PIXELS, true),
+            (2.0, 190_000, true),
+            (2.0, 180_000, false),
+            (1.0, SLANTED_PIXELS, false),
+        ] {
+            let again = own.scaled(times, pixels);
+            assert_eq!(again.is_another_than(&own), is_another, "{times} {pixels}");
+        }
+        let less = own.scaled(2.0, 300_000);
+        assert!(
+            less.pixels() <= 300_000 && less.size.0 > 900,
+            "{:?}",
+            less.size
+        );
+        assert_eq!(less.window, own.window);
     }
 }

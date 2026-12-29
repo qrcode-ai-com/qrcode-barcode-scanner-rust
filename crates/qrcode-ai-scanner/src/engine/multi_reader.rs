@@ -338,6 +338,8 @@ pub(super) struct FormatReader<'k> {
     whole: bool,
     /// The image being read is the inverted one (`AlsoInverted`).
     inverted: bool,
+    /// Its linear rows are laid across known bars ([`Self::of_laid_bars`]).
+    laid: bool,
     passed_over: Vec<BarcodeFormat>,
     /// How far its pass may go: asked again before each linear format read
     /// alone (change 9), and whether it is long past the scan's time before
@@ -416,6 +418,7 @@ impl<'k> FormatReader<'k> {
             offset: (0, 0),
             whole: true,
             inverted: false,
+            laid: false,
             passed_over: Vec::new(),
             reach: None,
             panics: 0,
@@ -431,6 +434,13 @@ impl<'k> FormatReader<'k> {
     /// The reader of one pass, which may go as far as `reach`.
     pub(super) fn within(mut self, reach: &'k Reach<'k>) -> Self {
         self.reach = Some(reach);
+        self
+    }
+
+    /// The reader of an image laid along its bars: its linear rows alone, for
+    /// its columns cross none ([`linear_rows::read_laid`]).
+    pub(super) fn of_laid_bars(mut self) -> Self {
+        self.laid = true;
         self
     }
 
@@ -462,7 +472,7 @@ impl<'k> FormatReader<'k> {
         let (width, height) = (view.image().get_width(), view.image().get_height());
         let (keep, offset, reach) = (self.keep, self.offset, self.reach);
         let whole = self.whole;
-        let inverted = self.inverted;
+        let (inverted, laid) = (self.inverted, self.laid);
         let keep = |result: &RXingResult| {
             let (mut result, _) = normalized(result.clone(), width, height);
             if inverted {
@@ -478,7 +488,11 @@ impl<'k> FormatReader<'k> {
                 break_down(&|broken| formats.contains(&broken));
                 #[cfg(not(test))]
                 let _ = formats;
-                linear_rows::read(view, hints, whole, &keep, refusals)
+                if laid {
+                    linear_rows::read_laid(view, hints, &keep, refusals)
+                } else {
+                    linear_rows::read(view, hints, whole, &keep, refusals)
+                }
             })
         };
         if let Some(read) = read(&LINEAR, hints) {

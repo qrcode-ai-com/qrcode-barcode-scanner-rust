@@ -340,14 +340,29 @@ fn a_part_of_a_turned_itf_is_not_published_beside_the_whole_or_alone() {
             [(Symbology::Itf, digits.to_owned())]
         );
     }
-    // where no line crosses the whole symbol nothing is read, and no part of
-    // it is given for the number
+    // where no row crosses the whole symbol it is read along its bars, and no
+    // part of it is given for the number. Turned further, where the picture cuts
+    // its first digits or its last, nothing is read
     for (digits, module, tall, degrees) in [
         ("00517913580247", 2.0, 40.0, 9.0),
         ("00591901234568", 2.5, 50.0, 10.0),
         ("01701716049383", 2.5, 50.0, 9.0),
     ] {
-        assert_eq!(turned_itf(digits, module, tall, degrees), []);
+        assert_eq!(
+            turned_itf(digits, module, tall, degrees),
+            [(Symbology::Itf, digits.to_owned())]
+        );
+        for x in [90.0, 330.0] {
+            let drawn = Drawn {
+                module,
+                tall,
+                degrees: degrees + 20.0,
+                at: (x, 100.0),
+                grown: 0.0,
+            };
+            let cut = Page::blank(420, 200).draw(&itf(digits), drawn);
+            assert_eq!(cut.read(), [], "{digits} at {x}");
+        }
     }
 }
 

@@ -678,6 +678,36 @@ impl ReadStore {
         (places, every)
     }
 
+    /// The line of each read of an ITF that stands and that the acceptance
+    /// admits, among its [`ReadStore::places`].
+    #[cfg(feature = "engine-rxing")]
+    pub(crate) fn itf_lines(&self) -> Vec<Vec<Point>> {
+        self.accepted()
+            .iter()
+            .filter(|read| read.symbology == Symbology::Itf)
+            .flat_map(|read| &read.observations)
+            .filter_map(|own| own.footprint.axis().map(|axis| axis.to_vec()))
+            .collect()
+    }
+
+    /// Whether a read made in attempt `attempt` or later stands that the
+    /// acceptance admits.
+    #[cfg(feature = "engine-rxing")]
+    pub(crate) fn reads_since(&self, attempt: u32) -> bool {
+        self.accepted()
+            .iter()
+            .any(|read| read.last_attempt >= attempt)
+    }
+
+    /// Whether a read of `symbology` stands that no other confirms yet
+    /// ([`confirmed`]).
+    #[cfg(feature = "engine-rxing")]
+    pub(crate) fn waits(&self, symbology: Symbology) -> bool {
+        let live = self.live();
+        live.iter()
+            .any(|read| read.symbology == symbology && !confirmed(&live, symbology, &read.key.raw))
+    }
+
     /// Whether a read of the QR family stands that the acceptance admits.
     pub(crate) fn reads_a_qr_code(&self) -> bool {
         self.accepted()
@@ -686,12 +716,14 @@ impl ReadStore {
     }
 
     /// Whether each content `before` publishes is still published: its
-    /// symbology, with an account that agrees.
+    /// symbology, with an account that agrees. A part of a symbol that was found
+    /// whole ([`cut_short`]) is.
     pub(crate) fn publishes_all_of(&self, before: &Self) -> bool {
-        let now = self.reconcile();
+        let (now, live) = (self.reconcile(), self.live());
         before.reconcile().iter().all(|own| {
             now.iter()
                 .any(|d| d.symbology == own.symbology && d.key.agrees(&own.key))
+                || cut_short(&live, own.symbology, &own.key.raw, &own.observations)
         })
     }
 
@@ -779,6 +811,9 @@ impl ReadStore {
 /// share the refusal (both engines sample the same damaged modules); one
 /// read keeping a margin of zero or more admits them all.
 fn admitted(live: &[Read], read: &Read) -> bool {
+    if cut_short(live, read.symbology, &read.key.raw, &read.observations) {
+        return false;
+    }
     if read.needs_confirmation && !confirmed(live, read.symbology, &read.key.raw) {
         return false;
     }
@@ -791,6 +826,70 @@ fn admitted(live: &[Read], read: &Read) -> bool {
         })
         .peekable();
     known.peek().is_none() || known.any(|margin| margin >= 0)
+}
+
+/// Whether what a linear read that carries `raw` was read along is a part of
+/// another symbol, every line of it:
+///
+/// - of a longer ITF: a line that leaves the bars of a turned one by their side
+///   can end where they look like its stop pattern. It lies over the bars of one
+///   number that holds its digits, from where they start there to where they end,
+///   a tenth of its length more or less;
+/// - of any symbol whose bars a longer line follows on a slant, where the two
+///   cross ([`occurrence::crosses_a_longer`]).
+fn cut_short(live: &[Read], symbology: Symbology, raw: &[u8], lines: &[Observation]) -> bool {
+    if !symbology.is_linear() || lines.is_empty() {
+        return false;
+    }
+    let holds = |read: &Read, line: [Point; 2]| {
+        let own = &read.key.raw;
+        let is_longer =
+            symbology == Symbology::Itf && read.symbology == symbology && own.len() > raw.len();
+        let is_other = (read.symbology, own.as_slice()) != (symbology, raw)
+            && read.symbology.is_linear()
+            && confirmed(live, read.symbology, own);
+        let axes = read.observations.iter();
+        axes.filter_map(|seen| seen.footprint.axis()).any(|axis| {
+            is_longer && lies_on_its_digits((raw, line), (own, axis))
+                || is_other && occurrence::crosses_a_longer(line, axis)
+        })
+    };
+    lines.iter().all(|line| {
+        line.footprint
+            .axis()
+            .is_some_and(|line| live.iter().any(|read| holds(read, line)))
+    })
+}
+
+/// Whether the line of the digits `raw` runs, along the line of `whole`, from
+/// where these digits start in it to where they end, read either way.
+#[expect(
+    clippy::cast_precision_loss,
+    reason = "digits of a number that one row of an image holds"
+)]
+fn lies_on_its_digits(
+    (raw, line): (&[u8], [Point; 2]),
+    (whole, [from, to]): (&[u8], [Point; 2]),
+) -> bool {
+    let (x, y) = (to.x - from.x, to.y - from.y);
+    let length = x * x + y * y;
+    // parts of its length: along it, and beside it
+    let along = line.map(|p| ((p.x - from.x) * x + (p.y - from.y) * y) / length);
+    let beside = line.map(|p| ((p.y - from.y) * x - (p.x - from.x) * y) / length);
+    if beside.into_iter().any(|own| own.abs() > 1.0) {
+        return false;
+    }
+    let (low, high) = (along[0].min(along[1]), along[0].max(along[1]));
+    let part = |digits: usize| digits as f32 / whole.len() as f32;
+    let near = |a: f32, b: f32| (a - b).abs() <= 0.1;
+    whole
+        .windows(raw.len())
+        .enumerate()
+        .filter(|(_, own)| *own == raw)
+        .map(|(at, _)| (part(at), part(at + raw.len())))
+        .any(|(start, end)| {
+            near(low, start) && near(high, end) || near(low, 1.0 - end) && near(high, 1.0 - start)
+        })
 }
 
 /// Whether reads of `symbology` and `raw` stand confirmed: one of them needs
@@ -1244,6 +1343,125 @@ mod tests {
             store.qr_regions(),
             [region_at(10.0, None), region_at(210.0, None)]
         );
+    }
+
+    /// The `n`-th read of a set: an ITF read along `line`.
+    #[cfg(feature = "engine-rxing")]
+    fn itf(n: u32, digits: &str, line: [(f32, f32); 2]) -> Read {
+        let mut hit = read(n, digits.as_bytes(), NoEci, X, None);
+        hit.symbology = Symbology::Itf;
+        hit.observations = vec![Observation {
+            footprint: occurrence::Footprint::candidate(
+                occurrence::Kind::Segment,
+                line.map(|(x, y)| Point { x, y }).to_vec(),
+                X,
+            ),
+            rank: hit.rank,
+            side: 1000,
+        }];
+        hit
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn the_part_of_an_itf_gives_way_to_the_whole_one() {
+        // fourteen digits along a slant of 45 degrees, and rows that leave the
+        // bars by their side
+        let whole = itf(1, "09506000134352", [(100.0, 100.0), (380.0, 380.0)]);
+        let published = |part: Read, whole: Option<Read>| -> Vec<String> {
+            let mut store = store([part], &[]);
+            if let Some(whole) = whole {
+                store.collect(whole);
+            }
+            let read = store.reconcile().into_iter();
+            read.map(|own| String::from_utf8(own.key.raw).unwrap())
+                .collect()
+        };
+        let part = |digits: &str, line| published(itf(0, digits, line), Some(whole.clone()));
+        let is_told = ["09506000134352"];
+        // the first six digits, the last six, and those read from the other end
+        let first = [(100.0, 100.0), (220.0, 220.0)];
+        let last = [(260.0, 260.0), (380.0, 380.0)];
+        assert_eq!(part("095060", first), is_told);
+        assert_eq!(part("134352", last), is_told);
+        // a row that crosses the same digits
+        assert_eq!(part("095060", [(75.0, 165.0), (245.0, 165.0)]), is_told);
+        // alone it is all there is
+        let alone = published(itf(0, "095060", first), None);
+        assert_eq!(alone, ["095060"]);
+        // other digits, these digits where they are not, and a label beside it
+        for (digits, line) in [
+            ("095061", first),
+            ("095060", [(170.0, 170.0), (290.0, 290.0)]),
+            ("095060", [(700.0, 100.0), (820.0, 220.0)]),
+        ] {
+            assert_eq!(part(digits, line).len(), 2, "{digits} {line:?}");
+        }
+        // one that was read beside it too is a symbol of its own
+        let mut twice = itf(0, "095060", first);
+        let beside = itf(0, "095060", [(700.0, 100.0), (820.0, 220.0)]);
+        twice.observations.extend(beside.observations);
+        assert_eq!(published(twice, Some(whole.clone())).len(), 2);
+        // the look that finds the whole one keeps it: nothing is lost by it
+        let before = store([itf(0, "095060", first)], &[]);
+        let mut after = before.clone();
+        after.collect(whole);
+        assert!(after.publishes_all_of(&before));
+        assert!(!before.publishes_all_of(&after));
+        assert_eq!(before.itf_lines().len(), 1);
+        assert!(after.reads_since(1) && !after.reads_since(2));
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn only_an_itf_is_cut_short() {
+        // a Code 128 holds a check character: its part is another symbol
+        let line = [(100.0, 100.0), (220.0, 100.0)];
+        let long = [(100.0, 100.0), (380.0, 100.0)];
+        let mut reads = [itf(0, "095060", line), itf(1, "09506000134352", long)];
+        for read in &mut reads {
+            read.symbology = Symbology::Code128;
+        }
+        assert_eq!(store(reads, &[]).reconcile().len(), 2);
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_row_across_the_bars_of_a_longer_symbol_gives_way_to_it() {
+        // an EAN-13 along a slant of 30 degrees, and a UPC-E that a row reads
+        // where it crosses some of these bars
+        let of = |n: u32, symbology: Symbology, digits: &str, line: [(f32, f32); 2]| {
+            let mut hit = itf(n, digits, line);
+            hit.symbology = symbology;
+            hit
+        };
+        let ean = || {
+            of(
+                1,
+                Symbology::Ean13,
+                "9506000134352",
+                [(100.0, 100.0), (360.0, 250.0)],
+            )
+        };
+        let told = |line, mut long: Read, needs_confirmation| {
+            long.needs_confirmation = needs_confirmation;
+            let short = of(0, Symbology::UpcE, "01234565", line);
+            let store = store([short, long], &[]);
+            let read = store.reconcile().into_iter();
+            read.map(|own| own.symbology).collect::<Vec<_>>()
+        };
+        let across = [(150.0, 170.0), (290.0, 170.0)];
+        assert_eq!(told(across, ean(), false), [Symbology::Ean13]);
+        // one that is not published itself takes nothing away
+        assert_eq!(told(across, ean(), true), [Symbology::UpcE]);
+        // a symbol beside it, one as long, and one that lies as it does
+        for line in [
+            [(150.0, 260.0), (290.0, 260.0)],
+            [(100.0, 170.0), (360.0, 170.0)],
+            [(150.0, 128.0), (270.0, 200.0)],
+        ] {
+            assert_eq!(told(line, ean(), false).len(), 2, "{line:?}");
+        }
     }
 
     #[test]

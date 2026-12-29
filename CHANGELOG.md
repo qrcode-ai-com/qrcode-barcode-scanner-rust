@@ -8,6 +8,38 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Added
 
+- **A barcode is read at every angle.** The readers follow the rows and the
+  columns of a picture. A barcode that lies on a slant was therefore not read
+  past a turn that depends on the height of its bars, however sharp the picture:
+  from 40 degrees for a tall one, from 15 for a low one. The scanner now looks
+  for bars that lie on a slant, and reads them along their own direction. There
+  is no option to set. For a caller:
+  - of 1,368 sharp drawn barcodes, EAN-13, EAN-8, UPC-A, UPC-E, Code 128 and ITF
+    at every five degrees, with bars 20, 40 and 69 modules high, `fast` read 811
+    and now reads 1,363. Of 1,260 blurred ones, half of them noisy too, it read
+    633 and now reads 1,170;
+  - it does so for EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93,
+    Codabar, ITF and Telepen, and not for the DataBar family, which is read as
+    far as before;
+  - `full`, `fast` and `frame` do it when the picture gave nothing at its full
+    size. `full` and `fast` also do it beside the codes that they have read.
+    `frame` does not: with a camera, a barcode on a slant beside another code
+    waits for a picture without that code;
+  - the place of the code is the one in your picture, on its slant;
+  - a number read this way passes the same checks as any other, and two more. One
+    read in a part of the bars of another symbol is refused, and so is an EAN, a
+    UPC or a Code 128 that does not agree with the light of its bars. An ITF has
+    no check digit: its line crosses all of its bars, and a second size of the
+    place gives the same number;
+  - there is an end to it: the parts read hold 1,048,576 pixels between them at
+    most. A scan whose budget ends before that says so in
+    `trace.budget_exhausted`;
+  - some barcodes stay out of its reach (spec/07 property 13): light bars on a
+    dark ground; bars that bend, on a crumpled bag or around a bottle; bars
+    lower than some 20 pixels; and many small labels on one slant, close
+    together;
+  - the reads count with the `direct` stage in the trace. A code read before can
+    gain a copy.
 - **The `full` profile reads small codes in large photographs.** A picture of
   more than 2,048 pixels a side is made smaller before the readers see it, and a
   small code in a photograph of 12 megapixels could lose its modules there. The
@@ -23,15 +55,16 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     `ScanProfile::Custom` does when it sets `deep` and `direct`;
   - there is an end to it: the parts read hold 1,048,576 pixels between them at
     most, and a picture of more than 4,096 pixels a side is read at 4,096. These
-    parts are the only images larger than 2,048 pixels a side that the readers
-    see;
+    parts, and those of a barcode on a slant, are the only images larger than
+    2,048 pixels a side that the readers see;
   - some codes stay out of its reach (spec/07 property 12): a Data Matrix, an
     Aztec or a MaxiCode symbol too small for the smaller image; a QR Code of
     version 14 or more, 73 modules a side and up, which it rarely reads; a small
     light QR Code on a dark ground beside a code that was read; and a large sheet
     of small codes close together, which is one part with too many pixels;
-  - like the rest of the scanner, it can give a piece of an ITF barcode for the
-    whole one: the reader checks no digit that would tell them apart;
+  - like the rest of the scanner, it can give a piece of an ITF barcode where it
+    does not read the whole one: the reader checks no digit that would tell them
+    apart;
   - the reads count with the `direct` stage in the trace, and the places are
     those of the original picture. A code read before can gain one or more
     copies, a place where it had none, or a second reader.
@@ -107,6 +140,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Fixed
 
+- **A turned ITF barcode no longer comes back as a part of its number.** An ITF
+  has no check digit that the reader can hold it to, so a part of one can pass
+  for a whole one. The scanner now reads a turned one along its bars, in every
+  profile, and refuses a shorter number that lies on the very digits of a longer
+  one. Of 228 drawn ones, at every five degrees, `fast` gave a part for 19 and
+  now gives none. A short ITF printed beside a long one is still read.
 - **A small Code 128 no longer comes back as other characters.** Under two
   pixels a module, or where the bars are printed wide or thin, a row of a Code
   128 can give other characters whose check character is right, and the rows

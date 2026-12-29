@@ -242,11 +242,12 @@ fn alike_enough(symbology: Symbology, raw: &[u8]) -> Option<f32> {
 /// read whose light lies on beside it is kept where nothing reads beside it
 /// ([`SecondLines::Alike`]). In a reduced image it waits for the full one,
 /// where the same bars are read better: most whole misreads of a Code 128
-/// are made on reduced images.
+/// are made on reduced images. `laid`: it was laid along bars that were looked for
+/// on a slant.
 pub(crate) fn keeps(
     img: &LumaImage,
     hit: &RawDetection,
-    own_size: bool,
+    (own_size, laid): (bool, bool),
     cancelled: &dyn Fn() -> bool,
     panics: &mut u8,
 ) -> bool {
@@ -255,7 +256,7 @@ pub(crate) fn keeps(
     }
     let said = match hit.second_lines {
         Some(said) => said,
-        None if its_row_refuses(img, hit) => SecondLines::Another,
+        None if its_row_refuses(img, hit, laid) => SecondLines::Another,
         None => ask_the_second_lines(img, hit, cancelled, panics),
     };
     if cancelled() {
@@ -295,6 +296,8 @@ pub(crate) struct Judge<'i> {
     /// and bars, with the rows that were ([`MOST_LIT`]).
     unlit: RefCell<Vec<(Asked, usize)>>,
     panics: Cell<u8>,
+    /// The image is laid along bars that were looked for on a slant.
+    laid: bool,
 }
 
 /// Refused contents of one symbology a [`Judge`] looks for second lines of.
@@ -366,7 +369,15 @@ impl<'i> Judge<'i> {
             asked: RefCell::new(Vec::new()),
             unlit: RefCell::new(Vec::new()),
             panics: Cell::new(0),
+            laid: false,
         }
+    }
+
+    /// The same for an image laid along its bars: a read explains the light of its
+    /// row, or is refused.
+    pub(crate) fn of_laid_bars(mut self) -> Self {
+        self.laid = true;
+        self
     }
 
     /// What the rule says of `hit`, a read of the image: it keeps
@@ -437,7 +448,7 @@ impl<'i> Judge<'i> {
         if before.as_ref().is_some_and(|(_, rows)| *rows >= MOST_LIT) {
             return true;
         }
-        if !its_row_refuses(self.img, hit) {
+        if !its_row_refuses(self.img, hit, self.laid) {
             return false;
         }
         if let Some((_, rows)) = before {
@@ -528,12 +539,19 @@ fn has_a_light_to_ask(symbology: Symbology) -> bool {
 
 /// Whether the row that read `hit` says that no such symbol lies there: its
 /// light gives another number or none, or its bars are a part of a longer one.
-fn its_row_refuses(img: &LumaImage, hit: &RawDetection) -> bool {
+/// `laid`: the image was laid along bars that were looked for on a slant.
+fn its_row_refuses(img: &LumaImage, hit: &RawDetection, laid: bool) -> bool {
     match ends_of(img, hit) {
         Ends::AmongBars => true,
         ends => {
-            let bare = hit.cropped || ends == Ends::Bare;
-            its_row_says_another_number(img, hit, light::most_unexplained(hit.symbology, bare))
+            let setting = if laid {
+                light::Setting::Laid
+            } else if hit.cropped || ends == Ends::Bare {
+                light::Setting::Bare
+            } else {
+                light::Setting::Quiet
+            };
+            its_row_says_another_number(img, hit, Some(setting))
         }
     }
 }
@@ -788,19 +806,23 @@ fn goes_on_beside(img: &LumaImage, hit: &RawDetection, line: &ScanLine, end: f32
 }
 
 /// Whether the light of the row that read `hit`, an EAN-13, a UPC-A, an
-/// EAN-8 or a UPC-E, says another number than the one read, or, where more
-/// than `most` of its variation is left unexplained, none. That of a Code 128:
-/// whether it says other characters.
-fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection, most: Option<f64>) -> bool {
+/// EAN-8 or a UPC-E, says another number than the one read, or, where `setting`
+/// asks for it, none. That of a Code 128: whether it says other characters.
+fn its_row_says_another_number(
+    img: &LumaImage,
+    hit: &RawDetection,
+    setting: Option<light::Setting>,
+) -> bool {
     if !has_a_light_to_ask(hit.symbology) {
         return false;
     }
     ScanLine::of(hit).is_some_and(|line| {
         let (pixels, ends) = line.laid(img);
         if hit.symbology == Symbology::Code128 {
-            return light::says_other_characters(&hit.characters, &pixels, ends);
+            let laid = setting == Some(light::Setting::Laid);
+            return light::says_other_characters(&hit.characters, &pixels, ends, laid);
         }
-        light::says_another_number(hit.symbology, &hit.raw, &pixels, ends, most)
+        light::says_another_number(hit.symbology, &hit.raw, &pixels, ends, setting)
     })
 }
 
@@ -1727,7 +1749,7 @@ mod tests {
                 .collect();
             let plane = LumaImage::new(row.repeat(60), plane.width(), 60);
             assert_eq!(ends_of(&plane, &hit), ends, "{after}");
-            assert_eq!(its_row_refuses(&plane, &hit), refused, "{after}");
+            assert_eq!(its_row_refuses(&plane, &hit, false), refused, "{after}");
         }
     }
 
@@ -1808,7 +1830,7 @@ mod tests {
         let read = |img: &LumaImage| {
             let filter = FormatFilter::Only(Symbology::Code39);
             let mut reads = decode_filtered(img, filter).detections;
-            reads.retain(|hit| keeps(img, hit, true, &|| false, &mut 0));
+            reads.retain(|hit| keeps(img, hit, (true, false), &|| false, &mut 0));
             reads
         };
         let clean = read(&picture(0..0));
@@ -1936,9 +1958,9 @@ mod tests {
                 for mut hit in reads.into_iter().filter(|hit| hit.characters == READ) {
                     asked[i] += 1;
                     let case = format!("{way}, {module} px, {eighths}/8");
-                    assert!(!its_row_refuses(&img, &hit), "{case}");
+                    assert!(!its_row_refuses(&img, &hit, false), "{case}");
                     hit.characters = WRONG.to_vec();
-                    assert!(its_row_refuses(&img, &hit), "{case}");
+                    assert!(its_row_refuses(&img, &hit, false), "{case}");
                 }
             }
         }
@@ -2074,11 +2096,12 @@ mod tests {
     fn a_read_nothing_reads_beside_is_kept_by_its_light_at_the_images_own_size() {
         let plane = plane(100, 20..80, 0.0);
         let mut hit = read(&plane);
-        let kept = |hit: &RawDetection, own_size| keeps(&plane, hit, own_size, &|| false, &mut 0);
+        let kept =
+            |hit: &RawDetection, own_size| keeps(&plane, hit, (own_size, false), &|| false, &mut 0);
         hit.second_lines = Some(SecondLines::Alike);
         assert!(kept(&hit, true));
         assert!(!kept(&hit, false));
-        assert!(!keeps(&plane, &hit, true, &|| true, &mut 0));
+        assert!(!keeps(&plane, &hit, (true, false), &|| true, &mut 0));
         for said in [SecondLines::Another, SecondLines::Nothing] {
             hit.second_lines = Some(said);
             assert!(!kept(&hit, true), "{said:?}");

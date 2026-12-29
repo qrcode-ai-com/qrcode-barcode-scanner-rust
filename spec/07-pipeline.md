@@ -9,11 +9,12 @@ ImageInput (Encoded | Opened | Rgba8 | Luma8)
   → luma (+ lazy RGB planes): BT.601 weights for Rgba8 pixels and for a
     picture with transparency, BT.709 weights for an opaque picture file
   → cap to max_engine_side (engines never see larger, but for the parts of
-    the picture that property 12 bounds; corners rescale back)
+    the picture that properties 12 and 13 bound; corners rescale back)
   → S1 pyramid   ≤512px downscale (cheapest, often best on artistic)
   → S2 direct    full-resolution luma; where S1 read codes, only what may
                  stand beside them, and once more around the QR Codes
-                 already read (`full` and `fast`, property 2)
+                 already read (`full` and `fast`, property 2); then the
+                 barcodes laid on a slant (property 13)
   → S3 enhance   otsu · invert · contrast stretch · R/G/B channel planes
   → S4 deep      15 rungs (12 contrast boosts + 3 morphological closes)
                  + size × stretch × {otsu, invert} grid
@@ -651,6 +652,106 @@ Normative properties:
    or more, 73 modules a side and up, is wider than the part around each of its
    finder patterns, and these parts do not meet: it is rarely read this way.
 
+13. **A barcode on a slant is read along its own bars.** The linear readers
+   follow the rows and the columns of an image. Bars turned away from both are
+   read as long as one of these lines still crosses every one of them, so up to
+   a turn that the height of the bars decides: past it no line of the image
+   holds the whole symbol, however sharp the picture. A walk that plans S2
+   (`direct` on: every profile) therefore asks its working plane where bars are
+   laid on a slant and which way, and reads them that way.
+
+   It asks:
+   - in every profile, after S2, when S1 and S2 have read nothing;
+   - in a walk that goes on past the direct stage (`enhance` or `deep` on:
+     `full` and `fast`), when S1 or S2 has read codes, after the passes of
+     property 2: another code can lie on a slant beside them;
+   - in every profile when one of these codes is an ITF: a line that leaves the
+     bars of a turned one by their side can read a part of its number
+     (§ Acceptance, rule 3).
+
+   It does not ask where a code was read at a place that no reader measured,
+   for the bars of that one would be taken for another's, nor when `formats`
+   names none of the symbologies below. `frame` thus leaves a barcode on a slant
+   beside another code to the next picture. Past the deadline the question is
+   not asked, no place is read, and the report says so
+   (`trace.budget_exhausted`).
+
+   - *Where bars lie.* The plane is cut in squares of 16 pixels a side, and one
+     row in two of each is looked at. A square counts when its light changes
+     enough, and more than half of it along one direction: across the bars.
+     Squares that change one way, within fifteen degrees, and lie two squares
+     apart at most are one place, of four squares or more. A place within two
+     degrees of the rows or the columns is left to them, and so is one within six
+     whose bars are high enough: a row that crosses them all goes down half of
+     their height at most. So is one that a code already read stands in: around
+     the middle of the outline of a matrix code, or of a line over two thirds of
+     its bars, an ITF apart. The 32 largest are kept.
+   - *Whether they are a barcode.* Boards, blinds, cloth and print change one
+     way too. Of seven lines laid across the place, two must cross the same
+     bars, which start and end alike on both and change two times in three at
+     the same places: twenty changes of light or more, some bars or some spaces
+     half as wide again as others, and at each end a light space three and a
+     half times as wide as the mean of the twelve bars and spaces beside it. The
+     edge of the picture can cut one of these two.
+   - *The read.* The pixels of the place are taken from the picture itself,
+     along that direction, at twice the scale of the working plane at most, and
+     each is the mean of those one module above and below it: along the bars
+     that takes the noise and leaves the edges. Past the edge of the picture
+     stands the darkest of them, for light there would close a symbol that the
+     edge cuts in one of its spaces. The place is then read for EAN-13, EAN-8,
+     UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF and Telepen: once at
+     that size, and once at twice that size where a module is under three
+     pixels. Its rows are read, and not its columns, which run along the bars,
+     nor its opposite, for the light spaces above say that the bars are dark.
+     When neither size gives a read and the walk plans S3, the first two
+     transforms of that stage follow, its threshold and its contrast stretch.
+     The places are read the largest first, and hold 1,048,576 pixels between
+     them at most, every read of each counted: a place that would take more than
+     16/25 of what is left is read smaller, and a read that would take more than
+     what is left is left out. That count bounds the look whatever the image
+     shows.
+   - *A part of the bars.* The readers of EAN and UPC ask for three modules of
+     light around a symbol, and an ITF has as much between two of its bars. A
+     read of one of the four whose line lies in the bars that two of the seven
+     lines crossed, and which go on past it by more than one of its digits, is
+     refused.
+   - *An ITF.* It has no check digit and no fixed length, so a part of one, or a
+     blurred one read wrong, looks as good as the whole. Here it is given on two
+     conditions more. Two of the seven lines crossed the bars it is read on, and
+     its line runs over all of them, from the first to the last, the width of
+     one of its digits more or less. And two sizes of its place agree on the
+     number, one a quarter larger than the other at least, as for the
+     symbologies that wait for an independent confirmation (§ Acceptance, rule
+     2), or a read of S1 or S2 does. The size that is missing is three quarters
+     of the place, then twice the place, and three times the place where twice
+     it was read already.
+
+   - *The light of its bars.* An EAN-13, a UPC-A, an EAN-8, a UPC-E or a Code
+     128 explains its row as one read without a quiet zone does: when its modules
+     leave more than 10 % of the variation of the row, it is refused (§ Acceptance,
+     rule 3). On a round product the bars come nearer to each other toward one
+     end. Where the modules leave more than that laid evenly between the two ends,
+     the middle of the symbol is looked for up to six modules to each side.
+
+   Such a read is one of any attempt: the same refusals, the same acceptance,
+   and geometry in the pixels of the original image.
+   Each place has four confirmation decodes of its own at most (§ Acceptance),
+   at three quarters of the size it is read at, which the count leaves out. The
+   look adds codes, and copies of one already read; the only reads it takes away
+   are the part of an ITF and a symbol across another (§ Acceptance, rule 3).
+   When what it reads would withhold another content that was published, all of
+   it is left out. A read of it ends no walk: when S1 and S2 gave nothing, S3
+   and S4 run as they would have, and another code of the picture is not lost to
+   it. Its time and its reads count with the direct stage in `trace.stages[]`.
+
+   What it does not read: the DataBar family, which is read as far as rows and
+   columns cross it; light bars on a dark ground; a symbol whose quiet zone the
+   edge of the picture cuts; bars that turn along the symbol, on a bottle or a
+   crumpled bag; bars that fill too few of these squares, lower than some 20
+   pixels of the working plane; and a sheet of many small labels on one slant
+   close together, which is one place, read smaller than it is when it is larger
+   than the count.
+
 ## Acceptance
 
 Every read the walk collects is weighed over the whole walk before it may
@@ -953,6 +1054,22 @@ protects reads it agrees with.
    the four symbologies. Known losses: an EAN-8 or a UPC-E cropped at both
    ends, and a cropped symbol in a picture that also holds a code of
    another kind, whose regions are parts of the picture.
+
+   **A part of an ITF.** An ITF ends in two bars and a space that its own digits
+   can draw. A row that leaves the bars of a turned one by their side can read
+   its first digits, or its last, as a whole number, and the rows beside it read
+   them again. The short number is refused when the walk also reads a longer ITF,
+   along its bars (property 13) or on another row, that holds these digits, and
+   when every line of the short one runs over the bars of these very digits, from
+   where they start to where they end, within a tenth of the length of the long
+   one. A short number that was read at another place too is a symbol of its own
+   and stays.
+
+   **A symbol across another.** A row that crosses some of the bars of a turned
+   EAN-13 can read a UPC-E there. Two printed symbols do not lie on each other: a
+   linear read is refused when each of its lines crosses, on a slant of 2° to
+   88°, the line of another content that was read, stands confirmed, and is half
+   as long again or more.
 
    **What it was measured on.** Synthetic pages in random settings (one or
    two linear symbols of the symbologies above but Telepen, 1.25 to 6 px

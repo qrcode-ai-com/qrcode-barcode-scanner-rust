@@ -9,6 +9,8 @@
 | S1 pyramid (≤512px) | ✓ | ✓ | ✓ |
 | S2 direct (full res) | ✓ | ✓ | ✓ |
 | S2, once more around the QR Codes already read (07-pipeline.md property 2) | ✓ | ✓ | — |
+| S2, barcodes on a slant when S1 and S2 read nothing or an ITF (07-pipeline.md property 13) | ✓ | ✓ | ✓ |
+| S2, barcodes on a slant beside the codes already read (07-pipeline.md property 13) | ✓ | ✓ | — |
 | S3 enhance (otsu·invert·stretch·RGB) | ✓ | ✓ | — |
 | S4 deep (15 rungs + grid) | ✓ | — | — |
 | S5 rescue (errors-and-erasures) | ✓ | ✓¹ | ✓¹ |
@@ -131,6 +133,9 @@ a large one needs `fast` or `full`.
   at the picture itself (at most 1,048,576 pixels in a scan that plans S2 and
   S4, and past them four confirmation decodes of its own, each at three quarters
   of the size of the part that it confirms, 07-pipeline.md property 12), the
+  count of the look along bars on a slant (at most 1,048,576 pixels in a walk
+  that plans S2, and four such confirmation decodes, 07-pipeline.md property
+  13), the
   confirmation
   decode of a read the acceptance holds for
   confirmation (at most one per content and four per walk, which read
@@ -290,7 +295,7 @@ for every surface (`RetailMode::from_name`).
 |---|---|---|
 | `max_dimension` (px per side) | 10 000 | Rust `Limits` · Node `maxDimension` · WASM `scan_image` / `scan_frame` arg · Python/UniFFI `max_dimension` |
 | `max_pixels` (total) | 64 000 000 | Rust `Limits` · Node `maxPixels` · WASM `scan_image` / `scan_frame` arg · Python/UniFFI `max_pixels` |
-| `max_engine_side` (internal) | 2 048 | Rust `ScanConfig` only — engines NEVER see larger, but for a part of the image of 1,048,576 pixels at most (07-pipeline.md property 12) |
+| `max_engine_side` (internal) | 2 048 | Rust `ScanConfig` only — engines NEVER see larger, but for a part of the image of 1,048,576 pixels at most (07-pipeline.md properties 12 and 13) |
 | decoder allocation cap | 8 bytes × the pixels the file states, + 3 × the file + 1 MiB | automatic (decompression-bomb guard) |
 | detections per report | 16 | fixed |
 | rescue candidates per scan | 4 | fixed |

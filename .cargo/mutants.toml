@@ -36,9 +36,9 @@ test_tool = "nextest"
 # mutants resurface as MISSED in the weekly report and get re-anchored.
 #
 # Same class again: the `#[cfg(not(feature = "engine-qr-grid"))]` stubs of
-# `Run::look_closer` and `Run::look` (ladder.rs 2063 and 2069), compiled only
+# `Run::look_closer` and `Run::look` (ladder.rs 2256 and 2262), compiled only
 # without the scanner's own reader, and those of `Run::look_finer` and
-# `StageFormats::looks_finer` (2057 and 2817), compiled only without
+# `StageFormats::looks_finer` (2250 and 3144), compiled only without
 # `engine-rxing`. The looks themselves, just above, share their names and stay
 # generated.
 #
@@ -143,8 +143,8 @@ exclude_re = [
     "code128\\.rs:.*(replace| in) symbol( |$)",
     "replace (Unread::at|Stone::around) ->",
     "locate\\.rs:(29[7-9]|30[01]):\\d+: .*Binarized<'a>::black",
-    "ladder\\.rs:20(57|63|69):9: replace Run<'_>::look",
-    "ladder\\.rs:2817:9: replace StageFormats::looks_finer",
+    "ladder\\.rs:(2250|2256|2262):9: replace Run<'_>::look",
+    "ladder\\.rs:3144:9: replace StageFormats::looks_finer",
     "structural\\.rs:98:33: replace - with / in quiet_zone_ok",
     "structural\\.rs:100:30: replace - with / in quiet_zone_ok",
     "structural\\.rs:111:11: replace > with >= in quiet_zone_ok",
@@ -152,9 +152,9 @@ exclude_re = [
     "zigzag\\.rs:33:75: replace < with <= in reserved_cell",
     "zigzag\\.rs:66:23: replace % with \\+ in mask_bit",
     "zigzag\\.rs:67:37: replace % with \\+ in mask_bit",
-    "lib\\.rs:188:9: replace Scanner::builder -> ScannerBuilder with Default::default\\(\\)",
-    "ladder\\.rs:1626:49: replace \\* with / in Run",
-    "ladder\\.rs:2123:49: replace \\* with / in Run",
+    "lib\\.rs:191:9: replace Scanner::builder -> ScannerBuilder with Default::default\\(\\)",
+    "ladder\\.rs:1630:49: replace \\* with / in Run",
+    "ladder\\.rs:2317:49: replace \\* with / in Run",
     "bitstream\\.rs:341:42: replace \\| with \\^ in double_byte",
     "bitstream\\.rs:64:30: replace \\| with \\^ in Bits",
     "uec\\.rs:78:30: replace \\+ with \\* in berlekamp_massey",
