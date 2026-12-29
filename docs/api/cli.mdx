@@ -209,12 +209,15 @@ runner is, and never exits with `3`:
 score=$(qrscan render.png -s --budget-ms 0) && [ "$score" -ge 70 ] || exit 1
 ```
 
-The decoded text alone, of any format, then of a QR code only, when no other reader runs:
+The decoded text alone in a file, of any format, then of a QR code only, when no other reader runs:
 
 ```bash
-qrscan in.png | jq -r '.detections[0].content.text'
-qrscan in.png --formats qr_code | jq -r '.detections[0].content.text'
+qrscan in.png | jq -r '.detections[0].content.text' > text.txt
+qrscan in.png --formats qr_code | jq -r '.detections[0].content.text' > text.txt
 ```
+
+A stranger may have written that text, and `jq -r` prints it as it is. To see it in a terminal, use `jq -a`, which
+escapes what could change the terminal.
 
 Whether a GS1 Digital Link is ready for retail:
 

@@ -32,9 +32,9 @@ code128	STOCK-4827
 3. Read a folder of pictures
 for f in labels/*.jpg; do echo "== $f"; qrscan "$f" --plain; done
 
-4. Keep the text alone, from the JSON report
+4. Keep the text alone in a file, from the JSON report
 sudo apt install jq
-qrscan label.jpg | jq -r '.detections[].content.text'
+qrscan label.jpg | jq -r '.detections[].content.text' > codes.txt
 
 5. Check a code before you print it
 if qrscan label.jpg --plain | grep -q 'https://qrc-ai.com/76xMa'; then echo "right code"; else echo "wrong code"; fi

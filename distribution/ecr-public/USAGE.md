@@ -41,14 +41,14 @@ cat report.json
 To see a compact list of formats and values, run the following command. Keep the full report if you need the detected corners.
 
 ```sh
-jq -r '.detections[] | [.symbology, .content.text] | @tsv' report.json
+jq -ac '.detections[] | [.symbology, .content.text]' report.json
 ```
 
-The two lines below can appear in either order. The same data is available in the JSON under `detections`. Keep the ID as a string so leading zeros survive export.
+The two lines below can appear in either order. The same data is available in the JSON under `detections`. Keep the ID as a string so leading zeros survive export. `jq -a` escapes what the text of a code could send to your terminal.
 
 ```text
-code128   LAB-007
-qr_code   https://qrcode-ai.com/en-US/qr-code-scanner/docker
+["code128","LAB-007"]
+["qr_code","https://qrcode-ai.com/en-US/qr-code-scanner/docker"]
 ```
 
 ## 3. Check both values in CI
@@ -72,7 +72,7 @@ Save the [shipping label](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@f6cc
 docker run --rm --network none --read-only --cap-drop ALL \
   --mount type=bind,src="$PWD/parcel.png",dst=/parcel.png,readonly \
   "$image" /parcel.png > parcel-report.json &&
-jq -r '.detections[] | [.symbology, .content.text] | @tsv' parcel-report.json
+jq -ac '.detections[] | [.symbology, .content.text]' parcel-report.json
 ```
 
 Treat decoded URLs as text. Compare them without opening them automatically.

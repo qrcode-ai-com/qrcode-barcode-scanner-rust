@@ -26,20 +26,20 @@ Download the picture above, a market table with five codes on its labels, and se
 curl -fsSL -o market.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 curl --data-binary @market.jpg -H 'content-type: image/jpeg' 'http://localhost:8080/scan?mode=full' \
-  | jq -r '.detections[] | "\(.symbology) \(.content.text)"'
+  | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 All five come back in one answer:
 
 ```text
-qr_code https://qrcode-ai.com
-data_matrix CRATE-07
-aztec PAID 14.50
-ean13 2400612002405
-code128 48120612
+["qr_code","https://qrcode-ai.com"]
+["data_matrix","CRATE-07"]
+["aztec","PAID 14.50"]
+["ean13","2400612002405"]
+["code128","48120612"]
 ```
 
-`jq` only shortens the answer here. The full report also gives the position of each code, a scannability score for the QR code, hints, and the time each step took. The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/report.mdx) describes every field.
+[`jq`](https://jqlang.org/download/), a separate program, only shortens the answer here. A stranger may have written the text of a code, and `jq -a` keeps it from changing your terminal. The full report also gives the position of each code, a scannability score for the QR code, hints, and the time each step took. The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/report.mdx) describes every field.
 
 A web form works too: `curl -F mode=full -F image=@market.jpg http://localhost:8080/scan`. Open `http://localhost:8080` in a browser to choose an image by hand.
 

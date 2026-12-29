@@ -30,9 +30,9 @@ description: |
 
   **3. Use it in your scripts**
 
-  Keep only the text, with `jq`:
+  Keep only the text in a file, with `jq`:
 
-      qrscan label.png | jq -r '.detections[].content.text'
+      qrscan label.png | jq -r '.detections[].content.text' > codes.txt
 
   Read a whole folder into one table:
 
