@@ -374,7 +374,7 @@ pub(crate) fn look_again(
     read: &[[Point; 4]],
     ends: Ends<'_>,
 ) -> EngineOutcome {
-    looked(|| qr_grid_engine::read_near(luma, unread.work, read, ends))
+    looked(|| qr_grid_engine::read_near(luma, unread.work, &unread.patterns, read, ends))
 }
 
 /// The look for the codes with a finder pattern out of sight in an image that a

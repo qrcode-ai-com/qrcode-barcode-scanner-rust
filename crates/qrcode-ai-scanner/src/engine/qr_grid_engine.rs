@@ -333,21 +333,119 @@ pub(super) fn read_all(image: Bitmap<'_>) {
 
 /// The codes of an image that the light hides from [`binarize`], looked for
 /// where a pixel is held to what stands right around it ([`binarize_near`]),
-/// for `most` pixels and outside the codes read, whose corners `read` holds.
-/// `true` when `ends` ended the scan first.
+/// then with no light above the paper of the `patterns` still in no code
+/// ([`without_the_lamp`]), for `most` pixels in all and outside the codes read,
+/// whose corners `read` holds. `true` when `ends` ended the scan first.
+///
+/// What stands right around a pixel may put every pattern in a code. A lamp
+/// hides another code all the same, patterns and all, so the paper is then the
+/// one of the codes just read.
 pub(super) fn read_near(
     luma: &LumaImage,
     most: u64,
+    patterns: &[qr_grids::Stone],
     read: &[[Point; 4]],
     ends: Ends<'_>,
 ) -> (Vec<RawDetection>, bool) {
+    let width = luma.width() as usize;
     let mut found = Vec::new();
-    let black = binarize_near(luma);
-    let image = Bitmap::new(luma.width() as usize, &black);
-    let rest = qr_grids::find_again(image, ends, most, read, |grid| {
+    let near = binarize_near(luma);
+    let rest = qr_grids::find_again(Bitmap::new(width, &near), ends, most, read, |grid| {
+        show(&mut found, late_read(grid, None))
+    });
+    if rest.cut || rest.work() == 0 {
+        return (found, rest.cut);
+    }
+    let known: Vec<_> = read
+        .iter()
+        .copied()
+        .chain(found.iter().filter_map(|read| read.location))
+        .collect();
+    let outside = |codes| {
+        let patterns = patterns.iter();
+        patterns.filter(move |pattern| !qr_grids::is_read(codes, pattern.center))
+    };
+    let all_read = outside(&known[..]).next().is_none();
+    let told = outside(if all_read { read } else { &known });
+    let Some(even) = without_the_lamp(luma, told) else {
+        return (found, false);
+    };
+    let black = binarize(&even);
+    let image = Bitmap::new(width, &black);
+    let rest = qr_grids::find_again(image, ends, rest.work(), &known, |grid| {
         show(&mut found, late_read(grid, None))
     });
     (found, rest.cut)
+}
+
+/// An image with nothing much lighter than the paper of these finder
+/// `patterns`: a lamp, its reflection or a window beside a code counts for no more
+/// than paper in the means that [`binarize`] holds a pixel to, and its glow
+/// paints no paper black. `None` where nothing in the image is a third lighter
+/// than that paper: the first pass saw all of it.
+///
+/// The paper of a pattern is the lightest of sixteen pixels on a circle of two
+/// modules around its middle: however it is turned, some of them lie in its
+/// light ring. Of several patterns the lightest paper counts.
+fn without_the_lamp<'p>(
+    luma: &LumaImage,
+    patterns: impl Iterator<Item = &'p qr_grids::Stone>,
+) -> Option<LumaImage> {
+    let paper = patterns
+        .filter_map(|pattern| paper_of(luma, pattern))
+        .max()?;
+    let lightest = luma.data().iter().copied().max()?;
+    if u32::from(lightest) * 3 <= u32::from(paper) * 4 {
+        return None;
+    }
+    // a fifth more than one pixel of the paper: another may be lighter
+    let most = paper.saturating_add(paper / 5);
+    let data = luma.data().iter().map(|&light| light.min(most)).collect();
+    Some(LumaImage::new(data, luma.width(), luma.height()))
+}
+
+/// Sixteen places on a circle of radius one, a sixteenth of a turn apart. A
+/// table, so that every platform gives the same bits.
+const CIRCLE: [(f32, f32); 16] = {
+    const A: f32 = 0.923_879_5;
+    const B: f32 = std::f32::consts::FRAC_1_SQRT_2;
+    const C: f32 = 0.382_683_43;
+    [
+        (1.0, 0.0),
+        (A, C),
+        (B, B),
+        (C, A),
+        (0.0, 1.0),
+        (-C, A),
+        (-B, B),
+        (-A, C),
+        (-1.0, 0.0),
+        (-A, -C),
+        (-B, -B),
+        (-C, -A),
+        (0.0, -1.0),
+        (C, -A),
+        (B, -B),
+        (A, -C),
+    ]
+};
+
+/// The light of the ring of a finder pattern ([`without_the_lamp`]), `None`
+/// where the image holds none of its circle.
+#[expect(
+    clippy::cast_possible_truncation,
+    reason = "a distance in an image of the engines' size"
+)]
+fn paper_of(luma: &LumaImage, pattern: &qr_grids::Stone) -> Option<u8> {
+    let (width, (_, module)) = (luma.width() as usize, pattern.measured());
+    let circle = CIRCLE.into_iter().filter_map(|(x, y)| {
+        let x = pattern.center.x + (2.0 * module * x) as i32;
+        let y = pattern.center.y + (2.0 * module * y) as i32;
+        let (x, y) = (usize::try_from(x).ok()?, usize::try_from(y).ok()?);
+        let row = luma.data().chunks_exact(width.max(1)).nth(y)?;
+        row.get(x).copied()
+    });
+    circle.max()
 }
 
 /// Keeps a read, if it is one, and says whether it is.
@@ -560,9 +658,9 @@ pub(super) mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_precision_loss)]
 
     use super::{
-        Bitmap, Decision, Ends, Modules, NEAR, Orientation, RawDetection, Reading, Way, binarize,
-        binarize_near, decide, decode, qr_grids, quotient, read_bent, read_flat, read_near,
-        reciprocal, settle,
+        Bitmap, Decision, Ends, Modules, NEAR, Orientation, Point, RawDetection, Reading, Way,
+        binarize, binarize_near, decide, decode, paper_of, qr_grids, quotient, read_bent,
+        read_flat, read_near, reciprocal, settle, without_the_lamp,
     };
     use crate::engine::content::{ContentKey, EciEvidence, EciMark, Fnc1};
     use crate::engine::qr_record;
@@ -1697,7 +1795,8 @@ pub(super) mod tests {
         let (bent, rest) = read_bent(left, &[]);
         first.extend(bent);
         let read: Vec<_> = first.iter().filter_map(|read| read.location).collect();
-        let second = (!rest.patterns.is_empty()).then(|| read_near(luma, rest.work(), &read, ends));
+        let second = (!rest.patterns.is_empty())
+            .then(|| read_near(luma, rest.work(), &rest.patterns, &read, ends));
         (first, second)
     }
 
@@ -1722,6 +1821,277 @@ pub(super) mod tests {
             assert!((across.x - corner.x - side).abs() < 3.0, "{across:?}");
             assert!((across.y - corner.y - side).abs() < 3.0, "{across:?}");
         }
+    }
+
+    /// Codes one under the other, each with the pixels of its modules and the
+    /// light of its paper, a third of that for its ink, and a tube of `light`
+    /// as high as the image, two modules to the left of the first.
+    fn beside_a_tube(codes: &[(&[qrcode::Color], usize, u8)], light: u8) -> LumaImage {
+        let tube = codes[0].1;
+        // four modules of the first to the left, four of its own elsewhere
+        let edge = |code: &(&[qrcode::Color], usize, u8)| {
+            let size = code.0.len().isqrt();
+            (size, 4 * tube + (size + 4) * code.1)
+        };
+        let across = codes.iter().map(|code| edge(code).1).max().unwrap();
+        let mut data = Vec::new();
+        for own in codes {
+            let (code, module, paper) = own;
+            let size = edge(own).0;
+            data.extend((0..(size + 8) * module * across).map(|at| {
+                let (x, y) = (at % across, at / across);
+                let u = x.checked_sub(4 * tube).map(|x| x / module);
+                let v = (y / module).checked_sub(4).filter(|v| *v < size);
+                let at = u.filter(|u| *u < size).zip(v).map(|(u, v)| v * size + u);
+                match x / tube {
+                    1 => light,
+                    _ if at.is_some_and(|at| code[at] == qrcode::Color::Dark) => paper / 3,
+                    _ => *paper,
+                }
+            }));
+        }
+        let (across, down) = (u32::try_from(across), u32::try_from(data.len() / across));
+        LumaImage::new(data, across.unwrap(), down.unwrap())
+    }
+
+    /// What a pass over `black` reads within `most` pixels, and how often it
+    /// asks whether the scan goes on.
+    fn passed(luma: &LumaImage, black: &[bool], most: u64) -> (Vec<Vec<u8>>, u32) {
+        let image = Bitmap::new(luma.width() as usize, black);
+        let asked = std::cell::Cell::new(0);
+        let cancelled = || {
+            asked.set(asked.get() + 1);
+            false
+        };
+        let ends = Ends {
+            cancelled: &cancelled,
+            ..Ends::NEVER
+        };
+        let mut raws = Vec::new();
+        let _ = qr_grids::find_again(image, ends, most, &[], |grid| {
+            let read = super::late_read(grid, None);
+            let is_one = read.is_some();
+            raws.extend(read.map(|read| read.raw));
+            is_one
+        });
+        (raws, asked.get())
+    }
+
+    /// The patterns of the codes of [`beside_a_tube`], from the same page with
+    /// its tube as light as the paper of the first.
+    fn patterns_of(codes: &[(&[qrcode::Color], usize, u8)]) -> Vec<qr_grids::Stone> {
+        let even = beside_a_tube(codes, codes[0].2);
+        let black = binarize_near(&even);
+        let near = Bitmap::new(even.width() as usize, &black);
+        let row = binarize(&even);
+        let row = Bitmap::new(even.width() as usize, &row);
+        let all = [row, near].into_iter().flat_map(|image| {
+            qr_grids::find_again(image, Ends::NEVER, u64::MAX, &[], |_| false).patterns
+        });
+        let mut found: Vec<qr_grids::Stone> = Vec::new();
+        for one in all {
+            let is_known = |own: &qr_grids::Stone| {
+                own.center.x.abs_diff(one.center.x) + own.center.y.abs_diff(one.center.y) < 9
+            };
+            if !found.iter().any(is_known) {
+                found.push(one);
+            }
+        }
+        assert_eq!(found.len(), 3 * codes.len());
+        found
+    }
+
+    /// The light of a tube paints the paper beside it black. Held to what is
+    /// near, a pixel of small modules still has the tube beside it, and the
+    /// patterns of wide ones are hollow: the code reads once the tube counts for
+    /// no more than its paper.
+    #[test]
+    fn a_code_right_beside_a_tube_of_light_reads_at_the_second_look() {
+        for (version, module) in [(1, 3), (1, 20), (3, 4), (3, 20), (7, 3), (7, 20)] {
+            let text = format!("tube {version}").into_bytes();
+            let luma = beside_a_tube(&[(&code_of(&text, version), module, 60)], 255);
+            let (near, _) = passed(&luma, &binarize_near(&luma), u64::MAX);
+            assert!(near.is_empty(), "version {version}, held to what is near");
+            let (first, second) = looks(&luma, Ends::NEVER);
+            let (second, cut) = second.expect("a pattern no code holds");
+            assert!(first.is_empty() && !cut, "version {version}");
+            let raws: Vec<_> = second.iter().map(|read| &read.raw).collect();
+            assert_eq!(raws, [&text], "version {version}");
+            assert!(second[0].corners.is_some(), "a flat read like any other");
+        }
+    }
+
+    /// Both ways of the second look read from one count of pixels, and end with
+    /// the scan: at the first of them nothing is looked at after it.
+    #[test]
+    fn both_ways_of_the_second_look_share_its_pixels_and_its_end() {
+        let code = code_of(b"tube", 1);
+        let page = [(&code[..], 20, 60)];
+        let luma = beside_a_tube(&page, 255);
+        let patterns = patterns_of(&page);
+        let even = without_the_lamp(&luma, patterns.iter()).expect("a lamp");
+        let (near, even) = (binarize_near(&luma), binarize(&even));
+        // some counts are enough for the second way alone, and not after the
+        // first
+        let counts = (1..=80).map(|share| share * luma.data().len() as u64 / 4);
+        let reads = counts.map(|most| {
+            let both = read_near(&luma, most, &patterns, &[], Ends::NEVER).0;
+            (!passed(&luma, &even, most).0.is_empty(), !both.is_empty())
+        });
+        let reads: Vec<_> = reads.collect();
+        assert!(reads.contains(&(true, false)), "{reads:?}");
+        assert_eq!(reads.last(), Some(&(true, true)));
+
+        let until = |luma: &LumaImage, times: u32| {
+            let asked = std::cell::Cell::new(0);
+            let cancelled = || {
+                asked.set(asked.get() + 1);
+                asked.get() > times
+            };
+            let ends = Ends {
+                cancelled: &cancelled,
+                ..Ends::NEVER
+            };
+            let (reads, cut) = read_near(luma, u64::MAX, &patterns, &[], ends);
+            (reads.len(), cut)
+        };
+        assert_eq!(until(&luma, u32::MAX), (1, false));
+        let (_, first) = passed(&luma, &near, u64::MAX);
+        assert_eq!(until(&luma, first), (0, true), "the second way is cut");
+        // without a lamp the first way is the only one
+        let unlit = beside_a_tube(&page, 60);
+        assert_eq!(until(&unlit, u32::MAX), (0, false));
+        assert_eq!(until(&unlit, 0), (0, true));
+    }
+
+    /// A small code on pale paper reads where a pixel is held to what is near,
+    /// and its paper says nothing of the large one on dark paper: of patterns
+    /// left together, the lightest paper is the one that counts.
+    #[test]
+    fn the_paper_of_a_code_that_reads_does_not_count() {
+        let (large, small) = (code_of(b"large", 1), code_of(b"small", 1));
+        let page = [(&large[..], 20, 60), (&small[..], 6, 210)];
+        let luma = beside_a_tube(&page, 255);
+        let patterns = patterns_of(&page);
+        let (near, _) = passed(&luma, &binarize_near(&luma), u64::MAX);
+        assert_eq!(near, [b"small"]);
+        assert!(without_the_lamp(&luma, patterns.iter()).is_none());
+        let (reads, cut) = read_near(&luma, u64::MAX, &patterns, &[], Ends::NEVER);
+        let mut raws: Vec<_> = reads.into_iter().map(|read| read.raw).collect();
+        raws.sort();
+        assert_eq!(
+            (raws, cut),
+            (vec![b"large".to_vec(), b"small".to_vec()], false)
+        );
+    }
+
+    /// A lamp that hides a code hides its patterns with it, and the closer look
+    /// reads all it was given: the paper of the code it read finds the other,
+    /// and not the paper of a code that was read before.
+    #[test]
+    fn a_code_whose_patterns_nobody_saw_reads_beside_one_that_does() {
+        let codes = [b"large", b"small", b"known"].map(|text| code_of(text, 1));
+        let [large, small, known] = &codes;
+        let page = [
+            (&large[..], 20, 60),
+            (&small[..], 6, 60),
+            (&known[..], 6, 210),
+        ];
+        let luma = beside_a_tube(&page, 255);
+        let raws = |patterns: &[qr_grids::Stone], read: &[[Point; 4]]| {
+            let reads = read_near(&luma, u64::MAX, patterns, read, Ends::NEVER).0;
+            let mut raws: Vec<_> = reads.into_iter().map(|read| read.raw).collect();
+            raws.sort();
+            raws
+        };
+        let near = read_near(&luma, u64::MAX, &[], &[], Ends::NEVER).0;
+        let known = near.iter().find(|read| read.raw == b"known");
+        let known = [known.and_then(|read| read.corners).expect("a flat code")];
+        assert_eq!(raws(&[], &known), [b"small"], "no paper to go by");
+
+        // each code with its margins is a band as wide as the image
+        let within = |from: i32, to: i32| -> Vec<_> {
+            let patterns = patterns_of(&page).into_iter();
+            let own = patterns.filter(|pattern| (from..to).contains(&pattern.center.y));
+            own.collect()
+        };
+        let small_on = 29 * 20;
+        let known_on = small_on + 29 * 6;
+        for seen in [
+            within(small_on, known_on),
+            within(small_on, i32::MAX),
+            within(0, small_on),
+        ] {
+            assert_eq!(raws(&seen, &known), [b"large", b"small"], "{}", seen.len());
+        }
+        // the lightest paper counts where both were read just now
+        assert_eq!(raws(&within(small_on, i32::MAX), &[]), [b"known", b"small"]);
+    }
+
+    /// The light of a pattern is the one of its ring, the lightest there is,
+    /// however it is turned and whichever side of it is the lightest: not that
+    /// of its middle, of its dark ring or of what stands around it.
+    #[test]
+    fn the_paper_of_a_pattern_is_the_lightest_of_its_ring() {
+        for degrees in [0.0_f64, 15.0, 30.0, 45.0, 60.0, 75.0] {
+            let (sin, cos) = degrees.to_radians().sin_cos();
+            let (side, module) = (160_usize, 9.0);
+            let at = |at: usize| ((at % side) as f64 - 79.5, (at / side) as f64 - 79.5);
+            // how far from the middle, in modules, as the pattern lies
+            let far = |(x, y): (f64, f64)| {
+                (x * cos + y * sin).abs().max((y * cos - x * sin).abs()) / module
+            };
+            let black: Vec<bool> = (0..side * side)
+                .map(|place| far(at(place)))
+                .map(|far| !(1.5..2.5).contains(&far) && far < 3.5)
+                .collect();
+            let image = Bitmap::new(side, &black);
+            let found = qr_grids::find_again(image, Ends::NEVER, u64::MAX, &[], |_| false);
+            let [pattern] = &found.patterns[..] else {
+                panic!("{degrees} degrees: {} patterns", found.patterns.len());
+            };
+            for (right, down) in [(1.0, 0.0), (0.0, 1.0), (-1.0, 0.0), (0.0, -1.0)] {
+                let light = (0..side * side).map(|place| match at(place) {
+                    outside if far(outside) >= 3.5 => 250,
+                    _ if black[place] => 20,
+                    (x, y) if x * right + y * down > 0.8 * x.hypot(y) => 90,
+                    _ => 70,
+                });
+                let luma = LumaImage::new(light.collect(), 160, 160);
+                let case = format!("{degrees} degrees, lightest to {right}, {down}");
+                assert_eq!(paper_of(&luma, pattern), Some(90), "{case}");
+            }
+        }
+    }
+
+    #[test]
+    fn the_circle_goes_once_around_in_sixteen_even_turns() {
+        for (at, (x, y)) in (0_u8..).zip(super::CIRCLE) {
+            let turn = f32::from(at) * std::f32::consts::TAU / 16.0;
+            assert!((x - turn.cos()).abs() < 1e-6 && (y - turn.sin()).abs() < 1e-6);
+        }
+    }
+
+    /// The light of an image is cut a fifth above the lightest paper of its
+    /// patterns, where something is more than a third lighter than it.
+    #[test]
+    fn nothing_is_much_lighter_than_paper_without_the_lamp() {
+        let code = code_of(b"tube", 1);
+        let page = [(&code[..], 12, 60)];
+        let patterns = patterns_of(&page);
+        let cut_at = |light: u8| {
+            let luma = beside_a_tube(&page, light);
+            let even = without_the_lamp(&luma, patterns.iter())?;
+            let same = even.data().iter().zip(luma.data());
+            assert!(same.clone().all(|(even, own)| *even == (*own).min(72)));
+            even.data().iter().copied().max()
+        };
+        assert_eq!(cut_at(255), Some(72));
+        assert_eq!(cut_at(81), Some(72));
+        assert_eq!(cut_at(80), None);
+        assert_eq!(cut_at(60), None);
+        let luma = beside_a_tube(&page, 255);
+        assert!(without_the_lamp(&luma, [].iter()).is_none());
     }
 
     /// An image whose patterns are all in codes that read is not looked at

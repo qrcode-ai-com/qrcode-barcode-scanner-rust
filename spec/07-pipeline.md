@@ -219,7 +219,16 @@ Normative properties:
      pixel is dark there under 95 % of the mean of the square of 21 pixels a
      side around it, or of the part of that square inside the image, and the
      grids of that bitmap are found and sampled as above, flat ones first,
-     past the patterns that lie in those symbols. They are reads and no
+     past the patterns that lie in those symbols. Then a lamp, its
+     reflection or a window beside a code is taken away. The paper of a
+     pattern is the lightest of sixteen pixels on a circle of two modules
+     around its middle, and that of the image the lightest of the patterns
+     still in no code, or of those that bitmap put in a code when it put
+     them all in one. Where a pixel of the image is more than a third
+     lighter than this paper, every pixel is cut to a fifth above it, held
+     to the mean of an eighth of its row on either side as at first, and
+     the grids are found and sampled once more, in what is left of the same
+     count of pixels. They are reads and no
      refusals under the same rule as the grids of a bent surface, and are
      published after the reads of the walk, the QR family first as ever:
      only a scan whose first detection becomes another one is scored then,

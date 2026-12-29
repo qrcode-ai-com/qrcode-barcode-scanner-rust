@@ -740,6 +740,7 @@ mod tests {
     use super::{At, Bitmap, FOLLOWED};
     use crate::engine::qr_grid_engine::{self, Decision, decide};
     use crate::engine::{Ends, qr_grids};
+    use crate::input::LumaImage;
     use crate::rescue::test_symbols;
 
     /// A page seen as black and white pixels.
@@ -935,6 +936,33 @@ mod tests {
             (20, bottle(1.5, 0.8)),
             (20, wave(4.0, 1.5)),
         ]
+    }
+
+    /// A bent code that reads where a pixel is held to what is near is a code
+    /// read: a lamp at the edge of the page has none of it read again.
+    #[test]
+    fn a_bent_code_beside_a_lamp_reads_once() {
+        for (version, bend) in [bent().swap_remove(0), bent().swap_remove(6)] {
+            let code = code_of(version, qrcode::EcLevel::L);
+            let page = bend.page(&code, 6.0);
+            let light = page.black.iter().enumerate().map(|(at, &black)| {
+                let paper = if at % page.width < 6 { 255 } else { 60 };
+                if black { 20 } else { paper }
+            });
+            let height = page.black.len() / page.width;
+            let luma = LumaImage::new(light.collect(), page.width as u32, height as u32);
+            let image = Bitmap::new(page.width, &page.black);
+            let left = qr_grids::find_again(image, Ends::NEVER, u64::MAX, &[], |_| false);
+            assert_eq!(left.patterns.len(), 3, "version {version}");
+            let (reads, cut) =
+                qr_grid_engine::read_near(&luma, u64::MAX, &left.patterns, &[], Ends::NEVER);
+            let raws: Vec<_> = reads.iter().map(|read| &read.raw).collect();
+            assert_eq!((raws, cut), (vec![&code.text], false), "version {version}");
+            assert!(
+                reads[0].corners.is_none(),
+                "a read of a grid that is not flat"
+            );
+        }
     }
 
     /// The timing patterns lead from one pattern to the two others, and the

@@ -48,13 +48,33 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 ### Changed
 
 - **`versions.pipeline` is 8: the scanner does not read as the one before.**
-  The first entry above changes the `full` profile only, the others of this
-  version change every one. The fields of the report keep their names and their
-  meaning, and the score its contract, 6. A program that compares
+  The entry on small codes in large photographs changes the `full` profile only,
+  the one on a lamp beside a QR Code changes `full` and `fast`, and the others of
+  this version change every one. The fields of the report keep their names and
+  their meaning, and the score its contract, 6. A program that compares
   `versions.pipeline` with 7 has to accept 8, and
   `spec/scan-report.schema.json` asks for 8: check a report you stored with the
   schema of the version that wrote it.
 
+- **A QR Code right beside a lamp or its reflection reads more often.** The
+  scanner tells the ink from the paper by the light of the row around a pixel. A
+  lamp, its reflection or a window in that row says that the paper beside it is
+  dark, and a corner pattern of the code is lost. The second look, which came
+  with 0.16.0, holds a pixel to the few around it. That is not enough where the
+  modules are so small that the lamp is among those few, nor where one module is
+  wider than they are. Where something in the picture is more than a third
+  lighter than the paper of a corner pattern that the first look left in no
+  code, the second look now goes on: it cuts the light a little above that
+  paper, and looks once more. For a caller:
+  - on 5,724 pictures `full` reads ten more QR Codes, on eight photographs, and
+    `fast` eleven more, on nine. None is lost and no text is wrong;
+  - it takes the time that the budget has left, like the second look, and counts
+    the same pixels: a picture where nothing is that much lighter than its paper
+    takes no more time. `frame` takes no second look, as before;
+  - `full` looks for a blurred code last, in a scan that has read nothing: one
+    that now reads the code beside the lamp ends there, as after any code read;
+  - a lamp that falls on the code itself, and leaves no paper there, still hides
+    it.
 - **A scan takes less time and gives the same report.** The readers of linear
   barcodes read an image, its quarter turn and both in negative: the scanner
   turned the same image up to three times for them, and once is enough. It no

@@ -461,7 +461,6 @@ pub(super) struct Stone {
     place: Perspective,
 }
 
-#[cfg(feature = "engine-rxing")]
 impl Stone {
     /// The middle of the pattern and the pixels of its modules: a seventh of
     /// what its sides are, taken together.

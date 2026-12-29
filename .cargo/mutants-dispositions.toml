@@ -1460,3 +1460,21 @@ mutation = "replace *= with /= in extrema"
 category = "timeout-structural"
 reason = """\
   the span goes from 1 to 0 and stays there, so `2 * span <= window` holds without end"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_grid_engine.rs"
+line = 442
+column = 34
+mutation = "replace + with - in paper_of"
+category = "equivalent"
+reason = """\
+  the sixteen places of the circle are the same ones once mirrored, and the lightest of them counts"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_grid_engine.rs"
+line = 443
+column = 34
+mutation = "replace + with - in paper_of"
+category = "equivalent"
+reason = """\
+  the sixteen places of the circle are the same ones once mirrored, and the lightest of them counts"""
