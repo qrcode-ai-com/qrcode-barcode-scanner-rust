@@ -717,8 +717,8 @@ mod tests {
         let place = places(&turned(45.0), &[])[0];
         for (tall, is_crossed) in [(40.0, true), (12.0, false)] {
             let bars = bars(EAN13);
-            let plane = plane((500, 500), &bars, (250.0, 250.0), (3.0, tall), 45.0);
-            let own = crossed(&place, &plane, place.size);
+            let drawn = plane((500, 500), &bars, (250.0, 250.0), (3.0, tall), 45.0);
+            let own = crossed(&place, &drawn, place.size);
             assert_eq!(own.is_some(), is_crossed, "{tall} high");
         }
         // nine bars, then ten
