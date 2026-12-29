@@ -558,9 +558,10 @@ Normative properties:
    a pixel or two, or where its light runs into the modules around it, many
    modules have no pixel of their own color left, and no threshold gives it
    back. A scan that plans S4 (`deep` on: the `full` profile), that may read
-   QR Codes and that has read nothing at all looks for these codes last, at
-   the working plane, whose light it keeps. A scan with a read pays nothing
-   for it, and leaves such a code beside the one it read.
+   QR Codes and that has read nothing at all, but for barcodes on a slant
+   (property 13), looks for these codes last, at the working plane, whose light
+   it keeps. A scan with another read pays nothing for it, and leaves such a code
+   beside the one it read.
 
    This look too takes the time that is left, does not start past the
    deadline and ends there, or when the scan is cancelled. In a transparent
@@ -672,9 +673,9 @@ Normative properties:
    It does not ask where a code was read at a place that no reader measured,
    for the bars of that one would be taken for another's, nor when `formats`
    names none of the symbologies below. `frame` thus leaves a barcode on a slant
-   beside another code to the next picture. Past the deadline the question is
-   not asked, no place is read, and the report says so
-   (`trace.budget_exhausted`).
+   beside another code to the next picture. Past the deadline no place is read,
+   and the report says so (`trace.budget_exhausted`) where the plane shows one: a
+   walk that has nothing to read here is not cut for it.
 
    - *Where bars lie.* The plane is cut in squares of 16 pixels a side, and one
      row in two of each is looked at. A square counts when its light changes
@@ -683,9 +684,10 @@ Normative properties:
      apart at most are one place, of four squares or more. A place within two
      degrees of the rows or the columns is left to them, and so is one within six
      whose bars are high enough: a row that crosses them all goes down half of
-     their height at most. So is one that a code already read stands in: around
-     the middle of the outline of a matrix code, or of a line over two thirds of
-     its bars, an ITF apart. The 32 largest are kept.
+     their height at most. So is one that a code already read stands in: between
+     its first bar and its last is the middle of the outline of a matrix code, or
+     that of a line over two thirds of its bars, an ITF apart. The ground kept past
+     the bars is no part of them: a code can stand there. The 32 largest are kept.
    - *Whether they are a barcode.* Boards, blinds, cloth and print change one
      way too. Of seven lines laid across the place, two must cross the same
      bars, which start and end alike on both and change two times in three at
@@ -740,9 +742,13 @@ Normative properties:
    look adds codes, and copies of one already read; the only reads it takes away
    are the part of an ITF and a symbol across another (§ Acceptance, rule 3).
    When what it reads would withhold another content that was published, all of
-   it is left out. A read of it ends no walk: when S1 and S2 gave nothing, S3
-   and S4 run as they would have, and another code of the picture is not lost to
-   it. Its time and its reads count with the direct stage in `trace.stages[]`.
+   it is left out. A read of it ends no walk: when S1 and S2 gave nothing, what
+   it reads waits for the end of the walk and counts for nothing until then. S3,
+   S4 and S5 run as they would have, and so do the small copy (property 9), the
+   second looks (properties 6 and 10 to 12) and the walk over the opposite
+   background of a transparent picture, which publishes it too: another code of
+   the picture is not lost to it. Its time and its reads count with the direct
+   stage in `trace.stages[]`.
 
    What it does not read: the DataBar family, which is read as far as rows and
    columns cross it; light bars on a dark ground; a symbol whose quiet zone the
@@ -1063,13 +1069,23 @@ protects reads it agrees with.
    when every line of the short one runs over the bars of these very digits, from
    where they start to where they end, within a tenth of the length of the long
    one. A short number that was read at another place too is a symbol of its own
-   and stays.
+   and stays. So does a short label printed under a long one, its digits below the
+   same digits. A distance does not tell the two apart, for the bars of one symbol
+   can be higher than it is long. The pixels between the two lines do, as they tell
+   two copies of one content (01-report.md § Occurrences): the bars go on from one
+   line to the other, or are lost on the way over 4 pixels or more and 8 % of the
+   length of the short one. They are asked when the reads are published, for 256
+   comparisons at most. While the walk goes on, past that count, and where the
+   light tells nothing, the short number is refused no further from the line of the
+   long one than that one is long.
 
    **A symbol across another.** A row that crosses some of the bars of a turned
    EAN-13 can read a UPC-E there. Two printed symbols do not lie on each other: a
    linear read is refused when each of its lines crosses, on a slant of 2° to
    88°, the line of another content that was read, stands confirmed, and is half
-   as long again or more.
+   as long again or more. A read that is itself a part of a longer ITF refuses
+   nothing: the row it was read on crosses the line of the whole one, and would
+   take that away too.
 
    **What it was measured on.** Synthetic pages in random settings (one or
    two linear symbols of the symbologies above but Telepen, 1.25 to 6 px

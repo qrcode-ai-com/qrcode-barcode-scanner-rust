@@ -612,10 +612,11 @@ pub(crate) enum Verdict {
     Unproven,
 }
 
-/// Pixel comparisons ([`same_linear`]) one content's grouping makes;
+/// Pixel comparisons ([`same_linear`]) one content's grouping makes, and those
+/// that tell the parts of the longer symbols of a report from other symbols;
 /// geometry alone decides the others for free. Past them a pair the
 /// geometry leaves open is unproven.
-const MAX_BRIDGES: u32 = 256;
+pub(crate) const MAX_BRIDGES: u32 = 256;
 
 /// Whether two observations of one content are the same physical symbol;
 /// `bridges` counts down the pixel comparisons left.

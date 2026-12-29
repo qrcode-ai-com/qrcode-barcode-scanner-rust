@@ -252,16 +252,23 @@ pub(crate) fn places(plane: &LumaImage, read: &[Vec<Point>]) -> Vec<Laid> {
 /// Whether `points` are those of a code read in `place`: its outline there, or a
 /// line over two thirds of the bars. A row that leaves the bars by their side
 /// can read less of them for another symbol, and a line of one label says
-/// nothing of the others beside it.
+/// nothing of the others beside it. The middle of either lies between the first
+/// and the last bar: in the ground kept past them is another code.
 fn is_read(place: &Laid, points: &[Point]) -> bool {
+    let length = place.size.0 as f32 / (1.0 + 2.0 * GROUND);
+    let bars = Laid {
+        from: place.out(Point {
+            x: GROUND * length,
+            y: 0.0,
+        }),
+        size: (length.ceil() as u32, place.size.1),
+        ..*place
+    };
     let is_whole = match points {
-        [from, to] => {
-            let (from, to) = (place.inside(*from).x, place.inside(*to).x);
-            3.0 * (1.0 + 2.0 * GROUND) * (from - to).abs() >= 2.0 * place.size.0 as f32
-        }
+        [from, to] => 3.0 * (bars.inside(*from).x - bars.inside(*to).x).abs() >= 2.0 * length,
         _ => true,
     };
-    is_whole && place.holds_the_middle_of(points)
+    is_whole && bars.holds_the_middle_of(points)
 }
 
 /// The box of the squares `own` along the way their light changes; `None` for
@@ -607,6 +614,20 @@ mod tests {
         assert_eq!(places(&plane, &[square(0.0, 0.0)]).len(), 1);
         let part = vec![at(200.0, 260.0), at(300.0, 260.0)];
         assert_eq!(places(&plane, &[part]).len(), 1);
+        // the outline of a code past the last bar, which stands 101 pixels right
+        // of and below the middle: in the ground kept there, and on that bar
+        let outline = |by: f32| {
+            let (x, y) = (250.0 + by, 250.0 + by);
+            vec![
+                at(x - 9.0, y),
+                at(x, y - 9.0),
+                at(x + 9.0, y),
+                at(x, y + 9.0),
+            ]
+        };
+        for (by, left) in [(125.0, 1), (-125.0, 1), (85.0, 0), (-85.0, 0)] {
+            assert_eq!(places(&plane, &[outline(by)]).len(), left, "{by}");
+        }
     }
 
     #[test]

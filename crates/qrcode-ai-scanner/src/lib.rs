@@ -298,7 +298,8 @@ impl Scanner {
         // not interruptible, which is why engine inputs are size-capped).
         let deadline = deadline_after(self.config.budget_ms)?;
         let mut outcome = ladder::run(&planes, &self.config, cancel, deadline)?;
-        // Alpha `auto` retry: a zero-detection scan re-flattens over the
+        // Alpha `auto` retry: a zero-detection scan (but for barcodes read on a
+        // slant, which the second walk keeps) re-flattens over the
         // OPPOSITE background and walks the ladder once more (within the
         // same budget) — a mis-called content mean must never turn a
         // decodable design into a false "no detection". Both walks stay in
@@ -306,7 +307,7 @@ impl Scanner {
         // stream the first walk refused stays refused in the second: it
         // starts from the first walk's refusals and parsed contents.
         let mut fallback_used = false;
-        if outcome.merged.is_empty()
+        if outcome.is_bare()
             && let Some(context) = &mut alpha_context
             && let Some((alt_planes, alt_background)) = context.opposite_planes()
         {

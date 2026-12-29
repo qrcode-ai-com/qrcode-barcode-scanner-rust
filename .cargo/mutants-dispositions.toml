@@ -450,6 +450,15 @@
 # of scripts/check-mutants-outcome.py moved with their entries. The new code is
 # without an entry: the next deep-checks run is its measure.
 
+# Re-anchored (2026-12-29) on the tree of the commit that carries this
+# paragraph. A read along bars on a slant that ends no walk, and what tells a
+# part of an ITF from a label under it (spec/07 property 13, § Acceptance),
+# moved 8 entries: engine/occurrence.rs 666 -> 667; engine/reconcile.rs 263 ->
+# 271, 349 -> 357; ladder.rs 1477 -> 1505, 1630 -> 1658, 1708 -> 1736, 2317 ->
+# 2349, 2967 -> 2999. The columns are unchanged, and so is what each line says.
+# The exclusions of .cargo/mutants.toml and the anchors of the self-test of
+# scripts/check-mutants-outcome.py moved with their lines.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -704,7 +713,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/occurrence.rs"
-line = 666
+line = 667
 column = 20
 mutation = "replace > with >= in centre_inside"
 category = "equivalent"
@@ -715,7 +724,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/reconcile.rs"
-line = 263
+line = 271
 column = 43
 mutation = "replace < with <= in Read::fold"
 category = "equivalent"
@@ -727,7 +736,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/reconcile.rs"
-line = 349
+line = 357
 column = 13
 mutation = "replace / with * in same_symbol"
 category = "equivalent"
@@ -926,7 +935,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1630
+line = 1658
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -938,7 +947,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1708
+line = 1736
 column = 17
 mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
 category = "equivalent"
@@ -953,7 +962,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2317
+line = 2349
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -965,7 +974,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2967
+line = 2999
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -1354,7 +1363,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1477
+line = 1505
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"

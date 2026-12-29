@@ -918,9 +918,10 @@ Semantics, normative:
 
 - **`auto`** (the default): content with alpha-weighted mean luma < 128
   flattens over white, else over black — the design is measured on its
-  intended placement. A zero-detection scan re-flattens over the opposite
+  intended placement. A zero-detection scan, or one that read nothing but
+  barcodes on a slant (07-pipeline.md property 13), re-flattens over the opposite
   background and walks the ladder once more within the same budget
-  (`fallback_used: true` when that walk produced the detections). Forced
+  (`fallback_used: true` when that walk produced a detection). Forced
   modes (`white` · `black` · `#rrggbb`) never retry: the host's declared
   surface is the truth being measured.
 - **The envelope** answers "over which backgrounds does this design keep

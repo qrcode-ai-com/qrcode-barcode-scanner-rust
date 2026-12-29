@@ -25,12 +25,16 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     size. `full` and `fast` also do it beside the codes that they have read.
     `frame` does not: with a camera, a barcode on a slant beside another code
     waits for a picture without that code;
+  - it ends nothing. The stages and the looks that come after it run as they did,
+    so a code that only they read is still read beside a barcode on a slant;
   - the place of the code is the one in your picture, on its slant;
   - a number read this way passes the same checks as any other, and two more. One
     read in a part of the bars of another symbol is refused, and so is an EAN, a
     UPC or a Code 128 that does not agree with the light of its bars. An ITF has
     no check digit: its line crosses all of its bars, and a second size of the
-    place gives the same number;
+    place gives the same number. A part of it that a row of the picture reads gives
+    way to the whole number, and a short ITF printed under a long one does not:
+    the light between the two tells them apart;
   - there is an end to it: the parts read hold 1,048,576 pixels between them at
     most. A scan whose budget ends before that says so in
     `trace.budget_exhausted`;
@@ -145,7 +149,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   for a whole one. The scanner now reads a turned one along its bars, in every
   profile, and refuses a shorter number that lies on the very digits of a longer
   one. Of 228 drawn ones, at every five degrees, `fast` gave a part for 19 and
-  now gives none. A short ITF printed beside a long one is still read.
+  now gives none. A short ITF printed beside a long one or under it is still
+  read.
 - **A small Code 128 no longer comes back as other characters.** Under two
   pixels a module, or where the bars are printed wide or thin, a row of a Code
   128 can give other characters whose check character is right, and the rows

@@ -75,13 +75,15 @@ enough and none of them crosses all of its bars, the sooner the lower the bars
 are. When the first two stages read nothing, every profile therefore looks for
 bars laid on a slant, takes the direction from the bars themselves, and reads
 them along it. `full` and `fast` do so beside the codes they have read too;
-`frame` leaves that to the next picture. A place that looks like stripes or
-blinds is not read, and a number that does not agree with the light of its bars
-is refused. The position of the code is the one in your picture. An ITF carries
-no check digit, so one on a slant is given only when the line crosses all of its
-bars and a second size of the place gives the same number. This holds for EAN,
-UPC, Code 128, Code 39, Code 93, Codabar, ITF and Telepen, with dark bars on a
-light ground. The parts it reads hold 1,048,576 pixels between them at most.
+`frame` leaves that to the next picture. Such a read ends nothing: the stages
+after it run as they would have, and a code that only they read is not lost to a
+barcode beside it. A place that looks like stripes or blinds is not read, and a
+number that does not agree with the light of its bars is refused. The position
+of the code is the one in your picture. An ITF carries no check digit, so one on
+a slant is given only when the line crosses all of its bars and a second size of
+the place gives the same number. This holds for EAN, UPC, Code 128, Code 39,
+Code 93, Codabar, ITF and Telepen, with dark bars on a light ground. The parts
+it reads hold 1,048,576 pixels between them at most.
 
 The small copy is read after the stages, and only by a scan that found no QR
 code or other matrix code. A picture that a stage reads keeps its report, its score

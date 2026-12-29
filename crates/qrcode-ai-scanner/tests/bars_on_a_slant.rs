@@ -91,12 +91,41 @@ impl Picture {
 
     /// Draws `symbol` around `middle`, its bars `tall` modules high.
     fn symbol(&mut self, symbol: Symbol, middle: (f64, f64), tall: f64, module: f64, degrees: f64) {
-        let bars = bars(symbol.2);
+        self.widths(symbol.2, middle, tall, module, degrees);
+    }
+
+    /// Draws the symbol whose bars and spaces have these `widths`.
+    fn widths(&mut self, widths: &str, middle: (f64, f64), tall: f64, module: f64, degrees: f64) {
+        let bars = bars(widths);
         let half = bars.len() as f64 / 2.0;
         self.draw(middle, module, degrees, |u, v| {
             let at = (u + half).floor();
             v.abs() <= tall / 2.0 && at >= 0.0 && bars.get(at as usize) == Some(&true)
         });
+    }
+
+    /// Draws the QR Code of `text` around `middle`.
+    fn qr_code(&mut self, text: &str, middle: (f64, f64), module: f64, degrees: f64) {
+        let code = qrcode::QrCode::with_error_correction_level(text, qrcode::EcLevel::M).unwrap();
+        let (side, modules) = (code.width(), code.to_colors());
+        let half = side as f64 / 2.0;
+        self.draw(middle, module, degrees, |u, v| {
+            let (x, y) = ((u + half).floor(), (v + half).floor());
+            let inside = |at: f64| at >= 0.0 && at < side as f64;
+            inside(x) && inside(y) && modules[y as usize * side + x as usize] == qrcode::Color::Dark
+        });
+    }
+
+    /// `picture` over white, and a light band of 420 pixels at its right.
+    fn with_a_band(picture: &image::RgbaImage) -> Self {
+        let (width, height) = (picture.width() + 420, picture.height().max(420));
+        let mut page = image::RgbaImage::from_pixel(width, height, image::Rgba([255; 4]));
+        image::imageops::overlay(&mut page, picture, 0, 0);
+        Self {
+            data: image::DynamicImage::ImageRgba8(page).to_luma8().into_raw(),
+            width: width as usize,
+            height: height as usize,
+        }
     }
 
     fn scan(&self, profile: ScanProfile) -> Vec<Detection> {
@@ -127,15 +156,20 @@ fn bars(widths: &str) -> Vec<bool> {
 
 /// `symbol` alone in its picture, ten modules of light around it.
 fn alone(symbol: Symbol, tall: f64, module: f64, degrees: f64) -> Picture {
+    alone_with(symbol.2, tall, module, degrees)
+}
+
+/// The same for the symbol whose bars and spaces have these `widths`.
+fn alone_with(widths: &str, tall: f64, module: f64, degrees: f64) -> Picture {
     let (sin, cos) = degrees.to_radians().sin_cos();
-    let long = bars(symbol.2).len() as f64 + 20.0;
+    let long = bars(widths).len() as f64 + 20.0;
     let high = tall + 20.0;
     let side = |along: f64, across: f64| {
         (module * (long * along.abs() + high * across.abs())).ceil() as usize
     };
     let mut picture = Picture::light(side(cos, sin), side(sin, cos));
     let middle = (picture.width as f64 / 2.0, picture.height as f64 / 2.0);
-    picture.symbol(symbol, middle, tall, module, degrees);
+    picture.widths(widths, middle, tall, module, degrees);
     picture
 }
 
@@ -185,6 +219,77 @@ fn an_itf_on_a_slant_is_not_cut_short() {
     assert_eq!(others, []);
 }
 
+/// The same with bars higher than the symbol is long, where the row that reads a
+/// part of it can lie further from the line of the whole than that one is long.
+#[test]
+fn an_itf_of_high_bars_is_not_cut_short() {
+    let mut others = Vec::new();
+    for (digits, degrees) in [
+        ("41000012", &[26.0, 29.0, 32.0, 38.0][..]),
+        ("09506000134352", &[29.0, 41.0, 50.0]),
+        ("09506000134352781946", &[35.0, 65.0]),
+    ] {
+        let widths = itf(digits);
+        let tall = 1.2 * bars(&widths).len() as f64;
+        for &degrees in degrees {
+            let picture = alone_with(&widths, tall, 3.0, degrees);
+            for profile in [ScanProfile::Frame, ScanProfile::Fast] {
+                let read = picture.read(profile);
+                if read != [(Symbology::Itf, digits.to_owned())] {
+                    others.push((digits, degrees, read));
+                }
+            }
+        }
+    }
+    assert_eq!(others, []);
+}
+
+/// The row that reads a part of an ITF crosses the line of the whole one: the
+/// part goes, and takes nothing with it.
+#[test]
+fn a_part_of_an_itf_does_not_take_the_whole_one_away() {
+    for (digits, tall, module, degrees) in [
+        ("41000012", 0.9, 2.0, 47.0),
+        ("09506000134352", 1.0, 3.0, 59.0),
+    ] {
+        let widths = itf(digits);
+        let tall = tall * bars(&widths).len() as f64;
+        let picture = alone_with(&widths, tall, module, degrees);
+        for profile in [ScanProfile::Frame, ScanProfile::Fast] {
+            let whole = [(Symbology::Itf, digits.to_owned())];
+            assert_eq!(picture.read(profile), whole, "{digits}");
+        }
+    }
+}
+
+/// Two labels of a pack, the short one under the long one and its digits below
+/// the same digits: each is a symbol of its own.
+#[test]
+fn a_short_itf_under_a_long_one_is_read_too() {
+    let (long, module, tall) = (itf(ITF.1), 3.0, 30.0);
+    let half = bars(&long).len() as f64 / 2.0;
+    for (digits, end) in [("134352", 1.0), ("00134352", 1.0), ("095060", -1.0)] {
+        let short = itf(digits);
+        let across = end * (half - bars(&short).len() as f64 / 2.0);
+        for gap in [15.0, 40.0] {
+            for degrees in [0.0, 90.0] {
+                let mut picture = Picture::light(700, 700);
+                for (widths, x, y) in [(&long, 0.0, -1.0), (&short, across, 1.0)] {
+                    let (x, y) = (x * module, y * (tall + gap) / 2.0 * module);
+                    let (x, y) = if degrees == 0.0 { (x, y) } else { (-y, x) };
+                    picture.widths(widths, (350.0 + x, 350.0 + y), tall, module, degrees);
+                }
+                for profile in [ScanProfile::Frame, ScanProfile::Fast, ScanProfile::Full] {
+                    let mut read = picture.read(profile);
+                    read.sort_by_key(|own| std::cmp::Reverse(own.1.len()));
+                    let both = [own(ITF), (Symbology::Itf, digits.to_owned())];
+                    assert_eq!(read, both, "{digits} {gap} {degrees}");
+                }
+            }
+        }
+    }
+}
+
 /// The place given is in the pixels of the picture: the line runs from the first
 /// bar to the last one.
 #[test]
@@ -220,15 +325,8 @@ fn the_place_is_that_of_the_picture() {
 /// `frame` answers with what it sees first.
 #[test]
 fn a_barcode_on_a_slant_is_read_beside_another_code() {
-    let code = qrcode::QrCode::with_error_correction_level("beside", qrcode::EcLevel::M).unwrap();
-    let (side, modules) = (code.width(), code.to_colors());
     let mut picture = Picture::light(1000, 600);
-    let half = side as f64 / 2.0;
-    picture.draw((220.0, 300.0), 12.0, 0.0, |u, v| {
-        let (x, y) = ((u + half).floor(), (v + half).floor());
-        let inside = |at: f64| at >= 0.0 && at < side as f64;
-        inside(x) && inside(y) && modules[y as usize * side + x as usize] == qrcode::Color::Dark
-    });
+    picture.qr_code("beside", (220.0, 300.0), 12.0, 0.0);
     picture.symbol(EAN8, (700.0, 300.0), 30.0, 3.0, 45.0);
     let qr = (Symbology::QrCode, "beside".to_owned());
     for profile in [ScanProfile::Fast, ScanProfile::Full] {
@@ -236,6 +334,89 @@ fn a_barcode_on_a_slant_is_read_beside_another_code() {
         assert_eq!(read, [qr.clone(), own(EAN8)], "{profile:?}");
     }
     assert_eq!(picture.read(ScanProfile::Frame), [qr]);
+}
+
+/// A barcode on a slant ends no walk. With one on a light band beside it, each of
+/// these pictures gives the code that it gives alone, which a stage after the
+/// direct one reads, or a look after them all.
+#[test]
+#[cfg(feature = "engine-qr-grid")]
+fn a_barcode_on_a_slant_hides_no_code_that_is_read_later() {
+    let all = [ScanProfile::Frame, ScanProfile::Fast, ScanProfile::Full];
+    for (name, profiles) in [
+        ("degraded/logo-occluded-rescue.png", &all[..]),
+        ("artistic/OK_1069ms_85_8b6a54b3.png", &all[2..]),
+        ("artistic/blob-style-monkey-logo.webp", &all[2..]),
+    ] {
+        let path = format!("{}/../../fixtures/{name}", env!("CARGO_MANIFEST_DIR"));
+        let picture = image::open(path).unwrap().to_rgba8();
+        let mut picture = Picture::with_a_band(&picture);
+        let mut read: Vec<_> = profiles
+            .iter()
+            .map(|own| picture.read(own.clone()))
+            .collect();
+        let middle = (picture.width as f64 - 210.0, picture.height as f64 / 2.0);
+        picture.symbol(EAN13, middle, 30.0, 3.0, 45.0);
+        for (alone, profile) in read.iter_mut().zip(profiles) {
+            assert_eq!(alone.len(), 1, "{name} {profile:?}");
+            alone.push(own(EAN13));
+            assert_eq!(picture.read(profile.clone()), *alone, "{name} {profile:?}");
+        }
+    }
+}
+
+/// Nor does it keep a transparent picture from being read over the opposite
+/// background: this one is light, so over black first, where its QR Code cannot
+/// be seen and its label can.
+#[test]
+fn a_barcode_on_a_slant_leaves_the_opposite_background_to_be_read() {
+    let mut label = Picture::light(400, 400);
+    label.symbol(EAN13, (200.0, 200.0), 30.0, 3.0, 45.0);
+    let mut code = Picture::light(400, 400);
+    code.qr_code("over white", (200.0, 200.0), 8.0, 0.0);
+    let rows = label.data.chunks(400).zip(code.data.chunks(400));
+    let pixels = rows.flat_map(|(label, code)| {
+        let label = label.iter().map(|&light| [light, light, light, 255]);
+        let code = code.iter().map(|&light| [0, 0, 0, 255 - light]);
+        label.chain(code)
+    });
+    let pixels: Vec<u8> = pixels.flatten().collect();
+    for profile in [ScanProfile::Frame, ScanProfile::Fast, ScanProfile::Full] {
+        let mut config = profile.clone().config();
+        config.budget_ms = None;
+        config.score_depth = ScoreDepth::Off;
+        let scanner = Scanner::builder().profile(ScanProfile::Custom(config));
+        let report = scanner
+            .build()
+            .scan(ImageInput::rgba8(&pixels, 800, 400))
+            .unwrap();
+        let read = report.detections.into_iter();
+        let read: Vec<_> = read.map(|one| (one.symbology, one.content.text)).collect();
+        let both = [(Symbology::QrCode, "over white".to_owned()), own(EAN13)];
+        assert_eq!(read, both, "{profile:?}");
+        assert!(report.alpha.unwrap().fallback_used, "{profile:?}");
+    }
+}
+
+/// A QR Code past the last bar of a barcode on a slant stands in the ground kept
+/// there, and not on the bars: both are read.
+#[test]
+fn a_code_at_the_end_of_a_barcode_on_a_slant_does_not_hide_it() {
+    let (module, half) = (3.0, 47.5);
+    for degrees in [30.0_f64, 45.0, 60.0] {
+        let (sin, cos) = degrees.to_radians().sin_cos();
+        for (gap, qr_module) in [(7.0, 2.0), (10.0, 3.0)] {
+            let mut picture = Picture::light(900, 900);
+            picture.symbol(EAN13, (400.0, 400.0), 30.0, module, degrees);
+            let away = (half + gap) * module + 10.5 * qr_module;
+            let middle = (400.0 + away * cos, 400.0 + away * sin);
+            picture.qr_code("near", middle, qr_module, degrees);
+            let both = [(Symbology::QrCode, "near".to_owned()), own(EAN13)];
+            for profile in [ScanProfile::Fast, ScanProfile::Full] {
+                assert_eq!(picture.read(profile), both, "{degrees} {gap} {qr_module}");
+            }
+        }
+    }
 }
 
 /// A sheet of labels, each on its own slant.

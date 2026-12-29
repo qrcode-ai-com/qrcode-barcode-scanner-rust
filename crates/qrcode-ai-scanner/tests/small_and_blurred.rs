@@ -254,6 +254,41 @@ fn a_blurred_code_beside_a_clear_one_is_left() {
     assert_eq!(reads(&report), [(Symbology::QrCode, "beside")]);
 }
 
+/// A barcode on a slant is no such read (spec/07 property 13): it hides nothing.
+#[test]
+#[cfg(feature = "engine-rxing")]
+fn a_blurred_code_beside_a_barcode_on_a_slant_is_read() {
+    // an EAN-13, from its first bar: the widths of its bars and spaces
+    let widths = "11112311123411132111123321111111222114111132141112312122111";
+    let bars: Vec<bool> = widths
+        .bytes()
+        .zip([true, false].into_iter().cycle())
+        .flat_map(|(width, dark)| std::iter::repeat_n(dark, usize::from(width - b'0')))
+        .collect();
+    let blurred = Label::of(5, EcLevel::Q).seen();
+    let (left, high) = (blurred.width() + 20, blurred.height().max(360));
+    let mut picture = RgbaImage::from_fn(left + 360, high, |x, y| {
+        // three pixels a module, forty-five degrees, thirty modules high
+        let (x, y) = (f64::from(x) - f64::from(left) - 180.0, f64::from(y) - 180.0);
+        let turned = std::f64::consts::FRAC_1_SQRT_2 / 3.0;
+        let (along, across) = ((x + y) * turned + 47.5, (y - x) * turned);
+        let is_bar = along >= 0.0 && bars.get(along as usize) == Some(&true);
+        let light = if is_bar && across.abs() <= 15.0 {
+            30
+        } else {
+            255
+        };
+        image::Rgba([light, light, light, 255])
+    });
+    imageops::overlay(&mut picture, &blurred, 0, 0);
+    let report = scan(&picture, ScanProfile::Full);
+    let both = [
+        (Symbology::QrCode, TEXT),
+        (Symbology::Ean13, "9506000134352"),
+    ];
+    assert_eq!(reads(&report), both);
+}
+
 /// Codes of which too much is wrong for their error correction, and drawings
 /// that have the patterns of a code and hold nothing: none gives a text.
 #[test]

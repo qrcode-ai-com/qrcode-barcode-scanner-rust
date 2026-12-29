@@ -21,19 +21,22 @@
 //!    earliest read.
 //!
 //! What stands is first weighed by the acceptance (07-pipeline
-//! § Acceptance, [`admitted`]): a read of a symbology the readers invent
+//! § Acceptance, [`Standing::admits`]): a read of a symbology the readers invent
 //! from noise waits for a read of its bytes on a plane of independent
 //! scale, and a QR content whose every measured correction margin is
 //! negative is refused, its reads of unknown margin with it. A held read
 //! stays in the walk — it protects agreeing reads — but it neither settles a
 //! stage nor stops S5, and it is never published.
 
+use std::cell::Cell;
+
 #[cfg(all(test, feature = "engine-rxing"))]
 use super::Grid;
 use super::content::{ContentKey, DoubleByteSpan, EciEvidence, EngineReading, Fnc1, Segments};
 use super::identifier::Stated;
-use super::occurrence::{self, Observation};
+use super::occurrence::{self, Observation, Verdict};
 use super::{MaskedStream, MatrixRegion, Refusal};
+use crate::input::LumaImage;
 use crate::report::{EcLevel, EngineKind, Point, Symbology};
 use crate::rescue::Margin;
 
@@ -219,6 +222,11 @@ impl Read {
         self.location = location;
         self.places = location.into_iter().collect();
         self
+    }
+
+    /// Its digits, when it was read as an ITF.
+    fn itf(&self) -> Option<&[u8]> {
+        (self.symbology == Symbology::Itf).then_some(&self.key.raw)
     }
 
     /// Same fold identity: identical in symbology, raw, FNC1, evidence,
@@ -446,6 +454,9 @@ pub(crate) struct Seed {
     pub(crate) protection: Vec<(Symbology, ContentKey)>,
     /// Re-reads already spent by the scan.
     pub(crate) rereads: usize,
+    /// The reads that waited for the end of the walk ([`ReadStore::set_aside`]):
+    /// they wait for that of the next one too.
+    pub(crate) aside: Vec<Read>,
 }
 
 /// The reads of one walk.
@@ -464,15 +475,20 @@ pub(crate) struct ReadStore {
     closed: Option<u32>,
     /// Another walk's parsed contents.
     protection: Vec<(Symbology, ContentKey)>,
+    /// Reads that count for nothing until the walk ends
+    /// ([`ReadStore::set_aside`]).
+    aside: Vec<Read>,
 }
 
 impl ReadStore {
     /// A store that starts from another walk's refusals — recorded by the
     /// rule of [`ReadStore::refuse`], each withholding for this whole walk —
-    /// its failing closed (for this whole walk too) and its protection.
+    /// its failing closed (for this whole walk too), its protection and what
+    /// it had set aside.
     pub(crate) fn seeded(seed: Seed) -> Self {
         let mut store = Self {
             protection: seed.protection,
+            aside: seed.aside,
             closed: seed.closed.then_some(u32::MAX),
             ..Self::default()
         };
@@ -492,6 +508,27 @@ impl ReadStore {
         } else {
             self.dropped = self.dropped.saturating_add(1);
         }
+    }
+
+    /// Keep for the end of the walk the reads that `read`, this store and what a
+    /// look read after it, holds from the attempt `first` on. Until
+    /// [`ReadStore::take_in`] the walk goes on as if they had not been made: no
+    /// stage and no look at another code is left out for them.
+    #[cfg(feature = "engine-rxing")]
+    pub(crate) fn set_aside(&mut self, read: Self, first: u32) {
+        self.dropped = read.dropped;
+        let new = read.reads.into_iter();
+        self.aside
+            .extend(new.filter(|own| own.last_attempt >= first));
+    }
+
+    /// Collect the reads set aside, once the walk has ended, and return them.
+    pub(crate) fn take_in(&mut self) -> Vec<Read> {
+        let aside = std::mem::take(&mut self.aside);
+        for read in &aside {
+            self.collect(read.clone());
+        }
+        aside
     }
 
     /// Record a refused stream found in `attempt`: the record of its name
@@ -607,13 +644,17 @@ impl ReadStore {
             .collect()
     }
 
-    /// The reads that stand and that the acceptance admits ([`admitted`]).
+    /// The reads that stand and that the acceptance admits
+    /// ([`Standing::admits`]), as far as the lines they were read along tell.
     fn accepted(&self) -> Vec<Read> {
+        self.accepted_by(Between::Distance)
+    }
+
+    fn accepted_by(&self, between: Between<'_>) -> Vec<Read> {
         let live = self.live();
-        live.iter()
-            .filter(|read| admitted(&live, read))
-            .cloned()
-            .collect()
+        let standing = Standing::of(&live, between);
+        let accepted = live.iter().filter(|read| standing.admits(read));
+        accepted.cloned().collect()
     }
 
     /// Whether standing reads of `symbology` and `raw` confirm each other
@@ -717,13 +758,14 @@ impl ReadStore {
 
     /// Whether each content `before` publishes is still published: its
     /// symbology, with an account that agrees. A part of a symbol that was found
-    /// whole ([`cut_short`]) is.
+    /// whole ([`Standing::cut_short`]) is.
     pub(crate) fn publishes_all_of(&self, before: &Self) -> bool {
         let (now, live) = (self.reconcile(), self.live());
+        let standing = Standing::of(&live, Between::Distance);
         before.reconcile().iter().all(|own| {
             now.iter()
                 .any(|d| d.symbology == own.symbology && d.key.agrees(&own.key))
-                || cut_short(&live, own.symbology, &own.key.raw, &own.observations)
+                || standing.cut_short(own.symbology, &own.key.raw, &own.observations)
         })
     }
 
@@ -779,6 +821,7 @@ impl ReadStore {
                 .chain(self.protection.iter().cloned())
                 .collect(),
             rereads,
+            aside: Vec::new(),
         }
     }
 
@@ -788,10 +831,13 @@ impl ReadStore {
         reconcile(self.accepted())
     }
 
-    /// [`ReadStore::reconcile`], and whether contents were left out past
-    /// [`MAX_DETECTIONS`].
-    pub(crate) fn reconcile_counted(&self) -> (Vec<Reconciled>, bool) {
-        reconcile_counted(self.accepted())
+    /// [`ReadStore::reconcile`] as the report publishes it, and whether contents
+    /// were left out past [`MAX_DETECTIONS`]. The pixels of the picture, `luma`,
+    /// tell a part of a symbol from one printed under it, for
+    /// [`occurrence::MAX_BRIDGES`] comparisons in all.
+    pub(crate) fn reconcile_counted(&self, luma: &LumaImage) -> (Vec<Reconciled>, bool) {
+        let left = Cell::new(occurrence::MAX_BRIDGES);
+        reconcile_counted(self.accepted_by(Between::Pixels(luma, left)))
     }
 
     /// The refusal records kept, within capacity and past it.
@@ -801,95 +847,180 @@ impl ReadStore {
     }
 }
 
-/// Whether the acceptance admits a standing read (07-pipeline
-/// § Acceptance): it is no read of a symbology the readers invent from
-/// noise still waiting for confirmation ([`confirmed`]), and its content —
-/// the reads of its symbology whose account agrees with its own — is not
-/// refused for its margins: a refused content has a read with a known
-/// margin and every known margin negative, errors alone having taken each
-/// measured word past the Annex B reserve. Reads of it with no margin
-/// share the refusal (both engines sample the same damaged modules); one
-/// read keeping a margin of zero or more admits them all.
-fn admitted(live: &[Read], read: &Read) -> bool {
-    if cut_short(live, read.symbology, &read.key.raw, &read.observations) {
-        return false;
-    }
-    if read.needs_confirmation && !confirmed(live, read.symbology, &read.key.raw) {
-        return false;
-    }
-    let mut known = live
-        .iter()
-        .filter(|other| other.symbology == read.symbology && other.key.agrees(&read.key))
-        .filter_map(|other| match other.margin {
-            Margin::Known(margin) => Some(margin),
-            Margin::Unknown => None,
-        })
-        .peekable();
-    known.peek().is_none() || known.any(|margin| margin >= 0)
+/// The reads that stand, and which of them the acceptance admits.
+struct Standing<'a> {
+    live: &'a [Read],
+    /// What tells whether two lines cross the same bars.
+    between: Between<'a>,
+    /// Aligned with `live`: whether the read is a part of a longer ITF, every
+    /// line of it ([`Standing::lies_on_a_longer`]).
+    parts: Vec<bool>,
 }
 
-/// Whether what a linear read that carries `raw` was read along is a part of
-/// another symbol, every line of it:
-///
-/// - of a longer ITF: a line that leaves the bars of a turned one by their side
-///   can end where they look like its stop pattern. It lies over the bars of one
-///   number that holds its digits, from where they start there to where they end,
-///   a tenth of its length more or less;
-/// - of any symbol whose bars a longer line follows on a slant, where the two
-///   cross ([`occurrence::crosses_a_longer`]).
-fn cut_short(live: &[Read], symbology: Symbology, raw: &[u8], lines: &[Observation]) -> bool {
-    if !symbology.is_linear() || lines.is_empty() {
-        return false;
-    }
-    let holds = |read: &Read, line: [Point; 2]| {
-        let own = &read.key.raw;
-        let is_longer =
-            symbology == Symbology::Itf && read.symbology == symbology && own.len() > raw.len();
-        let is_other = (read.symbology, own.as_slice()) != (symbology, raw)
-            && read.symbology.is_linear()
-            && confirmed(live, read.symbology, own);
-        let axes = read.observations.iter();
-        axes.filter_map(|seen| seen.footprint.axis()).any(|axis| {
-            is_longer && lies_on_its_digits((raw, line), (own, axis))
-                || is_other && occurrence::crosses_a_longer(line, axis)
-        })
-    };
-    lines.iter().all(|line| {
-        line.footprint
-            .axis()
-            .is_some_and(|line| live.iter().any(|read| holds(read, line)))
-    })
+/// What tells whether two lines cross the same bars.
+enum Between<'a> {
+    /// How far they lie from each other: all that is asked while the walk goes on.
+    Distance,
+    /// The picture between them, for as many comparisons as are left; and their
+    /// distance where it does not tell.
+    Pixels(&'a LumaImage, Cell<u32>),
 }
 
-/// Whether the line of the digits `raw` runs, along the line of `whole`, from
-/// where these digits start in it to where they end, read either way.
+impl Between<'_> {
+    /// Whether the bars that `line` crosses are those of a longer line over
+    /// `stretch`; `is_near`: whether it lies no further from it than that one is
+    /// long.
+    fn is_one(&self, line: [Point; 2], stretch: [Point; 2], is_near: bool) -> bool {
+        let Self::Pixels(luma, left) = self else {
+            return is_near;
+        };
+        // the stretch first: a row that leaves tall bars by their side ends where
+        // these are far from the longer line, and only seen along them beside it
+        let mut bridges = left.get();
+        let verdict = occurrence::compare_linear(luma, stretch, line, &mut bridges);
+        left.set(bridges);
+        match verdict {
+            Verdict::Same => true,
+            Verdict::Different => false,
+            Verdict::Unproven => is_near,
+        }
+    }
+}
+
+impl<'a> Standing<'a> {
+    fn of(live: &'a [Read], between: Between<'a>) -> Self {
+        let mut own = Self {
+            live,
+            between,
+            parts: Vec::new(),
+        };
+        let is_part = |read: &Read| {
+            let mut lines = read.observations.iter().map(|seen| seen.footprint.axis());
+            !read.observations.is_empty()
+                && lines.all(|line| line.is_some_and(|line| own.lies_on_a_longer(read.itf(), line)))
+        };
+        own.parts = live.iter().map(is_part).collect();
+        own
+    }
+
+    /// Whether the acceptance admits a standing read (07-pipeline
+    /// § Acceptance): it is no read of a symbology the readers invent from
+    /// noise still waiting for confirmation ([`confirmed`]), and its content —
+    /// the reads of its symbology whose account agrees with its own — is not
+    /// refused for its margins: a refused content has a read with a known
+    /// margin and every known margin negative, errors alone having taken each
+    /// measured word past the Annex B reserve. Reads of it with no margin
+    /// share the refusal (both engines sample the same damaged modules); one
+    /// read keeping a margin of zero or more admits them all.
+    fn admits(&self, read: &Read) -> bool {
+        if self.cut_short(read.symbology, &read.key.raw, &read.observations) {
+            return false;
+        }
+        if read.needs_confirmation && !confirmed(self.live, read.symbology, &read.key.raw) {
+            return false;
+        }
+        let mut known = self
+            .live
+            .iter()
+            .filter(|other| other.symbology == read.symbology && other.key.agrees(&read.key))
+            .filter_map(|other| match other.margin {
+                Margin::Known(margin) => Some(margin),
+                Margin::Unknown => None,
+            })
+            .peekable();
+        known.peek().is_none() || known.any(|margin| margin >= 0)
+    }
+
+    /// Whether what a linear read that carries `raw` was read along is a part of
+    /// another symbol, every line of it: of a longer ITF
+    /// ([`Standing::lies_on_a_longer`]), or of any symbol whose bars a longer line
+    /// follows on a slant, where the two cross ([`occurrence::crosses_a_longer`]).
+    /// A read that is a part itself says nothing of the others: the symbol it is a
+    /// part of crosses it too.
+    fn cut_short(&self, symbology: Symbology, raw: &[u8], lines: &[Observation]) -> bool {
+        if !symbology.is_linear() || lines.is_empty() {
+            return false;
+        }
+        let crosses = |line: [Point; 2]| {
+            let others = self.live.iter().zip(&self.parts);
+            others.filter(|(_, is_part)| !**is_part).any(|(read, _)| {
+                let own = &read.key.raw;
+                let mut axes = read.observations.iter();
+                (read.symbology, own.as_slice()) != (symbology, raw)
+                    && read.symbology.is_linear()
+                    && confirmed(self.live, read.symbology, own)
+                    && axes.any(|seen| {
+                        seen.footprint
+                            .axis()
+                            .is_some_and(|axis| occurrence::crosses_a_longer(line, axis))
+                    })
+            })
+        };
+        let itf = (symbology == Symbology::Itf).then_some(raw);
+        lines.iter().all(|line| {
+            let line = line.footprint.axis();
+            line.is_some_and(|line| crosses(line) || self.lies_on_a_longer(itf, line))
+        })
+    }
+
+    /// Whether `line`, along which the digits `itf` of an ITF were read, is a part
+    /// of a longer one: a line that leaves the bars of a turned one by their side
+    /// can end where they look like its stop pattern. It lies beside the digits of
+    /// one number that holds them, from where they start there to where they end, a
+    /// tenth of its length more or less, and the bars are the same from the one
+    /// line to the other ([`Between::is_one`]): a short label printed under a long
+    /// one has light between the two.
+    fn lies_on_a_longer(&self, itf: Option<&[u8]>, line: [Point; 2]) -> bool {
+        let Some(raw) = itf else {
+            return false;
+        };
+        let longer = self
+            .live
+            .iter()
+            .filter(|read| read.symbology == Symbology::Itf && read.key.raw.len() > raw.len());
+        let mut axes = longer.flat_map(|read| {
+            let axes = read.observations.iter();
+            axes.filter_map(|seen| Some((read.key.raw.as_slice(), seen.footprint.axis()?)))
+        });
+        axes.any(|whole| {
+            let digits = beside_its_digits((raw, line), whole);
+            digits.is_some_and(|(stretch, is_near)| self.between.is_one(line, stretch, is_near))
+        })
+    }
+}
+
+/// The stretch of the line of `whole` that the line of the digits `raw` runs
+/// beside, where it goes from where these digits start in it to where they end,
+/// read either way; and whether it lies no further from it than that one is long.
 #[expect(
     clippy::cast_precision_loss,
     reason = "digits of a number that one row of an image holds"
 )]
-fn lies_on_its_digits(
+fn beside_its_digits(
     (raw, line): (&[u8], [Point; 2]),
     (whole, [from, to]): (&[u8], [Point; 2]),
-) -> bool {
+) -> Option<([Point; 2], bool)> {
     let (x, y) = (to.x - from.x, to.y - from.y);
     let length = x * x + y * y;
     // parts of its length: along it, and beside it
     let along = line.map(|p| ((p.x - from.x) * x + (p.y - from.y) * y) / length);
     let beside = line.map(|p| ((p.y - from.y) * x - (p.x - from.x) * y) / length);
-    if beside.into_iter().any(|own| own.abs() > 1.0) {
-        return false;
-    }
     let (low, high) = (along[0].min(along[1]), along[0].max(along[1]));
     let part = |digits: usize| digits as f32 / whole.len() as f32;
     let near = |a: f32, b: f32| (a - b).abs() <= 0.1;
-    whole
+    let is_there = whole
         .windows(raw.len())
         .enumerate()
         .filter(|(_, own)| *own == raw)
         .map(|(at, _)| (part(at), part(at + raw.len())))
         .any(|(start, end)| {
             near(low, start) && near(high, end) || near(low, 1.0 - end) && near(high, 1.0 - start)
-        })
+        });
+    let stretch = along.map(|at| Point {
+        x: from.x + at * x,
+        y: from.y + at * y,
+    });
+    is_there.then(|| (stretch, beside.into_iter().all(|own| own.abs() <= 1.0)))
 }
 
 /// Whether reads of `symbology` and `raw` stand confirmed: one of them needs
@@ -1410,6 +1541,108 @@ mod tests {
         assert!(!before.publishes_all_of(&after));
         assert_eq!(before.itf_lines().len(), 1);
         assert!(after.reads_since(1) && !after.reads_since(2));
+    }
+
+    /// A picture of bars three pixels wide, 400 pixels a side, where `lies` says that
+    /// there are some.
+    #[cfg(feature = "engine-rxing")]
+    fn barred(lies: impl Fn(u32, u32) -> bool) -> LumaImage {
+        let at = (0..400 * 400).map(|at| (at % 400, at / 400));
+        let light = at.map(|(x, y)| {
+            if x / 3 % 2 == 0 && lies(x, y) {
+                30
+            } else {
+                230
+            }
+        });
+        LumaImage::new(light.collect(), 400, 400)
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn the_pixels_tell_a_part_of_an_itf_from_a_label_under_it() {
+        // fourteen digits over 140 pixels, and the last six of them on a row above or
+        // below, nearer than the long line is long or further
+        let whole = || itf(1, "09506000134352", [(100.0, 180.0), (240.0, 180.0)]);
+        let published = |luma: &LumaImage, y: f32| {
+            let short = itf(0, "134352", [(180.0, y), (240.0, y)]);
+            let store = store([short, whole()], &[]);
+            // as long as the walk goes on, the distance tells
+            let is_near = (y - 180.0).abs() <= 140.0;
+            assert_eq!(store.reconcile().len(), 2 - usize::from(is_near), "{y}");
+            let read = store.reconcile_counted(luma).0.into_iter();
+            let read = read.map(|own| String::from_utf8(own.key.raw).unwrap());
+            read.collect::<Vec<_>>()
+        };
+        let one = barred(|_, _| true);
+        let two = barred(|_, y| (120..220).contains(&y) || y >= 235);
+        for y in [20.0, 60.0, 300.0, 370.0] {
+            assert_eq!(published(&one, y), ["09506000134352"], "{y}");
+        }
+        for y in [260.0, 300.0, 370.0] {
+            assert_eq!(published(&two, y), ["134352", "09506000134352"], "{y}");
+        }
+        assert_eq!(published(&two, 210.0), ["09506000134352"]);
+        // a picture without bars says nothing: the distance tells
+        let none = barred(|_, _| false);
+        assert_eq!(published(&none, 300.0), ["09506000134352"]);
+        assert_eq!(published(&none, 370.0).len(), 2);
+        // nor is there an answer once the comparisons are spent
+        let live = [itf(0, "134352", [(180.0, 300.0), (240.0, 300.0)]), whole()];
+        for (left, is_part) in [(1, false), (0, true)] {
+            let standing = Standing::of(&live, Between::Pixels(&two, Cell::new(left)));
+            assert_eq!(standing.parts, [is_part, false], "{left}");
+            let Between::Pixels(_, spent) = standing.between else {
+                unreachable!("the pixels were asked");
+            };
+            assert_eq!(spent.get(), 0);
+        }
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_part_of_an_itf_refuses_nothing() {
+        // fourteen digits along a slant of 59 degrees, and the first ten of them on
+        // a row that crosses that line and is longer than it, seen along the row
+        let whole = itf(1, "09506000134352", [(200.0, 100.0), (344.2, 340.0)]);
+        let row = [(45.0, 193.0), (434.0, 193.0)];
+        let part = itf(0, "0950600013", row);
+        let axis = |read: &Read| read.observations[0].footprint.axis().unwrap();
+        assert!(occurrence::crosses_a_longer(axis(&whole), axis(&part)));
+        let read = store([part, whole.clone()], &[]).reconcile();
+        let read: Vec<_> = read.into_iter().map(|own| own.key.raw).collect();
+        assert_eq!(read, [b"09506000134352"]);
+        // a row of other digits there is no part of it, and refuses it
+        let other = itf(0, "0950600014", row);
+        let read = store([other, whole], &[]).reconcile();
+        let read: Vec<_> = read.into_iter().map(|own| own.key.raw).collect();
+        assert_eq!(read, [b"0950600014"]);
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_read_set_aside_counts_once_the_walk_has_ended() {
+        let line = [(100.0, 100.0), (380.0, 380.0)];
+        let mut store = store([itf(0, "41000012", line)], &[]);
+        let before = store.clone();
+        store.collect(itf(3, "09506000134352", [(500.0, 100.0), (780.0, 380.0)]));
+        store.dropped = 2;
+        let mut walk = before;
+        walk.set_aside(store, 1);
+        assert_eq!((walk.reconcile().len(), walk.dropped), (1, 2));
+        // another walk starts with what this one still holds aside
+        let aside = walk.clone().take_in();
+        assert_eq!(aside.len(), 1);
+        let mut next = ReadStore::seeded(Seed {
+            aside,
+            ..walk.seed(0)
+        });
+        assert!(!next.found());
+        for (store, want) in [(&mut walk, 2), (&mut next, 1)] {
+            assert_eq!(store.take_in().len(), 1);
+            assert_eq!(store.reconcile().len(), want);
+            assert_eq!(store.take_in().len(), 0);
+        }
     }
 
     #[test]
