@@ -15,6 +15,8 @@
 3. The portal [writes the title and the description itself](https://docs.n8n.io/contribute/create-templates), in fields for the overview, how it works, the setup, the requirements, the changes to make and further information. Read them against the texts below, and correct them. The links of **Read more** go in the last field: they are not on the canvas. There is no field for a picture or for the reviewer.
 4. Submit, then wait for the email. A new creator can have [one template in review at a time](https://docs.n8n.io/contribute/create-templates).
 
+Only the texts changed? **Edit description**, in the menu of the card, saves them at once, without a new review.
+
 ## Title
 
 Check packed orders from QR and barcodes with a self-hosted scanner and email
