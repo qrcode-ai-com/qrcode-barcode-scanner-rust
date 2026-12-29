@@ -763,10 +763,14 @@ not given when `quiet_zone` is clear for two modules on every side
   first mark, in halves of a module, or all of `seen` when there is none. A
   mark covers a whole module of the side, and has gone three quarters of the
   way from the ground's tone to the other one, by the two tones the symbol has
-  beside that place. A thinner line, a mark in a corner between two sides, and
-  one that touches the symbol where its own outer modules have that tone may be
-  missed; at one or two pixels a module, one that touches the symbol may be
-  told a module out. What lies outside the picture is not clear: it was not seen.
+  beside that place. A line is a mark however thin it is, where the pixels along
+  it have gone that far, twice as far from the ground as the grain of the picture
+  goes. On a ribbed or a ruled ground, a rib as dark as the ink is a line too. A
+  line as thin as a pixel that lies across two, each half as dark, may be missed.
+  So may a mark in a corner between two sides, and one that touches the symbol
+  where its own outer modules have that tone; at one or two pixels a module, one
+  that touches the symbol may be told a module out. What lies outside the picture
+  is not clear: it was not seen.
 - *Shadows.* What darkens little by little on the way out is light that falls,
   and no mark. What darkens at once, past about halfway between the two tones,
   and does not go three quarters of the way, may be a shadow or a pale print, and

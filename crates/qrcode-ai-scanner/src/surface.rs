@@ -18,9 +18,15 @@
 //! without the tone of the ink may be a shadow as well as a pale print: the
 //! side then does not say how far it is clear.
 //!
+//! A mark may be as thin as a pixel. The space is read in strips of half a
+//! module, each by its mean and then by its rows of pixels: a thin line is lost
+//! in the first and stands out in the second.
+//!
 //! The module states what is there and holds no grade: detections and score
 //! are the same without it. The hints read its grid and its quiet zone, to say
 //! what a picture shows and nothing else (`score::shown`).
+
+use std::cell::LazyCell;
 
 use crate::engine::occurrence::{Footprint, Kind};
 use crate::input::LumaImage;
@@ -189,6 +195,23 @@ impl Grid<'_> {
         }
         let samples = (lattice.len() * lattice.len()).max(1) as f32;
         (sum / samples).round().clamp(0.0, 255.0) as u8
+    }
+
+    /// The grey of the pixel that holds a point of the grid. A line one pixel
+    /// wide keeps its tone there; a mean with the pixels beside it is paler.
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a position in the picture, whose sides a u32 holds: one before it is its first pixel"
+    )]
+    fn pixel(&self, u: f32, v: f32) -> u8 {
+        let within = |at: f32, side: u32| (at as u32).min(side.saturating_sub(1)) as usize;
+        let of_the_picture = |(x, y)| {
+            let row = within(y, self.img.height()) * self.img.width() as usize;
+            let at = row + within(x, self.img.width());
+            self.img.data().get(at).copied()
+        };
+        self.place(u, v).and_then(of_the_picture).unwrap_or(u8::MAX)
     }
 
     /// Calls `each` with every module of the finders and of the timing lines:
@@ -363,25 +386,59 @@ impl Beside {
         }
     }
 
+    /// Whether a grey has gone as far as `tone`, on the way from the ground to
+    /// the other tone.
+    fn reaches(self, grey: u8, tone: u8) -> bool {
+        if self.light_on_dark {
+            grey > tone
+        } else {
+            grey <= tone
+        }
+    }
+
+    /// Whether a grey is nearer the other tone than `last`, the grey of the
+    /// space before it.
+    fn leaves_the_ground(self, grey: u8, last: u8) -> bool {
+        self.reaches(grey, u8::midpoint(last, self.other))
+    }
+
+    /// How far a grey lies from `last` on the way to the other tone, and less
+    /// than nothing on the other side of it.
+    fn way_from(self, last: u8, grey: u8) -> i16 {
+        if self.light_on_dark {
+            i16::from(grey) - i16::from(last)
+        } else {
+            i16::from(last) - i16::from(grey)
+        }
+    }
+
     /// What a grey is, next to a place of the space that has the grey `last`.
     fn tone_of(self, grey: u8, last: u8) -> Tone {
         let three_quarters = u8::midpoint(u8::midpoint(self.ground, self.other), self.other);
-        let nearer_the_other = u8::midpoint(last, self.other);
-        let reaches = |tone: u8| {
-            if self.light_on_dark {
-                grey > tone
-            } else {
-                grey <= tone
-            }
-        };
-        if reaches(three_quarters) {
+        if self.reaches(grey, three_quarters) {
             Tone::Mark
-        } else if reaches(nearer_the_other) {
+        } else if self.leaves_the_ground(grey, last) {
             Tone::MarkOrShadow
         } else {
             Tone::Ground
         }
     }
+}
+
+/// Half a module of a side, and the space beside it as far as it was read.
+struct Place {
+    /// Its middle, in modules from the first corner of the side.
+    along: f32,
+    beside: Beside,
+    /// The grey of the space before the strip that is read.
+    last: u8,
+    /// The mean grey of that strip.
+    here: u8,
+    /// Whether the outer module of the symbol has not the tone of the ground
+    /// there: what lies near may be that module, which a short outline cuts.
+    at_a_mark: bool,
+    /// The same of a row of its pixels, for what a row near it is.
+    at_a_line: bool,
 }
 
 /// The two tones beside each module of a side. Any window of that size holds
@@ -433,6 +490,83 @@ fn tones_beside(grid: &Grid<'_>, side: Side, read: Read) -> Vec<Beside> {
         .collect()
 }
 
+/// The mean grey of the row of pixels that half a module of a side has at
+/// `out` modules from the symbol.
+fn row_grey(grid: &Grid<'_>, side: Side, along: f32, out: f32) -> u8 {
+    let mut sum = 0;
+    for across in HALF_LATTICE {
+        let (u, v) = side.at(along + across, out, grid.size);
+        sum += u16::from(grid.pixel(u, v));
+    }
+    u8::try_from(sum / 3).unwrap_or(u8::MAX)
+}
+
+/// How far from the ground a line of ink goes that runs along a module of the
+/// side, `out` modules from the symbol; `None` without one. What a strip is
+/// asked, asked of one row of its pixels: a line thinner than the strip pales
+/// in the mean of it, and stands out from that mean.
+///
+/// A line as thin as a pixel may lie across two, each half as dark: no pixel
+/// then has its tone, and it is not seen.
+fn line_at(grid: &Grid<'_>, side: Side, places: &[Place], near: bool, out: f32) -> Option<i16> {
+    let tone = |at: usize| {
+        let place = places
+            .get(at)
+            .filter(|at| !(near && (at.at_a_mark || at.at_a_line)))?;
+        let (u, v) = side.at(place.along, out, grid.size);
+        // one pixel first: nearly every place is ground, and is left at once
+        if !place.beside.leaves_the_ground(grid.pixel(u, v), place.here) {
+            return None;
+        }
+        let row = row_grey(grid, side, place.along, out);
+        let tone = place.beside.tone_of(row, place.last);
+        (tone != Tone::Ground).then(|| (tone, place.beside.way_from(place.last, row)))
+    };
+    // of two places side by side, one has an odd number
+    let pairs = (1..places.len()).step_by(2).filter_map(|at| {
+        let (here, far) = tone(at)?;
+        let beside = [at - 1, at + 1].into_iter().filter_map(tone);
+        beside
+            .filter(|(next, _)| here == Tone::Mark || *next == Tone::Mark)
+            .map(|(_, next)| next.max(far))
+            .max()
+    });
+    pairs.max()
+}
+
+/// How far the lightest pixel of these rows lies from the ground, on the side
+/// that has no ink. The grain of a picture goes as far on one side as on the
+/// other, and a line on one alone: a line goes twice as far as the grain does.
+fn grain_of(grid: &Grid<'_>, side: Side, places: &[Place], rows: impl Iterator<Item = f32>) -> i16 {
+    let away = |out: f32| {
+        places.iter().map(move |place| {
+            let (u, v) = side.at(place.along, out, grid.size);
+            -place.beside.way_from(place.last, grid.pixel(u, v))
+        })
+    };
+    rows.flat_map(away).max().unwrap_or(0)
+}
+
+/// How many rows a strip beside a side is read in for a line thinner than it:
+/// as many as leave none deeper than half a pixel, by the pitch of the picture
+/// in the middle of the side.
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "a module of a picture has fewer pixels than a u16 counts, and more are read as that many"
+)]
+fn rows_of_a_strip(grid: &Grid<'_>, side: Side) -> u16 {
+    let place = |out: f32| {
+        let (u, v) = side.at(f32::from(grid.size) / 2.0, out, grid.size);
+        grid.place(u, v)
+    };
+    // half a module in half pixels, or a module in pixels
+    let pitch = place(0.0)
+        .zip(place(1.0))
+        .map_or(1.0, |((ax, ay), (bx, by))| (bx - ax).hypot(by - ay));
+    (pitch.ceil() as u16).max(1)
+}
+
 /// How much of the quiet zone of one side lies in the picture, and how much
 /// of that has the tone of the ground: `None` when all that stands there may
 /// be a shadow.
@@ -457,17 +591,28 @@ fn quiet_side(grid: &Grid<'_>, side: Side, read: Read) -> QuietSide {
         }
         seen = out;
     }
-    // each half of a module of the side, with the grey of the space so far
-    let mut places: Vec<(f32, Beside, u8)> = tones_beside(grid, side, read)
-        .into_iter()
-        .flat_map(|beside| [beside; 2])
-        .zip(0u16..)
-        .map(|(beside, half)| (f32::from(half) / 2.0 + 0.25, beside, beside.ground))
-        .collect();
     let grey = |along: f32, out: f32| {
         let (u, v) = side.at(along, out, grid.size);
         grid.grey(u, v, &HALF_LATTICE)
     };
+    let mut places: Vec<Place> = tones_beside(grid, side, read)
+        .into_iter()
+        .flat_map(|beside| [beside; 2])
+        .zip(0u16..)
+        .map(|(beside, half)| {
+            let along = f32::from(half) / 2.0 + 0.25;
+            let off_the_ground = |inside: u8| beside.leaves_the_ground(inside, beside.ground);
+            Place {
+                along,
+                beside,
+                last: beside.ground,
+                here: beside.ground,
+                at_a_mark: off_the_ground(grey(along, -0.25)),
+                at_a_line: off_the_ground(row_grey(grid, side, along, -0.25)),
+            }
+        })
+        .collect();
+    let rows = rows_of_a_strip(grid, side);
     // where the first place starts that may be a shadow
     let mut doubtful: Option<f32> = None;
     for strip in 0..STRIPS {
@@ -476,36 +621,54 @@ fn quiet_side(grid: &Grid<'_>, side: Side, read: Read) -> QuietSide {
             break;
         }
         // the last one may be cut by the edge of the picture
-        let middle = f32::midpoint(from, seen.min(from + 0.5));
+        let until = seen.min(from + 0.5);
+        for place in &mut places {
+            place.here = grey(place.along, f32::midpoint(from, until));
+        }
+        // the edge of a mark may fill a part of the strip before
+        let told = |ink: f32, first: Option<f32>| QuietSide {
+            clear: Some(first.filter(|first| ink - first <= 0.5).unwrap_or(ink)),
+            seen,
+        };
+        // a module of the symbol that a short outline cuts is no mark
+        let near = strip < NEAR_STRIPS;
+        let row_lies = |row: u16| {
+            let share = (f32::from(row) + 0.5) / f32::from(rows);
+            from + (until - from) * share
+        };
+        let grain = LazyCell::new(|| grain_of(grid, side, &places, (0..rows).map(row_lies)));
+        let line = (0..rows).map(row_lies).find(|out| {
+            line_at(grid, side, &places, near, *out).is_some_and(|far| far >= 2 * *grain)
+        });
+        // to the nearest half of a module, like a mark: one that starts where
+        // the space seen ends takes nothing from it
+        let line = line
+            .map(|out| (2.0 * out).round() / 2.0)
+            .filter(|starts| *starts < seen);
         // a mark covers a module of the side: two halves side by side
         let (mut run, mut has_ink) = (0, false);
-        for (along, beside, last) in &mut places {
-            // a module of the symbol that a short outline cuts is no mark
-            let of_the_symbol = strip < NEAR_STRIPS
-                && beside.tone_of(grey(*along, -0.25), beside.ground) != Tone::Ground;
-            let here = grey(*along, middle);
-            let tone = beside.tone_of(here, *last);
+        for place in &mut places {
+            let tone = place.beside.tone_of(place.here, place.last);
             if tone == Tone::Ground {
                 // light that falls slowly is followed, half of the way
-                *last = u8::midpoint(*last, here);
+                place.last = u8::midpoint(place.last, place.here);
             }
-            if tone == Tone::Ground || of_the_symbol {
+            if tone == Tone::Ground || (near && place.at_a_mark) {
                 (run, has_ink) = (0, false);
                 continue;
             }
             run += 1;
             has_ink |= tone == Tone::Mark;
             if run >= 2 {
-                let first = *doubtful.get_or_insert(from);
+                doubtful = doubtful.or(Some(from));
                 if has_ink {
-                    // the edge of a mark may fill a part of the strip before
-                    let starts = if from - first > 0.5 { from } else { first };
-                    return QuietSide {
-                        clear: Some(starts),
-                        seen,
-                    };
+                    return told(from, doubtful);
                 }
             }
+        }
+        // no mark fills the strip, and a line may lie in it all the same
+        if let Some(starts) = line {
+            return told(starts, doubtful);
         }
     }
     QuietSide {
@@ -1093,6 +1256,282 @@ mod tests {
             quiet_zone_with(42..48, 12..18),
             sides([1.0, 4.0, 4.0, 4.0], [4.0; 4])
         );
+    }
+
+    /// The last grey of each tone and the first of the next, for a dark print
+    /// and for a light one, and which way of the ground a grey lies.
+    #[test]
+    fn a_grey_is_told_by_its_way_from_the_ground_to_the_ink() {
+        let told = |light_on_dark, greys: [u8; 4]| {
+            let beside = Beside::of(40, 240, light_on_dark);
+            greys.map(|grey| beside.tone_of(grey, beside.ground))
+        };
+        let tones = [
+            Tone::Ground,
+            Tone::MarkOrShadow,
+            Tone::MarkOrShadow,
+            Tone::Mark,
+        ];
+        assert_eq!(told(false, [141, 140, 91, 90]), tones);
+        assert_eq!(told(true, [140, 141, 190, 191]), tones);
+        let way = |light_on_dark, grey| Beside::of(40, 240, light_on_dark).way_from(100, grey);
+        assert_eq!([way(false, 70), way(false, 130)], [30, -30]);
+        assert_eq!([way(true, 130), way(true, 70)], [30, -30]);
+    }
+
+    /// A page that holds a symbol of version 1 in its middle, five modules of
+    /// paper around it, turned by so many degrees. Each pixel has as much ink
+    /// as the ink covers of it.
+    struct Page {
+        data: Vec<u8>,
+        /// Pixels along each side of the page.
+        side: usize,
+        pitch: f32,
+        turn: (f32, f32),
+    }
+
+    /// The modules along a side of a symbol of version 1.
+    const ALONG: f32 = 21.0;
+
+    impl Page {
+        fn of(pitch: f32, degrees: f32) -> Self {
+            let turn = degrees.to_radians().sin_cos();
+            let mut page = Self {
+                data: Vec::new(),
+                side: ((ALONG + 10.0) * pitch * (turn.0 + turn.1)).round() as usize,
+                pitch,
+                turn,
+            };
+            let rows = Drawn::of(TEXTS[0]).rows;
+            assert_eq!(rows.len(), ALONG as usize);
+            let parts = [-0.375, -0.125, 0.125, 0.375];
+            page.data = (0..page.side * page.side)
+                .map(|at| {
+                    let (x, y) = page.centre(at);
+                    let dark = parts.iter().flat_map(|dy| parts.map(|dx| (dx, *dy)));
+                    let dark = dark.filter(|(dx, dy)| {
+                        let (u, v) = page.modules(x + dx, y + dy);
+                        u >= 0.0
+                            && v >= 0.0
+                            && rows.get(v as usize).and_then(|row| row.get(u as usize))
+                                == Some(&true)
+                    });
+                    (255.0 - dark.count() as f32 * 255.0 / 16.0).round() as u8
+                })
+                .collect();
+            page
+        }
+
+        /// The middle of a pixel, from that of the page.
+        fn centre(&self, at: usize) -> (f32, f32) {
+            let from_the_middle = |at: usize| at as f32 + 0.5 - self.side as f32 / 2.0;
+            (
+                from_the_middle(at % self.side),
+                from_the_middle(at / self.side),
+            )
+        }
+
+        /// Where a point of the page lies in the modules of the symbol.
+        fn modules(&self, x: f32, y: f32) -> (f32, f32) {
+            let (sin, cos) = self.turn;
+            let to = |across: f32| across / self.pitch + ALONG / 2.0;
+            (to(x * cos + y * sin), to(y * cos - x * sin))
+        }
+
+        /// How far a pixel lies along a side of the symbol, and out from it.
+        fn beside(&self, at: usize, side: u8) -> (f32, f32) {
+            let (x, y) = self.centre(at);
+            let (u, v) = self.modules(x, y);
+            match side {
+                0 => (u, -v),
+                1 => (v, u - ALONG),
+                2 => (ALONG - u, v - ALONG),
+                _ => (ALONG - v, -u),
+            }
+        }
+
+        /// A black line beside each side of the symbol, `wide` pixels wide from
+        /// `out` modules away, over these modules of it.
+        fn with_lines(&self, out: f32, wide: f32, along: std::ops::Range<f32>) -> Self {
+            let mut data = self.data.clone();
+            for (at, grey) in data.iter_mut().enumerate() {
+                for side in 0..4 {
+                    let (here, away) = self.beside(at, side);
+                    let from_its_middle = ((away - out) * self.pitch - wide / 2.0).abs();
+                    let covers = (wide / 2.0 + 0.5 - from_its_middle).clamp(0.0, 1.0);
+                    if covers > 0.0 && along.contains(&here) {
+                        *grey = (f32::from(*grey) * (1.0 - covers)).round() as u8;
+                    }
+                }
+            }
+            Self { data, ..*self }
+        }
+
+        /// The page with each grey changed by where its pixel lies.
+        fn with(&self, change: impl Fn(usize, u8) -> u8) -> Self {
+            let greys = self.data.iter().enumerate();
+            let data = greys.map(|(at, grey)| change(at, *grey)).collect();
+            Self { data, ..*self }
+        }
+
+        fn quiet_zone(&self) -> [QuietSide; 4] {
+            let (sin, cos) = self.turn;
+            let half = ALONG * self.pitch / 2.0;
+            let middle = self.side as f32 / 2.0;
+            let corners = [(-half, -half), (half, -half), (half, half), (-half, half)];
+            let corners = corners.map(|(x, y)| Point {
+                x: middle + x * cos - y * sin,
+                y: middle + x * sin + y * cos,
+            });
+            let image = LumaImage::new(self.data.clone(), self.side as u32, self.side as u32);
+            let outline = Footprint::candidate(Kind::Quad, corners.to_vec(), EngineKind::Rxing);
+            measure(&image, &outline, Some(1))
+                .expect("a surface")
+                .quiet_zone
+        }
+    }
+
+    /// A line higher than the symbol, from one pixel wide to one module, at
+    /// nine distances on each of the four sides. On a turned page no pixel is
+    /// all ink under one pixel and a half.
+    #[test]
+    fn a_line_stops_the_clear_space_where_it_starts_however_thin_it_is() {
+        let mut missed = Vec::new();
+        for (pitch, reversed) in [(4.0, false), (8.0, false), (16.0, false), (8.0, true)] {
+            for (degrees, least) in [(0.0, 1.0), (20.0, 1.5_f32)] {
+                let page = Page::of(pitch, degrees);
+                let shown = |page: &Page| {
+                    let tone = |_, grey: u8| if reversed { 255 - grey } else { grey };
+                    page.with(tone).quiet_zone()
+                };
+                assert_eq!(shown(&page), sides([4.0; 4], [4.0; 4]));
+                for wide in [1.0_f32, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0, 16.0] {
+                    if wide > pitch {
+                        continue;
+                    }
+                    for step in 0..9u8 {
+                        let asked = 1.0 + 0.3 * f32::from(step);
+                        let starts = (asked * pitch).round() / pitch;
+                        let lines = page.with_lines(starts, wide.max(least), -1.0..ALONG + 1.0);
+                        for (side, told) in shown(&lines).into_iter().enumerate() {
+                            // to half a module, and the pixel where it starts
+                            let near = |clear: f32| (clear - starts).abs() <= 0.25 + 1.0 / pitch;
+                            if !told.clear.is_some_and(near) {
+                                missed.push((pitch, reversed, degrees, wide, starts, side, told));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        let count = missed.len();
+        assert!(
+            missed.is_empty(),
+            "{count} missed, the first {:?}",
+            missed[0]
+        );
+    }
+
+    /// A thin line is held to what any mark is: it covers a module of the side.
+    #[test]
+    fn a_thin_line_shorter_than_a_module_stops_no_clear_space() {
+        let page = Page::of(8.0, 0.0);
+        for from in 0..8u8 {
+            let from = 9.0 + f32::from(from) / 8.0;
+            let zone = |long: f32| page.with_lines(2.0, 2.0, from..from + long).quiet_zone();
+            assert_eq!(
+                zone(0.5),
+                sides([4.0; 4], [4.0; 4]),
+                "half a module at {from}"
+            );
+            assert_eq!(zone(1.25), sides([2.0; 4], [4.0; 4]), "a module at {from}");
+        }
+    }
+
+    /// And it goes three quarters of the way to the ink: a paler one may be a
+    /// shadow.
+    #[test]
+    fn a_thin_line_paler_than_a_mark_stops_no_clear_space() {
+        let page = Page::of(8.0, 0.0);
+        let lines = page.with_lines(2.0, 2.0, -1.0..ALONG + 1.0);
+        for (tone, clear) in [(70, 4.0), (60, 2.0)] {
+            let toned = lines.with(|at, grey| if grey == page.data[at] { grey } else { tone });
+            assert_eq!(
+                toned.quiet_zone(),
+                sides([clear; 4], [4.0; 4]),
+                "a line of {tone}"
+            );
+        }
+    }
+
+    /// The picture ends 1.9 modules above the symbol, and its last row of pixels
+    /// is black: that is nearest to two modules, and no more is told than seen.
+    #[test]
+    fn a_line_on_the_edge_of_the_picture_is_not_told_past_it() {
+        let drawn = Drawn {
+            scale: 10,
+            margin: [4, 2, 4, 4],
+            ..Drawn::of(TEXTS[1])
+        };
+        let (image, mut outline) = drawn.image();
+        let wide = image.width() as usize;
+        for point in &mut outline.points {
+            point.y -= 1.0;
+        }
+        for (black, clear) in [(18, 0.0), (6, 1.5), (3, 1.5), (1, 1.9)] {
+            let mut data = image.data()[wide..].to_vec();
+            data[..black * wide].fill(BLACK);
+            let cut = LumaImage::new(data, wide as u32, image.height() - 1);
+            let surface = measure(&cut, &outline, Some(drawn.version)).expect("a surface");
+            let [above, ..] = surface.quiet_zone;
+            assert_eq!(
+                (above.clear, above.seen),
+                (Some(clear), 1.9),
+                "{black} rows"
+            );
+        }
+    }
+
+    /// The grain of a picture is no line, on a pale copy and in a shadow that
+    /// falls slowly to a quarter of the light: some pixels there are as dark as
+    /// the ink.
+    #[test]
+    fn grain_makes_no_line_on_a_pale_copy_nor_in_a_soft_shadow() {
+        for pitch in [4.0, 8.0, 16.0] {
+            for degrees in [0.0, 20.0] {
+                let page = Page::of(pitch, degrees);
+                // a number of 0 to 1 for each pixel, the same at every run
+                let chance = |at: usize| {
+                    let mixed = (at as u64 + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15);
+                    let mixed = (mixed ^ (mixed >> 31)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+                    (mixed >> 40) as f32 / (1u32 << 24) as f32
+                };
+                let grain = |at: usize, grey: f32, most: f32| {
+                    (grey + (2.0 * chance(at) - 1.0) * most)
+                        .round()
+                        .clamp(0.0, 255.0) as u8
+                };
+                let faint = page.with(|at, grey| {
+                    let grey = 120.0 + f32::from(grey) * 60.0 / 255.0;
+                    grain(at, grey, 55.0)
+                });
+                assert_eq!(
+                    faint.quiet_zone(),
+                    sides([4.0; 4], [4.0; 4]),
+                    "pale, {pitch} pixels a module, turned by {degrees}"
+                );
+                let shaded = page.with(|at, grey| {
+                    let out = (0..4).map(|side| page.beside(at, side).1);
+                    let out = out.fold(0.0, f32::max).min(4.0);
+                    grain(at, f32::from(grey) * (1.0 - 0.76 * out / 4.0), 24.0)
+                });
+                assert_eq!(
+                    shaded.quiet_zone(),
+                    sides([4.0; 4], [4.0; 4]),
+                    "in a shadow, {pitch} pixels a module, turned by {degrees}"
+                );
+            }
+        }
     }
 
     #[test]

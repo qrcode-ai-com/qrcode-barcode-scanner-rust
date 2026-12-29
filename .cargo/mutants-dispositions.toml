@@ -1443,7 +1443,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/surface.rs"
-line = 183
+line = 189
 column = 37
 mutation = "replace + with - in Grid<'_>::grey"
 category = "equivalent"
@@ -1453,12 +1453,22 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/surface.rs"
-line = 183
+line = 189
 column = 45
 mutation = "replace + with - in Grid<'_>::grey"
 category = "equivalent"
 reason = """\
   each lattice given to `grey` is symmetric around its point, and a sum of whole greys is the same in \
+  any order"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/surface.rs"
+line = 498
+column = 36
+mutation = "replace + with - in row_grey"
+category = "equivalent"
+reason = """\
+  a row reads that lattice too, symmetric around its point, and a sum of whole greys is the same in \
   any order"""
 
 # `floor` (sampler.rs) gives what `f32::floor` gives, and calls it from 2^23 on.
@@ -1604,7 +1614,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/surface.rs"
-line = 248
+line = 271
 column = 36
 mutation = "replace > with >= in read"
 category = "equivalent"

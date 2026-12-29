@@ -216,6 +216,21 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     not said to be cut for it. When a page holds more and the budget ends, the
     others keep the outline of their reader, and `trace.budget_exhausted` says so;
   - there is no option to set and no new field.
+- **`quiet_zone` stops at a thin line.** A line beside a QR code, thinner than
+  about half a module, could go unseen: `clear` was then told as if nothing stood
+  there, or left out. The space is now read by the rows of your own pixels as
+  well. For a caller:
+  - of 315 drawn pictures with one line beside the code, from a twelfth of a
+    module wide to a whole one and from 1 to 3.4 modules away, `clear` gave the
+    place of the line for 86, was left out for 85 and said 4 for 144. It gives the
+    place of all 315 now, to half a module;
+  - on 2,607 pictures read with `full`, 126 sides that had no `clear` have one, and
+    53 are said clear less far than before: up to a line, a frame, a text, or the
+    dots and the picture that a design draws around its code. None is said clear
+    farther, and no other value of the reports moved;
+  - a line as thin as a pixel that lies across two of them, each half as dark, may
+    still be missed. So may one that stands out less than twice as far as the grain
+    of the picture.
 - **A turned ITF barcode no longer comes back as a part of its number.** An ITF
   has no check digit that the reader can hold it to, so a part of one can pass
   for a whole one. The scanner now reads a turned one along its bars, in every
