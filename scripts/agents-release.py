@@ -137,8 +137,9 @@ def skill_pinned(root=ROOT):
 
 
 def moved(text, old, new):
-    """TEXT with the exact version OLD replaced by NEW; 10.14.0 and 0.14.01 are other versions."""
-    return re.sub(rf"(?<![\d.]){re.escape(old)}(?!\d|\.\d)", new, text)
+    """TEXT with the exact version OLD replaced by NEW; 10.14.0 and 0.14.01 are other versions. The
+    digit before a version in the address of an install link is the end of an encoded @, `%40`."""
+    return re.sub(rf"(?:(?<![\d.])|(?<=%40)){re.escape(old)}(?!\d|\.\d)", new, text)
 
 
 def moved_links(text, old, new):
@@ -152,8 +153,8 @@ def moved_links(text, old, new):
 
 
 def installed(text, package):
-    """The versions of PACKAGE that the commands and configurations of TEXT install."""
-    return set(re.findall(rf"(?<![\w/-]){re.escape(package)}@(\d+\.\d+\.\d+)", text))
+    """The versions of PACKAGE that the commands, configurations and links of TEXT install."""
+    return set(re.findall(rf"(?<![\w/-]){re.escape(package)}@(\d+\.\d+\.\d+)", text + urllib.parse.unquote(text)))
 
 
 def sha256(data):
@@ -399,7 +400,8 @@ def check(root=ROOT):
 def self_test():
     cases = (("engine 0.14.0, v0.14.0/", "engine 0.14.1, v0.14.1/"), ("scanner@0.14.0\n", "scanner@0.14.1\n"),
              ("moves to 0.14.0.", "moves to 0.14.1."), ("scanner-0.14.0.tgz", "scanner-0.14.1.tgz"),
-             ("10.14.0 0.14.01 0.14.0.1", "10.14.0 0.14.01 0.14.0.1"))
+             ("&arg=mcp%400.14.0&id=", "&arg=mcp%400.14.1&id="),
+             ("10.14.0 0.14.01 0.14.0.1 400.14.0", "10.14.0 0.14.01 0.14.0.1 400.14.0"))
     failures = [f"{text!r} became {moved(text, '0.14.0', '0.14.1')!r}" for text, wanted in cases
                 if moved(text, "0.14.0", "0.14.1") != wanted]
     try:
@@ -409,6 +411,8 @@ def self_test():
     page = f"npm install {ENGINE}@0.14.1\nnpx {ADAPTER}@0.4.1\n@{ENGINE}@9.9.9 {ENGINE}-wasm@0.1.0 {ENGINE}@latest"
     if installed(page, ENGINE) != {"0.14.1", "9.9.9"} or installed(page, ADAPTER) != {"0.4.1"}:
         failures.append(f"installed read {installed(page, ENGINE)} and {installed(page, ADAPTER)}")
+    if installed(f"goose://extension?arg={urllib.parse.quote(ADAPTER, safe='')}%400.4.0&id=qrscan", ADAPTER) != {"0.4.0"}:
+        failures.append("installed does not read the server of a goose link")
     link = lambda server: "?config=" + urllib.parse.quote(base64.b64encode(f'{{"args":["mcp@{server}"]}}'.encode()).decode(), safe="+/") + ")"
     if moved_links(link("0.4.0"), "0.4.0", "0.4.1") != link("0.4.1") or moved_links(link("0.4.0"), "0.3.9", "0.4.1") != link("0.4.0"):
         failures.append("moved_links does not move the server of a Cursor link")
