@@ -195,6 +195,12 @@ settle a stage, stop S5 or be published:
   to the light of the picture. The other number is not published. A Code 128
   is asked the same about its characters: small bars can give others, with a
   right check character.
+- **The left half of an EAN-13.** The left half of one EAN-13 in ten has the
+  bars of a whole UPC-E whose first digit is 1. Where a tag or a finger hides a
+  right corner of a label, some rows hold that half alone. Such a UPC-E is
+  followed up and down along its bars, and refused when others stand beside it:
+  the walk then goes on to the EAN-13. Where the right half is hidden on every
+  row, nothing tells, and the UPC-E is published.
 - **Read checks.** A DataBar or DataBar Limited text is its GTIN-14
   (fourteen digits; the decoder takes the linkage flag of a symbol linked
   to a composite component off its value); a plain port read whose bytes

@@ -96,6 +96,27 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     can still be read as another one;
   - there is no option to set and no new field, and `versions.pipeline` is 8.
 
+- **A label with a hidden corner gives the number printed on it.** The left half
+  of one EAN-13 in ten has the bars of a whole UPC-E whose first digit is 1.
+  Where a price tag, a finger or a tear hides the right half of some rows, these
+  rows gave that UPC-E: beside the EAN-13 when the other rows gave it, and in
+  its place when the scan stopped there. Such a UPC-E is now followed up and
+  down along its bars, and refused when others stand beside it (spec/07
+  § Acceptance). The scan then goes on to the EAN-13. For a caller:
+  - of 2,917 drawn labels with a hidden right corner, 2,157 gave the UPC-E in
+    `full` and one does now. 2,521 gave the EAN-13 and 2,751 do now. No EAN-13
+    that was read is lost;
+  - of 1,000 drawn UPC-E whose first digit is 1, turned up to 20 degrees, 943
+    are read, before and after;
+  - its digits, printed under the bars or five modules away from them, change
+    nothing: of 2,000 such drawings the same 1,680 are read. With a digit nearer
+    than that beside the bars, where GS1 asks for light, 803 are read of 823;
+  - such a UPC-E with other bars less than six modules past its last one, on the
+    rows above or below, is no longer read;
+  - where every row of the label is hidden so, nothing in the picture says that
+    the UPC-E is half of another number, and it is still given;
+  - there is no option to set and no new field, and `versions.pipeline` is 8.
+
 ## 0.16.0 — 2026-12-28
 
 ### Added

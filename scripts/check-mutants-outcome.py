@@ -1029,7 +1029,7 @@ def self_test() -> int:
                 f"{core}/ladder.rs:2069:9: replace Run<'_>::look -> Result<u32> with Ok(1)",
                 f"{core}/ladder.rs:2817:9: replace StageFormats::looks_finer -> Option<Finer> with Some(Default::default())",
                 f"{core}/ladder.rs:7001:9: replace qr_codes_alone::point -> Point with Default::default()",
-                f"{core}/engine/scan_line.rs:1200:20: replace + with * in tests::plane",
+                f"{core}/engine/scan_line.rs:1288:20: replace + with * in tests::plane",
                 f"{core}/engine/mod.rs:657:20: replace * with + in reading_little",
                 f"{core}/engine/light/code128.rs:288:42: replace - with + in symbol",
                 f"{core}/ladder.rs:1626:49: replace * with / in Run<'_>::rescue_stage",

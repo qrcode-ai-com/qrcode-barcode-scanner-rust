@@ -631,6 +631,9 @@ enum Ends {
 /// and the row [`SECOND_LINE_NEAR`] modules nearer to their middle crosses the
 /// next one, four modules of light away at most. A symbol turned by
 /// [`MOST_TURN`] slides its bars by [`SLIDE`] from one to the other.
+///
+/// Whatever its ends say, a UPC-E of number system 1 is followed further
+/// ([`goes_on_beside`]).
 fn ends_of(img: &LumaImage, hit: &RawDetection) -> Ends {
     if !matches!(hit.symbology, Symbology::Ean8 | Symbology::UpcE) {
         return Ends::Quiet;
@@ -673,6 +676,9 @@ fn ends_of(img: &LumaImage, hit: &RawDetection) -> Ends {
             Past::of(pixels[..first].iter().rev().map(is_bar), line.module),
             Past::of(pixels[last..].iter().map(is_bar), line.module),
         ];
+        if goes_on_beside(img, hit, &line, end) {
+            return Ends::AmongBars;
+        }
         let quiet = match past {
             [Past::Quiet, Past::Quiet] => return Ends::Quiet,
             [Past::BarsToTheEdge, _] | [_, Past::BarsToTheEdge] => return Ends::AmongBars,
@@ -697,6 +703,88 @@ fn ends_of(img: &LumaImage, hit: &RawDetection) -> Ends {
             Ends::Bare
         }
     })
+}
+
+/// How far apart the rows are that follow the bars of a UPC-E away from the one
+/// that read it ([`goes_on_beside`]), in modules.
+const STEP: f32 = 2.0;
+
+/// How alike the light of two rows that cross the same bars is at least, as
+/// their correlation. On an image that was made smaller or in two tones it falls
+/// to 0.7. That of two barcodes that share nothing stays under a half most often,
+/// and the light between them ends the walk before.
+const SAME_BARS: f32 = 0.6;
+
+/// Whether the bars of `hit`, a UPC-E of number system 1 read on `line`, are
+/// the left half of an EAN-13: whether others stand past its last one, `end`
+/// modules after the middle of its end pattern, on the rows beside.
+///
+/// Up to the first bar past its middle guard an EAN-13 has the bars of such a
+/// UPC-E, and a row finds light there where a tag, a finger or a tear hides its
+/// right half, or where the row leaves a turned label by its corner. The bars
+/// are followed up and down to where they end: as long as a row has the light
+/// of the one that was read, slid by [`MOST_TURN`] at most from one to the
+/// next. The last bar of the UPC-E begins a digit of the right half, whose
+/// second bar starts one to four modules further along: it must show at one
+/// place on two rows that follow each other, which a speck does not, nor most
+/// often a digit printed there.
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::cast_sign_loss,
+    reason = "finite points of the image, cut to it"
+)]
+fn goes_on_beside(img: &LumaImage, hit: &RawDetection, line: &ScanLine, end: f32) -> bool {
+    if hit.symbology != Symbology::UpcE || hit.raw.first() != Some(&b'1') {
+        return false;
+    }
+    let dark = if line.inverted { 255 } else { 0 };
+    let lit = |line: &ScanLine| -> Vec<f32> {
+        let (pixels, _) = line.laid(img);
+        pixels.iter().map(|pixel| f32::from(pixel ^ dark)).collect()
+    };
+    let (_, (first, last)) = line.laid(img);
+    let (from, to) = (first - 1.5 * line.module, last + end * line.module);
+    let cut = |row: &[f32], from: f32, to: f32| -> Vec<f32> {
+        let at = |x: f32| (x.max(0.0) as usize).min(row.len());
+        row[at(from)..at(to)].to_vec()
+    };
+    let read = cut(&lit(line), from, to);
+    let most = (MOST_TURN * STEP * line.module).ceil() as i32;
+    let goes_on = |step: f32| {
+        let (mut slid, mut before) = (0.0f32, None::<Vec<f32>>);
+        let beside = (1..=u16::MAX).map_while(|n| line.moved(img, step * f32::from(n)));
+        for row in beside {
+            let row = lit(&row);
+            let Some((alike, by, bars)) = (-most..=most)
+                .map(|by| slid + by as f32)
+                .map(|by| (by, cut(&row, from + by, to + by)))
+                .filter(|(_, bars)| bars.len() == read.len())
+                .map(|(by, bars)| (correlation(&read, &bars), by, bars))
+                .max_by(|(a, ..), (b, ..)| a.total_cmp(b))
+            else {
+                return false;
+            };
+            if alike < SAME_BARS {
+                return false;
+            }
+            slid = by;
+            let mut tones = bars;
+            tones.sort_unstable_by(f32::total_cmp);
+            let middle = f32::midpoint(tones[tones.len() / 10], tones[tones.len() * 9 / 10]);
+            let end = to + slid;
+            let past = cut(&row, end + line.module, end + (QUIET - 0.5) * line.module);
+            let other = past.iter().any(|light| *light < middle).then_some(past);
+            if let (Some(before), Some(other)) = (&before, &other)
+                && correlation(before, other) >= SAME_BARS
+            {
+                return true;
+            }
+            before = other;
+        }
+        false
+    };
+    goes_on(STEP) || goes_on(-STEP)
 }
 
 /// Whether the light of the row that read `hit`, an EAN-13, a UPC-A, an
@@ -1355,6 +1443,151 @@ mod tests {
                 hit.symbology = Symbology::Ean13;
                 assert!(!is_a_part_of_a_longer_symbol(&plane, &hit));
             }
+        }
+    }
+
+    /// The EAN-13 `6945807302152`, 4 px a module between two quiet zones of ten,
+    /// and the UPC-E `19458076` read out of it: the rows as far from the one that
+    /// was read as `whole` says yes to have all of its bars, the others those of
+    /// the UPC-E alone.
+    fn a_upce_out_of(whole: impl Fn(i32) -> bool) -> (LumaImage, RawDetection) {
+        const EAN13_MODULES: &str = "101000101100111010111001000100100011010111011010101\
+            00001011100101101100110011010011101101100101";
+        const ROWS: u32 = 800;
+        let row = |modules: &str| -> Vec<u8> {
+            let page = format!("{:0<115}", format!("{}{modules}", "0".repeat(10)));
+            let light = page.bytes().map(|m| if m == b'1' { 40 } else { 220 });
+            light.flat_map(|pixel| [pixel; 4]).collect()
+        };
+        let (all, half) = (row(EAN13_MODULES), row(&EAN13_MODULES[..51]));
+        let plane = LumaImage::new(half.repeat(ROWS as usize), 115 * 4, ROWS);
+        let mut found = decode_filtered(&plane, FormatFilter::Only(Symbology::UpcE)).detections;
+        let mut hit = found.remove(0);
+        assert_eq!((hit.raw.as_slice(), found.len()), (&b"19458076"[..], 0));
+        // these rows are all the same: as if read on the one in the middle
+        for point in &mut hit.footprint.points {
+            point.y = 400.0;
+        }
+        let rows = (0..ROWS.cast_signed()).map(|y| if whole(y - 400) { &all } else { &half });
+        let data = rows.flatten().copied().collect();
+        (LumaImage::new(data, 115 * 4, ROWS), hit)
+    }
+
+    #[test]
+    fn a_upce_whose_bars_go_on_beside_its_row_is_the_half_of_an_ean13() {
+        // eight pixels from one row asked to the next, to an edge of the picture
+        // that is 400 away
+        for (from, refused) in [(1, true), (100, true), (384, true), (393, false)] {
+            for side in [-1, 1] {
+                let (plane, hit) = a_upce_out_of(|away| away * side >= from);
+                assert_eq!(
+                    is_a_part_of_a_longer_symbol(&plane, &hit),
+                    refused,
+                    "{from} {side}"
+                );
+            }
+        }
+        // one row is a speck, and so are two that do not follow each other
+        for (rows, refused) in [(&[32][..], false), (&[32, 48], false), (&[32, 40], true)] {
+            let (plane, hit) = a_upce_out_of(|away| rows.contains(&away));
+            assert_eq!(
+                is_a_part_of_a_longer_symbol(&plane, &hit),
+                refused,
+                "{rows:?}"
+            );
+        }
+        // the rows between change: light alone, where the bars end, and then one
+        // pixel in seven or in three of the bars, which leaves the light of a row
+        // alike by 5/7 or by 1/3
+        let (plane, hit) = a_upce_out_of(|away| away >= 40);
+        assert!(is_a_part_of_a_longer_symbol(&plane, &hit));
+        let between = |change: &dyn Fn(u32, u8) -> u8| {
+            let width = plane.width();
+            let data = plane.data().iter().zip(0u32..).map(|(pixel, i)| {
+                let (x, y) = (i % width, i / width);
+                if (420..440).contains(&y) && (40..244).contains(&x) {
+                    change(x, *pixel)
+                } else {
+                    *pixel
+                }
+            });
+            LumaImage::new(data.collect(), width, plane.height())
+        };
+        assert!(!is_a_part_of_a_longer_symbol(&between(&|_, _| 220), &hit));
+        for (one_in, refused) in [(7, true), (3, false)] {
+            let plane = between(&|x, pixel| match (x % one_in, pixel) {
+                (0, 40) => 220,
+                (0, _) => 40,
+                _ => pixel,
+            });
+            assert_eq!(
+                is_a_part_of_a_longer_symbol(&plane, &hit),
+                refused,
+                "{one_in}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_digit_printed_beside_a_upce_is_no_bar() {
+        // the rows asked are 408 and 416; what stands past the last bar, which
+        // ends at 244, is at one place on both or at two
+        let (plane, hit) = a_upce_out_of(|_| false);
+        assert!(!is_a_part_of_a_longer_symbol(&plane, &hit));
+        for (second, refused) in [(249, true), (258, false)] {
+            let mut data = plane.data().to_vec();
+            for (rows, from) in [(404..412, 249), (412..420, second)] {
+                for y in rows {
+                    let row = y * plane.width() as usize;
+                    data[row + from..row + from + 7].fill(40);
+                }
+            }
+            let plane = LumaImage::new(data, plane.width(), plane.height());
+            assert_eq!(
+                is_a_part_of_a_longer_symbol(&plane, &hit),
+                refused,
+                "{second}"
+            );
+        }
+    }
+
+    #[test]
+    fn the_bars_of_a_upce_are_followed_whichever_way_they_were_read() {
+        let (plane, hit) = a_upce_out_of(|away| away > 40);
+        let (width, height) = (plane.width(), plane.height());
+        // light bars on a dark ground
+        let turned = plane.data().iter().map(|pixel| 255 - pixel).collect();
+        let mut light = hit.clone();
+        light.inverted = true;
+        let turned = LumaImage::new(turned, width, height);
+        assert!(is_a_part_of_a_longer_symbol(&turned, &light));
+        // from the right to the left
+        let rows = plane.data().chunks_exact(width as usize);
+        let mirrored = rows.flat_map(|row| row.iter().rev().copied()).collect();
+        let mut backward = hit.clone();
+        #[expect(clippy::cast_precision_loss, reason = "a side of a drawn plane")]
+        for point in &mut backward.footprint.points {
+            point.x = width as f32 - point.x;
+        }
+        let mirrored = LumaImage::new(mirrored, width, height);
+        assert!(is_a_part_of_a_longer_symbol(&mirrored, &backward));
+        // along a column
+        let mut column = hit.clone();
+        for point in &mut column.footprint.points {
+            (point.x, point.y) = (point.y, point.x);
+        }
+        assert!(is_a_part_of_a_longer_symbol(&transposed(&plane), &column));
+        // no EAN-13 has the bars of a UPC-E of number system 0, nor of an EAN-8
+        for (symbology, raw) in [
+            (Symbology::UpcE, b"09458076"),
+            (Symbology::Ean8, b"19458076"),
+        ] {
+            let mut other = hit.clone();
+            (other.symbology, other.raw) = (symbology, raw.to_vec());
+            assert!(
+                !is_a_part_of_a_longer_symbol(&plane, &other),
+                "{symbology:?}"
+            );
         }
     }
 

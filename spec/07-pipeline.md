@@ -889,6 +889,26 @@ protects reads it agrees with.
    at both ends, or at one end when those bars reach the edge of the
    picture without a light six modules wide.
 
+   **The left half of an EAN-13.** Up to the first bar past its middle
+   guard, an EAN-13 has the bars of a UPC-E of number system 1, whose
+   sets say the check digit as those of an EAN-13 say its first digit:
+   the check digit is right for one EAN-13 in ten. Where a tag, a finger
+   or a tear hides a right corner of a label, or where a row leaves a
+   turned label by its corner, rows hold that half alone, with light
+   after it, and so do the rows beside them. A UPC-E of number system 1
+   is therefore followed from its row to the rows on both sides, two
+   modules apart, to where its bars end: as long as a row has the light
+   of its own (a correlation of 0.6 at least over its bars, slid by half
+   a module per module at most). It is refused when two rows that follow
+   each other show a bar from one to five and a half modules past its
+   last one, both with the same light there (a correlation of 0.6 at
+   least). Refused, it leaves the walk to look for the EAN-13. Known
+   limits: where every row of the label is hidden so, nothing in the
+   picture says that the UPC-E is half of another number, and it is
+   published; and a UPC-E of number system 1 with other bars that near
+   to its last one is refused, and now and then one with a digit printed
+   there, where GS1 asks for light.
+
    **A symbol cropped to its bars.** The readers of an EAN-13, a UPC-A, an
    EAN-8 and a UPC-E ask for light before the first bar and past the last,
    which a picture cropped to the bars does not hold. A row of the whole

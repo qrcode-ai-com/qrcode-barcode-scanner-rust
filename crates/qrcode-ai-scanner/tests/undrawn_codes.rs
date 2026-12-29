@@ -482,6 +482,46 @@ fn a_cut_ean13_is_not_the_upce_of_another_product() {
     }
 }
 
+#[test]
+fn a_label_whose_lower_right_part_is_hidden_gives_one_number() {
+    // the left half of these has the digits, the sets and the check digit of a
+    // UPC-E: `15224529`, `15260739`, `15255939` and `15213259`. A tag hides the
+    // right half of the rows from `below` on, which then hold that half alone,
+    // with light after it, at every scale
+    for (twelve, degrees, below) in [
+        ("952245259791", 0.0, 150),
+        ("952607390748", 0.0, 195),
+        ("952559333788", 4.0, 150),
+        ("952132576232", -6.0, 160),
+    ] {
+        let (number, page) = half_hidden_ean13(twelve, degrees, below);
+        assert_eq!(page.read(), [(Symbology::Ean13, number)], "{twelve}");
+    }
+    // seven modules of its height are too few to read the EAN-13, and enough to
+    // see that the UPC-E goes on
+    let (_, page) = half_hidden_ean13("952245259791", 0.0, 65);
+    assert_eq!(page.read(), []);
+}
+
+/// An EAN-13 of 210 pixels, 3 px a module, the right half of its rows from
+/// `below` on hidden: from three modules past the middle of the label.
+fn half_hidden_ean13(twelve: &str, degrees: f64, below: usize) -> (String, Page) {
+    let (number, modules) = ean13(twelve);
+    let drawn = Drawn {
+        module: 3.0,
+        tall: 210.0,
+        degrees,
+        at: (210.0, 150.0),
+        grown: 0.0,
+    };
+    let mut page = Page::blank(420, 300).draw(&modules, drawn);
+    let width = page.width as usize;
+    for row in page.light.chunks_mut(width).skip(below) {
+        row[220..].fill(255.0);
+    }
+    (number, page)
+}
+
 /// A Code 128 of 30 pixels.
 fn small_code128(text: &str, module: f64, degrees: f64, noise: Option<(u64, f64)>) -> Page {
     let at = (150.0, 45.0);
