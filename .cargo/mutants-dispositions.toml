@@ -462,9 +462,10 @@
 # Extended (2026-12-29) on the tree of the commit that carries this paragraph.
 # A quarter of the weekly run of 2026-12-28 (run 52395558194) left mutants of
 # light.rs, linear_rows.rs, qr_grids.rs, qr_grids/hidden.rs, qr_surface.rs,
-# scan_line.rs, ladder.rs and surface.rs that no test saw: the tests of this
-# commit kill them, and those that nothing can tell apart are argued below.
-# Now 89 equivalent · 20 timeout-structural · 2 debt.
+# scan_line.rs, ladder.rs and surface.rs that no test saw, and a run of the
+# rule that follows the bars of a UPC-E (goes_on_beside) left 17: the tests of
+# this commit kill them, and those that nothing can tell apart are argued below.
+# Now 91 equivalent · 20 timeout-structural · 2 debt.
 
 # ── equivalent ──────────────────────────────────────────────────────────────
 
@@ -1531,7 +1532,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/scan_line.rs"
-line = 1125
+line = 1131
 column = 44
 mutation = "replace + with - in ScanLine::mean_beside"
 category = "equivalent"
@@ -1594,7 +1595,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/scan_line.rs"
-line = 981
+line = 987
 column = 55
 mutation = "replace > with >= in ScanLine::through"
 category = "equivalent"
@@ -1661,3 +1662,24 @@ mutation = "replace < with <= in says_a_number"
 category = "equivalent"
 reason = """\
   two different numbers that leave the same share of the light of a row, to the last bit of an f64"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/scan_line.rs"
+line = 784
+column = 32
+mutation = "replace + with - in goes_on_beside"
+category = "equivalent"
+reason = """\
+  the slides tried go from -most to most: with the sign changed they are the same ones the other way \
+  round, and the row that is most alike is the same"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/scan_line.rs"
+line = 792
+column = 22
+mutation = "replace < with <= in goes_on_beside"
+category = "equivalent"
+reason = """\
+  they differ only where the correlation of two rows of bytes is SAME_BARS to the last bit"""
+
+# ── timeout-structural ──────────────────────────────────────────────────────

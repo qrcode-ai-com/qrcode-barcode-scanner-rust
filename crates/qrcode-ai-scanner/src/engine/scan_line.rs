@@ -733,6 +733,13 @@ const STEP: f32 = 2.0;
 /// and the light between them ends the walk before.
 const SAME_BARS: f32 = 0.6;
 
+/// Where the bars of a UPC-E start and end along its line, whose points are the
+/// middle of its start guard and that of its end pattern: `end` modules before
+/// the end of its last bar.
+fn bars_between((first, last): (f32, f32), module: f32, end: f32) -> (f32, f32) {
+    (first - 1.5 * module, last + end * module)
+}
+
 /// Whether the bars of `hit`, a UPC-E of number system 1 read on `line`, are
 /// the left half of an EAN-13: whether others stand past its last one, `end`
 /// modules after the middle of its end pattern, on the rows beside.
@@ -761,8 +768,7 @@ fn goes_on_beside(img: &LumaImage, hit: &RawDetection, line: &ScanLine, end: f32
         let (pixels, _) = line.laid(img);
         pixels.iter().map(|pixel| f32::from(pixel ^ dark)).collect()
     };
-    let (_, (first, last)) = line.laid(img);
-    let (from, to) = (first - 1.5 * line.module, last + end * line.module);
+    let (from, to) = bars_between(line.laid(img).1, line.module, end);
     let cut = |row: &[f32], from: f32, to: f32| -> Vec<f32> {
         let at = |x: f32| (x.max(0.0) as usize).min(row.len());
         row[at(from)..at(to)].to_vec()
@@ -1530,6 +1536,92 @@ mod tests {
         let rows = (0..ROWS.cast_signed()).map(|y| if whole(y - 400) { &all } else { &half });
         let data = rows.flatten().copied().collect();
         (LumaImage::new(data, 115 * 4, ROWS), hit)
+    }
+
+    #[test]
+    fn the_bars_of_a_upce_go_from_its_first_guard_to_its_last_bar() {
+        let (from, to) = bars_between((46.0, 232.0), 4.0, 3.0);
+        assert_eq!(
+            [from, to].map(f32::to_bits),
+            [40.0f32, 244.0].map(f32::to_bits)
+        );
+    }
+
+    /// The bars of the UPC-E `19458076` on the first row of a picture, 4 px a
+    /// module. `beside` says of each row asked under it, eight pixels from one to
+    /// the next: how many pixels its bars are slid, and the light of the modules
+    /// past them. Its first six pixels are a speck, darker than a bar.
+    fn follows(beside: impl Fn(i32) -> (i32, &'static str)) -> bool {
+        const MODULES: &str = "101000101100111010111001000100100011010111011010101";
+        const WIDTH: i32 = 90 * 4;
+        let tone = |mark: u8| match mark {
+            b'#' => 40,
+            b'o' => 120,
+            b'+' => 130,
+            b'-' => 190,
+            _ => 220,
+        };
+        let pixels = (0..12 * 8 * WIDTH).map(|at| {
+            let (x, asked) = (at % WIDTH, (at / WIDTH + 4) / 8);
+            let (slid, past) = beside(asked);
+            let from_the_first = x - 40 - slid;
+            if (0..6).contains(&from_the_first) {
+                return 0;
+            }
+            let module = from_the_first.div_euclid(4);
+            let Ok(module) = usize::try_from(module) else {
+                return 220;
+            };
+            match MODULES.as_bytes().get(module) {
+                Some(b'1') => 40,
+                Some(_) => 220,
+                None => past
+                    .as_bytes()
+                    .get(module - 51)
+                    .map_or(220, |&mark| tone(mark)),
+            }
+        });
+        let plane = LumaImage::new(pixels.collect(), WIDTH.unsigned_abs(), 12 * 8);
+        let (_, hit) = a_upce_out_of(|_| false);
+        let bars = Bars {
+            span: 46.5,
+            reach: 0.0,
+        };
+        let (first, last) = (Point { x: 46.0, y: 0.0 }, Point { x: 232.0, y: 0.0 });
+        let line = ScanLine::through(first, last, bars).unwrap();
+        goes_on_beside(&plane, &hit, &line, 3.0)
+    }
+
+    #[test]
+    fn a_bar_past_a_upce_shows_at_one_place_on_two_rows() {
+        assert!(follows(|_| (0, "....#.##")));
+        assert!(!follows(|asked| (
+            0,
+            if asked == 3 { "....#.##" } else { "" }
+        )));
+        let moving = |asked| if asked % 2 == 0 { "..#" } else { "....#" };
+        assert!(!follows(|asked| (0, moving(asked))));
+        // further than the light around a symbol is asked, it is another's
+        assert!(follows(|_| (0, ".....##")));
+        assert!(!follows(|_| (0, "......##")));
+        // a shadow is no bar, nor what is as light as the middle of the tones,
+        // of which a speck is none
+        assert!(follows(|_| (0, "..o..o..")));
+        assert!(!follows(|_| (0, "...-----")));
+        assert!(!follows(|_| (0, "..+..+..")));
+    }
+
+    /// The bars of a turned label are followed as far as one module slid from a
+    /// row to the next, and what stands past them with them.
+    #[test]
+    fn the_bars_of_a_upce_are_followed_as_far_as_they_slide() {
+        for (slid, followed) in [(0, true), (3, true), (4, true), (5, false), (8, false)] {
+            for side in [-1, 1] {
+                let past = |asked| if asked >= 6 { "....#.##" } else { "" };
+                let turned = |asked| (side * slid * asked, past(asked));
+                assert_eq!(follows(turned), followed, "{slid} px to the side {side}");
+            }
+        }
     }
 
     #[test]
