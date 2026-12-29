@@ -841,6 +841,16 @@ property 14): the count of copies is then the least there can be. Where the
 deadline ended that search and no such code was seen, `trace.budget_exhausted`
 alone says so.
 
+One limit has no flag. The readers of the symbols that are not QR Codes go from
+one symbol to the regions left of, above, right of and below it, four of them one
+inside the other, so they meet five symbols at most in one row, and fewer in each
+row where there are several. A wider sheet of labels can hold a copy, or a content,
+that the report lacks. Of 30 drawn sheets of 1 to 16 equal EAN-13, `fast` lacks a
+label on five: one row of six, two rows of five or six, three of five, four of four.
+`full` lacks one on three of these five. A program that counts the barcodes of such
+a sheet compares the count with the one it expects. QR Codes have a reader of their
+own, without that limit.
+
 Stage names are stable identifiers, and new ones can appear: `small` (the
 small copy a walk without a matrix code reads last, 07-pipeline.md property
 9) joined them in 0.15.0. A stage that found something still
