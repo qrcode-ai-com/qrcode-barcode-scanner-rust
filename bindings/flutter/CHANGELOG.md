@@ -1,3 +1,14 @@
+## Unreleased
+
+* The bundled engine is 0.17.0; the
+  [engine changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.17.0/CHANGELOG.md)
+  lists its changes. `scan` and `scanFrame` give far fewer wrong numbers on a
+  small EAN, UPC or Code 128 barcode, and the right one on a label with a hidden
+  corner. Both read a Data Matrix that turns aside on a bottle.
+* `scan` reads small codes in photographs larger than 2,048 pixels a side.
+* A scan takes less time and gives the same report.
+* `versions.pipeline` is 8: code that compares it with 7 has to accept 8.
+
 ## 0.16.0
 
 * On iOS the plugin installs with Swift Package Manager from Flutter 3.44, with
