@@ -514,9 +514,9 @@ dependencies = [
 
 [[package]]
 name = "qrcode-ai-rxing"
-version = "0.10.4"
+version = "0.10.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eb922c9cf72577ae5490beeaed22eca931a1572021589d91901594b0647dd667"
+checksum = "ef59a0893beb0f42dbc80250940aa181b4580eb0cbf5910c405688f25c70292a"
 dependencies = [
  "codepage-437",
  "encoding_rs",

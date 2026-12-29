@@ -128,14 +128,14 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     a scan can also end later than before, because an attempt that has begun
     can go on past the budget (spec/02);
   - there is no option to set and no new field.
-- **The decoder is `qrcode-ai-rxing` 0.10.4.** Besides the bent Data Matrix, it
-  asks more of an EAN or UPC number: the guards in the middle and at the end
-  must start where the digit before them ends, and be as wide as its modules
-  say. It used to take the next ones on the row, so a row that left a turned
-  barcode by a corner could join two halves of two barcodes. In return it reads
-  a last guard that blur has closed into one bar, or that a speck has cut, by
-  its place: it still ends three modules after the last digit, with light after
-  it. For a caller:
+- **The decoder is `qrcode-ai-rxing` 0.10.5.** Besides the bent Data Matrix and
+  the small Micro QR, it asks more of an EAN or UPC number: the guards in the
+  middle and at the end must start where the digit before them ends, and be as
+  wide as its modules say. It used to take the next ones on the row, so a row that
+  left a turned barcode by a corner could join two halves of two barcodes. In
+  return it reads a last guard that blur has closed into one bar, or that a speck
+  has cut, by its place: it still ends three modules after the last digit, with
+  light after it. For a caller:
   - on drawn pages of two labels a little turned, `fast` and `full` read many
     more right numbers than they lose, and `fast` gives fewer wrong texts;
   - a number is lost when its bars are at the limit of blur, or because the
@@ -171,6 +171,18 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     modules under two pixels, or under four near a diagonal. Of 644 drawn sheets
     with modules of 3 pixels turned by 43 degrees, 215 still lack a copy;
   - a picture where nothing is read is not asked, and `versions.pipeline` is 8.
+- **The smallest Micro QR is read when it is damaged, and is no longer seen where
+  there is none.** Version M1 holds five digits at most. The last of its data was
+  taken for the wrong half of a byte, so a symbol of four or five digits was lost
+  as soon as one of its modules was wrong. Its check codewords only detect an
+  error, and one was corrected all the same: the corner of a blurred QR Code could
+  then come back as a few digits, or as an empty text, and the scan ended there
+  without the QR Code. A corrected M1 is now read only when its zeros, its format,
+  its timing pattern and its finder pattern are where they should be. For a caller:
+  - of 12,000 drawn M1, turned, blurred, noisy or stained, `full` read 7,184 and
+    now reads 7,365, with a wrong or an empty text for 14 and no longer 99. `fast`
+    goes from 6,104 to 6,310, and from 33 such texts to 7;
+  - nothing changes on 5,724 pictures of other codes, in `full` and in `fast`.
 - **A turned ITF barcode no longer comes back as a part of its number.** An ITF
   has no check digit that the reader can hold it to, so a part of one can pass
   for a whole one. The scanner now reads a turned one along its bars, in every
