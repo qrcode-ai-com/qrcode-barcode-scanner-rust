@@ -251,6 +251,12 @@ impl Plane {
     }
 }
 
+/// Where a place goes by the two rows of `ways`.
+fn by(ways: [[f64; 2]; 2], (u, v): At) -> At {
+    let [x, y] = ways.map(|[along, down]| along * u + down * v);
+    (x, y)
+}
+
 /// `module` pulled to where the edges around it lie on the lines between
 /// modules. `None` where its ways fold on each other.
 #[expect(
@@ -278,11 +284,7 @@ fn pulled(edges: &Edges, mut module: Module, work: &mut Work<'_>) -> Option<Modu
             (middle.0 - wide, middle.1 - high),
             (middle.0 + wide, middle.1 + high),
             |at, toward| {
-                let (x, y) = (at.0 - middle.0, at.1 - middle.1);
-                let (u, v) = (
-                    back[0][0] * x + back[0][1] * y,
-                    back[1][0] * x + back[1][1] * y,
-                );
+                let (u, v) = by(back, (at.0 - middle.0, at.1 - middle.1));
                 if u.abs() >= REACH || v.abs() >= REACH {
                     return;
                 }
@@ -308,10 +310,8 @@ fn pulled(edges: &Edges, mut module: Module, work: &mut Work<'_>) -> Option<Modu
         let [u, v] = planes.map(|plane| plane.solved());
         // what the lines say of a place: (u, v) less how far off it is
         let ways = inverse([[1.0 - u[1], -u[2]], [-v[1], 1.0 - v[2]]], 0.2)?;
-        let middle = module.at(
-            ways[0][0] * u[0] + ways[0][1] * v[0],
-            ways[1][0] * u[0] + ways[1][1] * v[0],
-        );
+        let (along, down) = by(ways, (u[0], v[0]));
+        let middle = module.at(along, down);
         module = module.seen(middle, ways);
         module.sure = agree / (all + 2.0);
     }
@@ -463,6 +463,22 @@ fn mean<'m>(others: impl Iterator<Item = (&'m Module, At)>) -> Option<Module> {
         along: of(sum.along),
         down: of(sum.down),
         sure: 0.0,
+    })
+}
+
+/// How much farther than a module the next column looks at the most, across or
+/// down: `along` and `down` are what the two ways of the module are there.
+fn farther(along: f64, down: f64) -> f64 {
+    4.0 * (along.abs() + down.abs())
+}
+
+/// The modules of the column before that lead to the one of `row` in the next,
+/// each with how many modules along and down from it: its own row's and those
+/// of the rows beside it.
+fn leading(last: &[Option<Module>; 5], row: u8) -> impl Iterator<Item = (&Module, At)> {
+    (0..5_u8).zip(last).filter_map(move |(other, module)| {
+        let module = module.as_ref().filter(|_| other.abs_diff(row) < 2)?;
+        Some((module, (1.0, f64::from(row) - f64::from(other))))
     })
 }
 
@@ -654,10 +670,7 @@ impl Part {
         for column in 4..=LARGEST - 7 {
             let mut here: [Option<Module>; 5] = [None; 5];
             for row in 0..5_u8 {
-                let before = (0..5_u8).zip(&last).filter_map(|(other, module)| {
-                    let module = module.as_ref().filter(|_| other.abs_diff(row) < 2)?;
-                    Some((module, (1.0, f64::from(row) - f64::from(other))))
-                });
+                let before = leading(&last, row);
                 let above = here[..usize::from(row)].last().and_then(Option::as_ref);
                 let first = (column == 4 && row == 0).then_some((&start, (1.0, 1.0)));
                 let leads = before.chain(above.map(|module| (module, (0.0, 1.0))));
@@ -671,10 +684,9 @@ impl Part {
             let Some(at) = pixel(on.middle).filter(|&at| image.holds(at)) else {
                 return End::Nowhere;
             };
-            // the next column looks this much farther at the most
-            let next = |along: f64, down: f64| 4.0 * (along.abs() + down.abs());
-            if (on.middle.0 - self.middle.0).abs() + next(on.along.0, on.down.0) > self.pixels
-                || (on.middle.1 - self.middle.1).abs() + next(on.along.1, on.down.1) > self.pixels
+            if (on.middle.0 - self.middle.0).abs() + farther(on.along.0, on.down.0) > self.pixels
+                || (on.middle.1 - self.middle.1).abs() + farther(on.along.1, on.down.1)
+                    > self.pixels
             {
                 return End::Out;
             }
@@ -737,11 +749,73 @@ mod tests {
         clippy::cast_sign_loss
     )]
 
-    use super::{At, Bitmap, FOLLOWED};
+    use super::{
+        At, Bitmap, Edge, Edges, FOLLOWED, LARGEST, Module, Plane, Point, STAY, Work, by, farther,
+        leading, led,
+    };
     use crate::engine::qr_grid_engine::{self, Decision, decide};
     use crate::engine::{Ends, qr_grids};
     use crate::input::LumaImage;
     use crate::rescue::test_symbols;
+
+    /// The edges looked at are counted, and the rows they were looked for on.
+    #[test]
+    fn the_edges_between_two_places_are_counted_with_their_rows() {
+        let edge = |twice: u16| Edge {
+            twice,
+            toward: (1, 0),
+        };
+        let edges = Edges {
+            left: 10,
+            top: 20,
+            rows: vec![0, 3, 3, 5],
+            list: [1, 4, 9, 2, 3].map(edge).to_vec(),
+        };
+        let seen = |from: At, to: At| {
+            let mut places = Vec::new();
+            let looked = edges.between(from, to, |at, _| places.push(at));
+            (looked, places)
+        };
+        let (looked, places) = seen((10.0, 20.0), (12.0, 22.0));
+        assert_eq!(
+            places,
+            [(10.5, 20.0), (12.0, 19.5), (11.0, 21.5), (11.5, 22.0)]
+        );
+        assert_eq!(looked, 3 + 4);
+        assert_eq!(seen((12.5, 21.0), (13.0, 21.0)), (1, vec![]));
+    }
+
+    #[test]
+    fn a_place_goes_by_both_ways() {
+        let ways = [[1.0, 2.0], [3.0, 4.0]];
+        assert_eq!(by(ways, (10.0, 100.0)), (210.0, 430.0));
+    }
+
+    /// The plane is the one its table asks for: put back in the table, it
+    /// gives the distances.
+    #[test]
+    fn a_plane_solves_its_table() {
+        let mut plane = Plane::default();
+        for (weight, at, off) in [
+            (1.0, (-2.0, 1.0), 0.5),
+            (0.5, (3.0, -1.0), -0.25),
+            (2.0, (1.0, 4.0), 1.5),
+            (0.25, (-1.0, -3.0), 0.75),
+        ] {
+            plane.add(weight, at, off);
+        }
+        let known = plane.products;
+        let table = [
+            [known[0] + STAY[0], known[1], known[2]],
+            [known[1], known[3] + STAY[1], known[4]],
+            [known[2], known[4], known[5] + STAY[2]],
+        ];
+        let solved = plane.solved();
+        for (row, off) in table.iter().zip(plane.off) {
+            let back: f64 = row.iter().zip(solved).map(|(one, other)| one * other).sum();
+            assert!((back - off).abs() < 1e-9, "{back} for {off}");
+        }
+    }
 
     /// A page seen as black and white pixels.
     struct Page {
@@ -982,6 +1056,117 @@ mod tests {
             assert_eq!(grids, [false], "case {at}, version {version}");
             assert_eq!(texts(&page), [code.text], "case {at}, version {version}");
         }
+    }
+
+    /// The next column goes by the one before, by the same row and the two
+    /// beside it: a row farther away says less of where a bent one goes.
+    #[test]
+    fn a_module_is_led_to_by_the_three_nearest_of_the_column_before() {
+        let module = |row: u8| Module {
+            middle: (0.0, f64::from(row)),
+            ..Module::default()
+        };
+        let mut last = [0, 1, 2, 3, 4].map(|row| Some(module(row)));
+        let ways = |last: &[Option<Module>; 5], row: u8| -> Vec<(f64, At)> {
+            let leads = leading(last, row);
+            leads.map(|(module, way)| (module.middle.1, way)).collect()
+        };
+        assert_eq!(ways(&last, 0), [(0.0, (1.0, 0.0)), (1.0, (1.0, -1.0))]);
+        assert_eq!(
+            ways(&last, 2),
+            [(1.0, (1.0, 1.0)), (2.0, (1.0, 0.0)), (3.0, (1.0, -1.0))]
+        );
+        assert_eq!(ways(&last, 4), [(3.0, (1.0, 1.0)), (4.0, (1.0, 0.0))]);
+        last[2] = None;
+        assert_eq!(ways(&last, 3), [(3.0, (1.0, 0.0)), (4.0, (1.0, -1.0))]);
+    }
+
+    /// Where the timing patterns of a grid of `size` modules lead, each of them
+    /// so wide and so high, turned by so many degrees and drawn with nothing but
+    /// them and its finder patterns: the modules a side, and which of the two
+    /// others each of them ends at.
+    fn led_of(size: usize, (wide, high): At, degrees: f64) -> Option<(usize, usize, usize)> {
+        let far = size - 7;
+        let dark = |at: usize| {
+            let (x, y) = (at % size, at / size);
+            let pattern = |left: usize, top: usize| {
+                let (x, y) = (x.checked_sub(left)?, y.checked_sub(top)?);
+                let ring = x.abs_diff(3).max(y.abs_diff(3));
+                (ring <= 4).then_some(ring != 2 && ring != 4)
+            };
+            let patterns = pattern(0, 0).or(pattern(far, 0)).or(pattern(0, far));
+            patterns.unwrap_or((x == 6 && y % 2 == 0) || (y == 6 && x % 2 == 0))
+        };
+        let code = Code {
+            size,
+            dark: (0..size * size).map(dark).collect(),
+            text: Vec::new(),
+        };
+        let (sin, cos) = degrees.to_radians().sin_cos();
+        let width = ((size + 8) as f64 * wide.max(high) * 1.5) as usize;
+        let page = page_of(&code, width, |x, y| {
+            Some(((x * cos + y * sin) / wide, (y * cos - x * sin) / high))
+        });
+        // so many modules from the first corner of the grid
+        let at = |x: f64, y: f64| {
+            let half = (size as f64 / 2.0, width as f64 / 2.0);
+            let (u, v) = ((x - half.0) * wide, (y - half.0) * high);
+            Point {
+                x: (half.1 + u * cos - v * sin).round() as i32,
+                y: (half.1 + u * sin + v * cos).round() as i32,
+            }
+        };
+        let corners = [at(0.0, 0.0), at(7.0, 0.0), at(7.0, 7.0), at(0.0, 7.0)];
+        let middle = far as f64 + 3.5;
+        let others = [at(middle, 3.5), at(3.5, middle)];
+        let image = Bitmap::new(page.width, &page.black);
+        let mut work = Work::of(width * width, Ends::NEVER);
+        let led = led(image, &corners, &others, &mut work)?;
+        Some((led.size, led.beside, led.below))
+    }
+
+    /// The largest code is version 40, of 177 modules a side: a timing pattern
+    /// that goes on past them leads nowhere.
+    #[test]
+    fn a_timing_pattern_leads_no_farther_than_the_largest_code_is_long() {
+        assert_eq!(led_of(LARGEST, (4.0, 4.0), 0.0), Some((LARGEST, 0, 1)));
+        assert_eq!(led_of(LARGEST + 4, (4.0, 4.0), 0.0), None);
+    }
+
+    /// The part around a pattern that is looked at first ends at twenty modules
+    /// of its middle, across as well as down: a timing pattern that goes on past
+    /// it is followed in a larger one, whichever way it runs, and whichever of
+    /// the two of a grid is the longer one.
+    #[test]
+    fn a_timing_pattern_is_followed_past_the_first_part_at_any_turn() {
+        for degrees in [
+            0.0, 30.0, 45.0, 60.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0,
+        ] {
+            for size in [45, 97] {
+                for module in [(6.0, 6.0), (5.0, 10.0), (10.0, 5.0)] {
+                    let led = led_of(size, module, degrees);
+                    let case = format!("{size} modules of {module:?}, {degrees} degrees");
+                    assert_eq!(led, Some((size, 0, 1)), "{case}");
+                }
+            }
+        }
+        // four modules, however the two ways of one lie
+        assert_eq!(farther(3.0, -2.0), 20.0);
+        assert_eq!(farther(-1.0, 2.0), 12.0);
+    }
+
+    /// The timing pattern of a printed code has its stains: one module in
+    /// eight may be of the wrong colour past the first ones, and one more.
+    #[test]
+    fn a_stained_timing_pattern_still_leads_to_the_other_patterns() {
+        let mut code = code_of(5, qrcode::EcLevel::L);
+        for column in [18, 22] {
+            for at in [6 * code.size + column, column * code.size + 6] {
+                code.dark[at] = !code.dark[at];
+            }
+        }
+        let page = around_a_bottle(&code, 6.0, 1.2, 1.2);
+        assert_eq!(texts(&page), [code.text]);
     }
 
     /// Its read says where the code is and what it is, and gives the score no

@@ -459,6 +459,13 @@
 # The exclusions of .cargo/mutants.toml and the anchors of the self-test of
 # scripts/check-mutants-outcome.py moved with their lines.
 
+# Extended (2026-12-29) on the tree of the commit that carries this paragraph.
+# A quarter of the weekly run of 2026-12-28 (run 52395558194) left mutants of
+# light.rs, linear_rows.rs, qr_grids.rs, qr_grids/hidden.rs, qr_surface.rs,
+# scan_line.rs, ladder.rs and surface.rs that no test saw: the tests of this
+# commit kill them, and those that nothing can tell apart are argued below.
+# Now 89 equivalent · 20 timeout-structural · 2 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -1185,7 +1192,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/light.rs"
-line = 675
+line = 690
 column = 37
 mutation = "replace > with >= in says_another_number"
 category = "equivalent"
@@ -1435,7 +1442,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/surface.rs"
-line = 181
+line = 182
 column = 37
 mutation = "replace + with - in Grid<'_>::grey"
 category = "equivalent"
@@ -1445,7 +1452,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/surface.rs"
-line = 181
+line = 182
 column = 45
 mutation = "replace + with - in Grid<'_>::grey"
 category = "equivalent"
@@ -1500,3 +1507,157 @@ mutation = "replace + with - in paper_of"
 category = "equivalent"
 reason = """\
   the sixteen places of the circle are the same ones once mirrored, and the lightest of them counts"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/ladder.rs"
+line = 2530
+column = 49
+mutation = "replace * with / in Run<'_>::small_copy"
+category = "equivalent"
+reason = """\
+  stage-scope seconds -> ms `* 1_000.0` -> `/`: a smaller but positive wall-clock `ms`, a field \
+  outside the determinism contract; only a machine-speed lower bound could see it, which the \
+  crate forbids — untestable rather than strictly equivalent, as for the two entries above"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/light.rs"
+line = 695
+column = 59
+mutation = "replace > with >= in says_another_number"
+category = "equivalent"
+reason = """\
+  they differ only where the light left equals, to the last bit, a twentieth of the variation, as \
+  for the entry above"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/scan_line.rs"
+line = 1125
+column = 44
+mutation = "replace + with - in ScanLine::mean_beside"
+category = "equivalent"
+reason = """\
+  the band is laid at every slant from -SLANTS to SLANTS and the one most like the row is kept: \
+  with the sign changed, each is the band of the slant on the other side of 0, which is asked too"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_grids/hidden.rs"
+line = 173
+column = 41
+mutation = "replace > with >= in Guess::turned"
+category = "equivalent"
+reason = """\
+  the comparison is made only under `near < 0.2 * far`, where near and far are the smaller and the \
+  larger of the same two values: equal ones give near == far, which is under 0.2 * far for no \
+  number, 0 included"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_grids/hidden.rs"
+line = 179
+column = 46
+mutation = "replace * with / in Guess::turned"
+category = "equivalent"
+reason = """\
+  only the sign is asked, under `near > 0.65 * far`, which holds only when both are other than 0: \
+  the product and the quotient of two such numbers have the same sign, and both are places in \
+  modules inside an image, too near to 1 for either to leave the range of an f64"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
+line = 814
+column = 38
+mutation = "delete - in Search<'b>::stone"
+category = "equivalent"
+reason = """\
+  the first of the farthest corners is then asked to be more than one pixel away, not any distance: \
+  the ring holds a pixel on the other side of its stone in the same row, with that stone and the \
+  light on both sides of it between the two"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
+line = 1588
+column = 36
+mutation = "replace < with <= in Way::between"
+category = "equivalent"
+reason = """\
+  they differ for a side of no steps, whose way is then never gone: next takes a step along the \
+  shorter side only where that one has some"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
+line = 1599
+column = 56
+mutation = "replace > with >= in Way::between"
+category = "equivalent"
+reason = """\
+  they differ where both sides have as many steps: every step then goes one along each, whichever \
+  of them is called the longer"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/scan_line.rs"
+line = 981
+column = 55
+mutation = "replace > with >= in ScanLine::through"
+category = "equivalent"
+reason = """\
+  the line is a column there, so its two points are at least one pixel apart in y, never equal"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/surface.rs"
+line = 247
+column = 36
+mutation = "replace > with >= in read"
+category = "equivalent"
+reason = """\
+  they differ where the two medians are equal: their contrast is then 0, under the least one, and \
+  nothing is read"""
+
+# ── timeout-structural ──────────────────────────────────────────────────────
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
+line = 1620
+column = 9
+mutation = "replace <impl Iterator for Way>::next -> Option<Point> with Some(Default::default())"
+category = "timeout-structural"
+reason = """\
+  the walk then gives one point for ever: its one caller stops where the walk ends or where the \
+  light has changed often enough, and one point brings neither, so a test can only hang"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
+line = 1055
+column = 50
+mutation = "replace < with <= in Search<'b>::fit_by_patterns"
+category = "equivalent"
+reason = """\
+  the two sides are never equal: over the forty versions no centre of an alignment pattern is a tenth \
+  of the grid away from its middle"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_surface.rs"
+line = 687
+column = 85
+mutation = "replace > with >= in Part::follow"
+category = "equivalent"
+reason = """\
+  a mean of measured places, to the last bit of an f64, at the edge of the part looked at: the part is \
+  then taken once more, larger, and the walk goes the same way"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_surface.rs"
+line = 689
+column = 21
+mutation = "replace > with >= in Part::follow"
+category = "equivalent"
+reason = """\
+  a mean of measured places, to the last bit of an f64, at the edge of the part looked at: the part is \
+  then taken once more, larger, and the walk goes the same way"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/light.rs"
+line = 631
+column = 38
+mutation = "replace < with <= in says_a_number"
+category = "equivalent"
+reason = """\
+  two different numbers that leave the same share of the light of a row, to the last bit of an f64"""

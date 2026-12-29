@@ -2880,7 +2880,7 @@ fn located_region(candidate: &crate::rescue::RescueCandidate) -> engine::MatrixR
 }
 
 /// The mean length of the four sides of `quad`.
-fn mean_side(quad: [Point; 4]) -> f32 {
+pub(crate) fn mean_side(quad: [Point; 4]) -> f32 {
     (0..4)
         .map(|i| {
             let (a, b) = (quad[i], quad[(i + 1) % 4]);
@@ -4273,6 +4273,40 @@ mod ladder_mutant_kills {
             assert_eq!(outcome.contents[0].0.fnc1, Fnc1::First);
         }
         assert_eq!(both.rereads, 0, "the parse carries the port's read");
+    }
+
+    /// A first detection of the same symbology and of another content is
+    /// another one: the report judges it, and takes nothing from the one before.
+    #[test]
+    fn a_look_that_puts_another_content_first_is_news() {
+        let (before, after) = (eci26_gs1(), byte_symbol());
+        let look = |outcome: &mut LadderOutcome, luma: &LumaImage| {
+            let cancel = CancelToken::new();
+            let read = |run: &mut Run<'_>| {
+                let found = engine::decode_filtered(luma, engine::FormatFilter::All);
+                run.collect_attempt(luma, found, false);
+                Ok(1)
+            };
+            outcome.look(0, luma, &cancel, None, read).unwrap()
+        };
+        let mut outcome = walked(&before, |_| true);
+        assert!(!look(&mut outcome, &before), "the same one once more");
+        assert_eq!(outcome.merged[0].text, "0109506000134352");
+        // the walk that read it gave nothing to the store of this one
+        outcome.store = ReadStore::default();
+        assert!(look(&mut outcome, &after));
+        assert_eq!(outcome.merged.len(), 1);
+        assert_eq!(outcome.merged[0].symbology, Symbology::QrCode);
+        assert_eq!(outcome.merged[0].text, "batch 7");
+    }
+
+    /// A code of the text `batch 7` and nothing more.
+    fn byte_symbol() -> LumaImage {
+        crate::rescue::test_symbols::from_segments(
+            qrcode::Version::Normal(3),
+            qrcode::EcLevel::M,
+            |b| b.push_byte_data(b"batch 7"),
+        )
     }
 
     #[test]
@@ -8750,7 +8784,10 @@ mod second_look {
         let spent = started.elapsed().as_secs_f64() * 1_000.0;
         let (total_after, stages_after) = times(&outcome);
         let took = total_after - total;
-        assert!(took > 0.0 && took <= spent, "{took} ms of {spent}");
+        assert!(
+            took > spent / 100.0 && took <= spent,
+            "{took} ms of {spent}"
+        );
         assert_eq!(stages[0].0, "pyramid");
         assert_eq!(stages[1].0, "direct");
         assert_eq!(stages.len(), stages_after.len());

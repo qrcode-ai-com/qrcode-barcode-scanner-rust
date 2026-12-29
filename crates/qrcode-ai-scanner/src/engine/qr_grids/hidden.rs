@@ -621,6 +621,45 @@ mod tests {
         }
     }
 
+    /// A search meets the corners of a pattern in an order of its own: from any
+    /// of them, two patterns are those of the same grids.
+    #[test]
+    fn two_patterns_are_of_the_same_grids_from_any_corner() {
+        for hidden in [Hidden::First, Hidden::Beside, Hidden::Below] {
+            let (side, black) = drawn(&code(2, hidden), 4);
+            let stones = Search::of(Bitmap::new(side, &black), Ends::NEVER).finder_patterns();
+            let [one, other] = stones[..] else {
+                panic!("{} patterns", stones.len());
+            };
+            let turned = |stone: Stone, turns: usize| {
+                let mut stone = stone;
+                stone.corners.rotate_left(turns);
+                stone
+            };
+            let grids = |one: Stone, other: Stone| {
+                let grids = Guess::all(&one, &other).map(|guess| {
+                    let seen = guess
+                        .seen
+                        .map(|seen| seen.corners.map(|at| (at.0 as i32, at.1 as i32)));
+                    (format!("{:?}", guess.hidden), seen)
+                });
+                let mut grids: Vec<_> = grids.collect();
+                grids.sort();
+                grids
+            };
+            let own = grids(one, other);
+            assert_eq!(
+                own.len(),
+                if hidden == Hidden::First { 2 } else { 4 },
+                "{hidden:?}"
+            );
+            for turns in 0..16 {
+                let (one, other) = (turned(one, turns % 4), turned(other, turns / 4));
+                assert_eq!(grids(one, other), own, "{hidden:?}, turned {turns}");
+            }
+        }
+    }
+
     #[test]
     fn a_grid_that_reads_takes_its_two_patterns() {
         // four patterns, each two of them a side of a grid of 25 or its middle
@@ -727,20 +766,91 @@ mod tests {
         }
     }
 
+    /// Two equations that say the same thing have no one answer: none is made
+    /// up. The answer of two others is theirs.
+    #[test]
+    fn equations_that_repeat_have_no_answer() {
+        assert_eq!(super::solved([[1.0, 2.0, 5.0], [2.0, 4.0, 10.0]]), None);
+        assert_eq!(super::solved([[0.0, 1.0, 5.0], [1.0, 0.0, 2.0]]), None);
+        assert_eq!(
+            super::solved([[2.0, 1.0, 5.0], [1.0, 1.0, 3.0]]),
+            Some([2.0, 1.0])
+        );
+        // a pivot of one step of rounding still answers, half of one does not
+        let least = f64::EPSILON;
+        assert_eq!(super::solved([[least, 3.0 * least]]), Some([3.0]));
+        assert_eq!(super::solved([[least / 2.0, 1.0]]), None);
+    }
+
+    #[test]
+    fn two_patterns_are_of_the_sizes_a_quarter_around_how_far_apart_they_are() {
+        let nowhere = Seen {
+            corners: [(0.0, 0.0); 4],
+            middle: (0.0, 0.0),
+        };
+        let sizes = |apart: f64| {
+            let guess = Guess {
+                hidden: Hidden::Beside,
+                seen: [nowhere; 2],
+                apart,
+            };
+            let sizes = (17..=177).step_by(4).filter(|&size| guess.is_of(size));
+            sizes.collect::<Vec<_>>()
+        };
+        assert_eq!(sizes(18.0), [25, 29]);
+        assert_eq!(sizes(38.0), [41, 45, 49, 53]);
+        assert_eq!(sizes(10.0), Vec::<usize>::new());
+    }
+
+    /// The size of two patterns beside each other is what the timing pattern
+    /// between them counts, when its modules stand where that size puts them:
+    /// one that is stretched counts the same, and does not.
+    #[test]
+    fn a_size_along_is_held_to_the_places_of_its_timing_pattern() {
+        let (across, whole) = drawn(&code(2, Hidden::Beside), 8);
+        let size = |most: f64| {
+            let mut black = whole.clone();
+            // column 6 from row 7 to row 18, pulled down by `most` modules in
+            // its middle
+            for y in 11 * 8..22 * 8 {
+                let row = (y as f64 + 0.5) / 8.0 - 4.0;
+                let pulled = row + most * ((row - 7.0) / 11.0 * std::f64::consts::PI).sin();
+                black[y * across + 10 * 8..y * across + 11 * 8]
+                    .fill((pulled as usize).is_multiple_of(2));
+            }
+            let mut search = Search::of(Bitmap::new(across, &black), Ends::NEVER);
+            let stones = search.finder_patterns();
+            assert_eq!(stones.len(), 2);
+            let guess = Guess::all(&stones[0], &stones[1])
+                .find(|guess| {
+                    let [one, other] = &guess.seen;
+                    guess.hidden == Hidden::Beside && one.middle.1 < other.middle.1
+                })
+                .unwrap();
+            search.size_along(&guess).map(|(size, _)| size)
+        };
+        assert_eq!(size(0.0), Some(25));
+        assert_eq!(size(0.4), Some(25));
+        assert_eq!(size(1.0), None);
+    }
+
     /// What a look takes is counted in the pixels that its bound is given in
     /// (spec/07 property 10): the laying of a grid on its places, and the
     /// looks at its alignment pattern among them.
     #[test]
     fn what_a_look_takes_is_counted() {
-        let counted = |version: i16| {
-            let (side, black) = drawn(&code(version, Hidden::Beside), 4);
+        let counted = |version: i16, hidden: Hidden| {
+            let (side, black) = drawn(&code(version, hidden), 4);
             let mut search = Search::of(Bitmap::new(side, &black), Ends::NEVER);
             let stones = search.finder_patterns();
             (search.work.done, search.work.most) = (0, WORK_HIDDEN);
             search.look(stones, |_, _| true);
             search.work.done
         };
-        assert_eq!([1, 2, 7].map(counted), [287_800, 457_490, 1_461_452]);
+        let along = [1, 2, 7].map(|version| counted(version, Hidden::Beside));
+        assert_eq!(along, [287_800, 457_490, 1_461_452]);
+        let across = [1, 2, 7].map(|version| counted(version, Hidden::First));
+        assert_eq!(across, [287_622, 450_562, 732_456]);
     }
 
     #[test]

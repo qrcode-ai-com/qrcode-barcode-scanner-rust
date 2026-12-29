@@ -142,6 +142,12 @@ const TERMS: usize = 5;
 /// the other.
 type Shift = [f64; 4];
 
+/// Where the modules that `shift` lays lie for who reads the row from its other
+/// end: what is a little further along is a little nearer.
+fn from_the_other_end([first, last, middle, halves]: Shift) -> Shift {
+    [-last, -first, -middle, halves]
+}
+
 /// A character set of the UPC/EAN symbologies.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Set {
@@ -204,6 +210,15 @@ impl Layout {
             modules: 51,
             end: 48.0,
         }
+    }
+
+    /// Whether module `k` is the same for every number: one of a guard, or the
+    /// first or the last of a digit.
+    fn same_for_all(&self, k: usize) -> bool {
+        !self
+            .places
+            .iter()
+            .any(|&(at, _)| (at + 1..at + DIGIT - 1).contains(&k))
     }
 
     /// The modules of the symbol that carries `digits`, dark ones `true`.
@@ -689,11 +704,9 @@ pub(crate) fn says_another_number(
         let turned: Vec<u8> = pixels.iter().rev().copied().collect();
         #[expect(clippy::cast_precision_loss, reason = "a row of the image")]
         let length = pixels.len() as f32;
-        let [first, last, middle, halves] = shift;
         let mut found = model.coefficients(&light);
         found[1] = -found[1];
-        // what lies a little further along lies a little nearer
-        let starts = ([-last, -first, -middle, halves], found);
+        let starts = (from_the_other_end(shift), found);
         if laid(&turned, (length - ends.1, length - ends.0))
             .is_some_and(|turned| says_a_number((&layout, &modules), None, &turned, starts, limit))
         {
@@ -713,12 +726,7 @@ pub(crate) fn says_another_number(
                 (at..at + DIGIT).contains(&k) && matches!(digit, 1 | 2 | 7 | 8)
             })
     };
-    let fixed = |k: usize| {
-        !layout
-            .places
-            .iter()
-            .any(|&(at, _)| (at + 1..at + DIGIT - 1).contains(&k))
-    };
+    let fixed = |k: usize| layout.same_for_all(k);
     let says = |model: &Model, shift: Shift| {
         let from = (shift, model.coefficients(&row.light(layout.modules, shift)));
         says_a_number((&layout, &modules), Some(&own), &row, from, limit)
@@ -799,6 +807,27 @@ mod tests {
             x += 1.0;
         }
         pixels
+    }
+
+    /// A module is asked with the two beside it: where the ink spreads, a space
+    /// between two bars is darker than one beside a single bar, and a thin bar
+    /// lighter than one between two others.
+    #[test]
+    fn the_digits_of_a_row_are_those_whose_modules_it_shows() {
+        let found = [200.0, 0.0, -150.0, 40.0, -80.0];
+        for number in ["9506002114949", "4006381333931", "0012345678905"] {
+            let (layout, own) = drawn_digits(Symbology::Ean13, number.as_bytes()).unwrap();
+            let modules = layout.drawn(&own);
+            let light = |k: usize| {
+                let darks = dark_neighbours(&modules, k);
+                dot(&terms(place(k, layout.modules), modules[k], darks), &found)
+            };
+            let light: Vec<f64> = (0..layout.modules).map(light).collect();
+            assert!(
+                nearest(&layout, &modules, &light, &found) == own,
+                "{number}"
+            );
+        }
     }
 
     /// Whether the row refuses `number`, read between its quiet zones.
@@ -882,6 +911,28 @@ mod tests {
         }
     }
 
+    /// Four modules of forty pixels, each as light as its place in the row. The
+    /// last of the four shifts moves what is before the middle one way and what
+    /// is after it the other, most at a quarter from each end: fifteen pixels
+    /// here. The third moves all of it one way, most in the middle.
+    #[test]
+    fn the_edges_of_the_modules_move_as_a_bent_row_does() {
+        let pixels: Vec<u8> = (0..200).collect();
+        let row = Row::of(&pixels, (20.0, 180.0), 4.0, 0.0).unwrap();
+        // the light of whole pixels from one place to another is their mean
+        for (shift, edges) in [
+            ([0.0; 4], [20.0, 60.0, 100.0, 140.0, 180.0]),
+            ([0.0, 0.0, 0.0, 0.4], [20.0, 75.0, 100.0, 125.0, 180.0]),
+            ([0.0, 0.0, 0.4, 0.0], [20.0, 72.0, 116.0, 152.0, 180.0]),
+        ] {
+            let light = row.light(4, shift);
+            for (light, edge) in light.iter().zip(edges.windows(2)) {
+                let mean = f64::midpoint(edge[0], edge[1] - 1.0);
+                assert!((light - mean).abs() < 1e-6, "{light} for {mean}, {shift:?}");
+            }
+        }
+    }
+
     #[test]
     fn grown_bars_say_the_number_drawn_and_not_its_twin() {
         // bars printed wide read a 1 as a 7 and a 2 as an 8, thin ones the
@@ -918,6 +969,124 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn a_row_laid_from_its_other_end_has_the_same_modules() {
+        let (pixels, start, end) = row(Symbology::Ean13, "9506002114949", 0.1);
+        let (layout, _) = drawn_digits(Symbology::Ean13, b"9506002114949").expect("a number");
+        let laid = |pixels: &[u8], ends| Row::of(pixels, ends, layout.end - GUARD, GUARD);
+        let turned: Vec<u8> = pixels.iter().rev().copied().collect();
+        #[expect(clippy::cast_precision_loss, reason = "a drawn row")]
+        let length = pixels.len() as f32;
+        let turned = laid(&turned, (length - end, length - start)).expect("a row");
+        let row = laid(&pixels, (start, end)).expect("a row");
+        for shift in [
+            [0.0; 4],
+            [0.4, 0.0, 0.0, 0.0],
+            [0.0, 0.4, 0.0, 0.0],
+            [0.0, 0.0, 0.4, 0.0],
+            [0.0, 0.0, 0.0, 0.4],
+            [0.3, -0.2, 0.1, -0.4],
+        ] {
+            let mut light = turned.light(layout.modules, from_the_other_end(shift));
+            light.reverse();
+            for (k, (there, here)) in light
+                .iter()
+                .zip(row.light(layout.modules, shift))
+                .enumerate()
+            {
+                assert!((there - here).abs() < 1e-3, "{shift:?}, module {k}");
+            }
+        }
+    }
+
+    #[test]
+    fn the_modules_the_same_for_every_number_are_those_no_digit_changes() {
+        for (symbology, number) in [
+            (Symbology::Ean13, "9506002114949"),
+            (Symbology::Ean8, "96385074"),
+            (Symbology::UpcE, "01234565"),
+        ] {
+            let (layout, _) = drawn_digits(symbology, number.as_bytes()).expect("a number");
+            // every digit at every place, in every set it may be drawn in
+            let drawn: Vec<Vec<bool>> = (0..20)
+                .map(|n| {
+                    let set = |sets: &[Set]| sets[n / 10 % sets.len()];
+                    let digits: Vec<(Set, usize)> = layout
+                        .places
+                        .iter()
+                        .map(|(_, sets)| (set(sets), n % 10))
+                        .collect();
+                    layout.drawn(&digits)
+                })
+                .collect();
+            for k in 0..layout.modules {
+                let same = drawn.iter().all(|modules| modules[k] == drawn[0][k]);
+                assert_eq!(layout.same_for_all(k), same, "{symbology:?}, module {k}");
+            }
+        }
+    }
+
+    /// The light of two EAN-13 one over the other, as of two symbols printed on
+    /// the same place, `share` of it from the second: neither explains it whole,
+    /// and the stronger one a little more.
+    fn mixed(numbers: [&str; 2], share: f64) -> Drawn {
+        let [one, other] = numbers.map(|number| row(Symbology::Ean13, number, 0.0));
+        let mixed = one.0.iter().zip(&other.0).map(|(a, b)| {
+            let light = f64::from(*a) * (1.0 - share) + f64::from(*b) * share;
+            #[expect(
+                clippy::cast_possible_truncation,
+                clippy::cast_sign_loss,
+                reason = "between two pixels"
+            )]
+            let light = light.round() as u8;
+            light
+        });
+        (mixed.collect(), one.1, one.2)
+    }
+
+    #[test]
+    fn a_little_better_is_asked_of_a_row_near_enough_and_far_enough_alone() {
+        // more than three tenths left: no symbol lies there, and only a clearly
+        // better number refuses the read
+        let far = mixed(["9382789320878", "9628120689212"], 0.57);
+        assert!(!refuses(Symbology::Ean13, "9382789320878", &far));
+        // two digits apart, less than a twentieth left: the same
+        let near = mixed(["6117560491460", "6711560491460"], 0.54);
+        assert!(!refuses(Symbology::Ean13, "6117560491460", &near));
+        // between the two, a little better is enough
+        let between = mixed(["3982597919071", "3988597979077"], 0.55);
+        assert!(refuses(Symbology::Ean13, "3982597919071", &between));
+    }
+
+    #[test]
+    fn a_shaded_row_says_its_number_from_the_other_end() {
+        // the other end of the row, the light falling by seven tenths along it
+        let (mut pixels, start, end) = row(Symbology::Ean13, "2228083592009", 0.0);
+        pixels.reverse();
+        let length = u16::try_from(pixels.len()).expect("a few hundred pixels");
+        for (at, pixel) in (0..length).zip(&mut pixels) {
+            let light = f64::from(*pixel) * (1.0 - 0.7 * f64::from(at) / f64::from(length));
+            #[expect(
+                clippy::cast_possible_truncation,
+                clippy::cast_sign_loss,
+                reason = "under the light of the pixel"
+            )]
+            let light = light.round() as u8;
+            *pixel = light;
+        }
+        let shaded = (pixels, start, end);
+        assert!(refuses(Symbology::Ean13, "3743401418841", &shaded));
+    }
+
+    #[test]
+    fn a_row_no_number_explains_is_refused_by_a_clearly_better_one_alone() {
+        let numbers = ["4006381333931", "9506002114949"];
+        let refused = |share| refuses(Symbology::Ean13, numbers[0], &mixed(numbers, share));
+        assert!(!refused(0.0));
+        assert!(!refused(0.55), "a little more is not enough");
+        assert!(refused(0.75), "three times less is left");
     }
 
     #[test]

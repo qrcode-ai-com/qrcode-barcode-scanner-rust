@@ -607,6 +607,57 @@ mod tests {
     }
 
     #[test]
+    fn what_was_read_is_hidden_from_the_next_look() {
+        let left = |hidden: &[BarcodeFormat]| {
+            let every = DecodeHints::default();
+            let left = without(&every, hidden).and_then(|hints| hints.PossibleFormats);
+            left.unwrap_or_default()
+        };
+        let of = |hidden: &[BarcodeFormat]| {
+            LINEAR
+                .into_iter()
+                .filter(|format| !hidden.contains(format))
+                .collect::<std::collections::HashSet<_>>()
+        };
+        assert_eq!(left(&[]), of(&[]));
+        assert_eq!(left(&[F::CODE_128]), of(&[F::CODE_128]));
+        // an EAN-13 led by a zero is a UPC-A: one hides the other
+        let twins = [F::EAN_13, F::UPC_A];
+        assert_eq!(left(&twins[..1]), of(&twins));
+        assert_eq!(left(&twins[1..]), of(&twins));
+        assert!(without(&DecodeHints::default(), &LINEAR).is_none());
+        // a caller that names its formats gets those, and one that names none gets all
+        let asked = |formats: &[BarcodeFormat]| {
+            let named = DecodeHints {
+                PossibleFormats: Some(formats.iter().copied().collect()),
+                ..DecodeHints::default()
+            };
+            without(&named, &[F::CODE_128]).and_then(|hints| hints.PossibleFormats)
+        };
+        let only = std::collections::HashSet::from([F::EAN_13]);
+        assert_eq!(asked(&[F::CODE_128, F::EAN_13]), Some(only));
+        assert_eq!(asked(&[]), Some(of(&[F::CODE_128])));
+        assert_eq!(asked(&[F::CODE_128]), None);
+    }
+
+    #[test]
+    fn runs_are_counted_from_the_first_pixel_of_one_to_the_end_of_the_row() {
+        // two light pixels, three dark ones, one light, four dark
+        let mut row = BitArray::with_size(10);
+        for x in (2..5).chain(6..10) {
+            row.set(x);
+        }
+        let after = |from: usize| [1, 2, 3, 4].map(|runs| after_runs(&row, from, runs));
+        assert_eq!(after(0), [Some(2), Some(5), Some(6), Some(10)]);
+        // the row ends with the fourth run: there is no other
+        assert_eq!(after(2), [Some(5), Some(6), Some(10), None]);
+        assert_eq!(after(6), [Some(10), None, None, None]);
+        for inside in [1, 3, 7, 9, 10, 11] {
+            assert_eq!(after(inside), [None; 4], "{inside}");
+        }
+    }
+
+    #[test]
     fn a_telepen_says_where_its_bars_start_and_end_whichever_colour_they_are() {
         // `TELEPEN-4827`, 3 px a module: 15 characters of 16 modules, the
         // light one that ends the last included

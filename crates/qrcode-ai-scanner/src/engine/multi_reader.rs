@@ -2444,6 +2444,44 @@ mod tests {
         }
     }
 
+    /// Read alone after a panic, the formats go on past a read that is not
+    /// kept: the first one held comes back, or else the first one made.
+    #[test]
+    fn of_the_reads_not_kept_the_first_held_comes_back() {
+        let (ean, code) = (fixture("ean13.png"), fixture("code128.png"));
+        let (width, height) = (ean.width() + code.width(), ean.height().max(code.height()));
+        let mut data = vec![255; (width * height) as usize];
+        for (from, one) in [(0, &ean), (ean.width(), &code)] {
+            for (row, line) in one.data().chunks(one.width() as usize).enumerate() {
+                let at = row * width as usize + from as usize;
+                data[at..at + line.len()].copy_from_slice(line);
+            }
+        }
+        let both = LumaImage::new(data, width, height);
+        let formats = [F::EAN_13, F::CODE_128, F::TELEPEN];
+        let hints = DecodeHints {
+            TryHarder: Some(true),
+            PossibleFormats: Some(std::collections::HashSet::from(formats)),
+            ..DecodeHints::default()
+        };
+        let (held, refused, kept) = (Word::Held, Word::Refused, Word::Kept);
+        for (of_the_ean, of_the_code, back) in [
+            (refused, refused, F::EAN_13),
+            (held, held, F::EAN_13),
+            (held, refused, F::EAN_13),
+            (refused, held, F::CODE_128),
+            (held, kept, F::CODE_128),
+        ] {
+            let keep = |read: &RXingResult| match read.getBarcodeFormat() {
+                F::EAN_13 => of_the_ean,
+                _ => of_the_code,
+            };
+            let mut reader = FormatReader::keeping(&keep);
+            let read = while_broken(F::TELEPEN, || read_with(&mut reader, &both, &hints));
+            assert_eq!(read.map(|(format, _)| format), Some(back));
+        }
+    }
+
     #[test]
     fn a_linear_reader_that_panics_is_read_around_within_the_set_asked() {
         // the readers after the broken one run alone, those of the set only

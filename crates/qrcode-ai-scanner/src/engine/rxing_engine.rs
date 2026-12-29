@@ -3650,6 +3650,42 @@ mod tests {
         format!("101{left}01010{right}101")
     }
 
+    /// Light bars on a dark ground in a coarse grain. The row of pixels is
+    /// sharpened before it is read, and the grain with it; the view that made
+    /// the read is not, and reads the same number: it is asked too.
+    #[test]
+    fn a_light_band_is_asked_on_its_pixels_then_on_its_view() {
+        use crate::engine::{decode_filtered, rxing_engine::rows_read, scan_line::SecondLines};
+        let ean = fixture("symbology/ean13.png");
+        let read = decode_filtered(&ean, FormatFilter::Only(Symbology::Ean13));
+        let dark = read.detections.into_iter().next().unwrap();
+        let mut light = dark.clone();
+        light.inverted = true;
+        let band = |grain: u64| {
+            let mut state = 0x9E37_79B9_7F4A_7C15_u64;
+            let pixels = ean.data().iter().map(|&grey| {
+                state ^= state << 13;
+                state ^= state >> 7;
+                state ^= state << 17;
+                let bar = if grey < 128 { 160 } else { 60 };
+                u8::try_from(bar + (state >> 32) % (2 * grain + 1) - grain).unwrap()
+            });
+            LumaImage::new(pixels.collect(), ean.width(), ean.height())
+        };
+        let (same, nothing) = (SecondLines::Same, SecondLines::Nothing);
+        for (grain, pixels, both) in [
+            (10, same, same),
+            (30, nothing, same),
+            (60, nothing, nothing),
+        ] {
+            let band = band(grain);
+            assert_eq!(rows_read(&band, &light, false), both, "grain {grain}");
+            // the pixels turned to their opposite, asked alone
+            let turned = crate::transform::invert(&band);
+            assert_eq!(rows_read(&turned, &dark, false), pixels, "grain {grain}");
+        }
+    }
+
     #[test]
     fn a_pass_goes_on_past_a_bounded_number_of_refused_reads() {
         // every row of the page says another number

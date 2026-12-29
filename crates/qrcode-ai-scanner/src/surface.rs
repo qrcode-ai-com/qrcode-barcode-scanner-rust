@@ -24,6 +24,7 @@
 
 use crate::engine::occurrence::{Footprint, Kind};
 use crate::input::LumaImage;
+use crate::ladder::mean_side;
 use crate::matrix::sampler::{Homography, sample_bilinear};
 use crate::report::{OccurrenceSurface, Point, QuietSide};
 
@@ -528,13 +529,7 @@ fn read_grid<'a>(
     }
     let corners = <[Point; 4]>::try_from(footprint.points.as_slice()).ok()?;
     let to_image = Homography::unit_square_to_quad(corners.map(|p| (p.x, p.y)))?;
-    let edge = (0..4)
-        .map(|i| {
-            let (from, to) = (corners[i], corners[(i + 1) % 4]);
-            (to.x - from.x).hypot(to.y - from.y)
-        })
-        .sum::<f32>()
-        / 4.0;
+    let edge = mean_side(corners);
     let version = match version {
         Some(version) => version,
         None => version_of(img, to_image, edge)?,
@@ -1195,6 +1190,79 @@ mod tests {
             let mixed = image.data().iter().map(|grey| (*grey).max(ink)).collect();
             let mixed = LumaImage::new(mixed, image.width(), image.height());
             assert!(told(&mixed).iter().all(|tones| *tones == (255, 200)));
+        }
+        // Black all over: one tone, of no light, is not two.
+        let night = LumaImage::new(vec![0; image.data().len()], image.width(), image.height());
+        assert!(told(&night).iter().all(|tones| *tones == (255, 200)));
+    }
+
+    /// The tones beside a module are those of the four on either side of it as
+    /// well. Where a brighter light falls on three modules of these nine, it is
+    /// the light there; on two of them, it is a fifth at most, and noise.
+    #[test]
+    fn a_window_holds_four_modules_on_either_side() {
+        let (size, module) = (21_u8, 4_usize);
+        let across = usize::from(size) * module;
+        let pixels = (0..across * across).map(|at| {
+            let (along, inside) = (at % across / module, at / across / module);
+            // two dark modules of the seven that go inwards
+            let paper = !matches!(inside, 1 | 4);
+            match (along < 10, paper) {
+                (true, true) => 100,
+                (false, true) => 200,
+                (true, false) => 50,
+                (false, false) => 60,
+            }
+        });
+        let image = LumaImage::new(pixels.collect(), across as u32, across as u32);
+        let edge = across as f32;
+        let corners = [(0.0, 0.0), (edge, 0.0), (edge, edge), (0.0, edge)];
+        let read = Read {
+            fit: 1.0,
+            light_on_dark: false,
+            dark: 60,
+            light: 200,
+        };
+        let grid = Grid {
+            img: &image,
+            to_image: Homography::unit_square_to_quad(corners).unwrap(),
+            size,
+        };
+        let beside = tones_beside(&grid, Side(0), read);
+        let grounds: Vec<u8> = beside.iter().map(|one| one.ground).collect();
+        assert_eq!(grounds[..8], [100; 8]);
+        assert_eq!(grounds[8..], [200; 13]);
+    }
+
+    /// Two tones of a window half as far apart as those of the symbol, in the
+    /// light there, are its own; any nearer, and those of the symbol stand in.
+    #[test]
+    fn the_tones_of_a_window_are_half_as_far_apart_as_those_of_the_symbol() {
+        let (size, module) = (21_u8, 4_usize);
+        let across = usize::from(size) * module;
+        let read = Read {
+            fit: 1.0,
+            light_on_dark: false,
+            dark: 20,
+            light: 200,
+        };
+        // half the light of the symbol: 45 levels of its 180 are enough
+        for (dark, ground) in [(20, 100), (55, 100), (56, 200), (80, 200)] {
+            let pixels = (0..across * across).map(|at| match at / across / module {
+                1 | 4 => dark,
+                _ => 100,
+            });
+            let image = LumaImage::new(pixels.collect(), across as u32, across as u32);
+            let edge = across as f32;
+            let corners = [(0.0, 0.0), (edge, 0.0), (edge, edge), (0.0, edge)];
+            let grid = Grid {
+                img: &image,
+                to_image: Homography::unit_square_to_quad(corners).unwrap(),
+                size,
+            };
+            let beside = tones_beside(&grid, Side(0), read);
+            let grounds: Vec<u8> = beside.iter().map(|one| one.ground).collect();
+            assert_eq!(grounds, [ground; 21], "{dark} on 100");
         }
     }
 

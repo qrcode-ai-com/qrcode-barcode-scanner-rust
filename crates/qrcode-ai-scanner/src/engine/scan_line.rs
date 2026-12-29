@@ -1318,6 +1318,43 @@ mod tests {
         assert_eq!(judge.sealed(elsewhere).second_lines, None);
     }
 
+    /// Forty rows apart, the bars slide by twenty pixels at most, and the ends
+    /// of a line by two modules more, of two pixels or of four.
+    #[test]
+    fn two_lines_cross_the_same_bars_when_both_ends_are_near() {
+        let bars = Bars {
+            span: 95.0,
+            reach: 0.0,
+        };
+        let row = |first: f32, last: f32, y: f32| {
+            ScanLine::through(Point { x: first, y }, Point { x: last, y }, bars).unwrap()
+        };
+        for (module, y) in [(2.0, 60.0), (2.0, 140.0), (4.0, 60.0), (4.0, 140.0)] {
+            let (end, most) = (100.0 + 95.0 * module, 20.0 + 2.0 * module);
+            let line = row(100.0, end, 100.0);
+            for (first, last, crosses) in [
+                (0.0, 0.0, true),
+                (most, most, true),
+                (-most, -most, true),
+                (most + 1.0, 0.0, false),
+                (-most - 1.0, 0.0, false),
+                (0.0, most + 1.0, false),
+                (0.0, -most - 1.0, false),
+            ] {
+                let other = row(100.0 + first, end + last, y);
+                let case = format!("{first} and {last}, row {y}, {module} pixels a module");
+                assert_eq!(line.crosses_the_bars_of(&other), crosses, "{case}");
+            }
+        }
+        let line = row(100.0, 290.0, 100.0);
+        let column = ScanLine::through(
+            Point { x: 100.0, y: 100.0 },
+            Point { x: 100.0, y: 290.0 },
+            bars,
+        );
+        assert!(!line.crosses_the_bars_of(&column.unwrap()));
+    }
+
     #[test]
     fn two_rows_read_beside_each_other_agree_only_from_three_modules_apart() {
         // one row of bars: nothing reads beside it
@@ -2064,9 +2101,53 @@ mod tests {
         let above = line.mean_beside(&plane, false).expect("a band");
         assert!(below.0 > 0.99);
         assert_eq!(above.0, 0.0, "a band of one light is like nothing");
-        // no band left in the image
-        let edge = ScanLine { line: 99.0, ..line };
-        assert!(edge.mean_beside(&plane, true).is_none());
+        // the mean of rows that are alike is one of them
+        let (start, end, _) = line.extent(&plane);
+        let own = cropped(&plane, (start, 50), (end, 51));
+        assert_eq!(below.1.data(), own.data());
+        // and so is it in an image that ends where the quiet zone does, of a
+        // row and of a column
+        let cut = cropped(&plane, (0, 0), (484, 100));
+        let own = cropped(&cut, (start, 50), (484, 51));
+        let column = ScanLine::through(
+            Point { x: 50.0, y: 106.0 },
+            Point { x: 50.0, y: 474.0 },
+            EAN13,
+        )
+        .expect("a column");
+        for (line, image) in [(&line, cut.clone()), (&column, transposed(&cut))] {
+            assert_eq!(line.extent(&image), (start, 484, 100));
+            let (_, mean) = line.mean_beside(&image, true).expect("a band");
+            assert_eq!(mean.data(), own.data());
+        }
+        // a line is held to its band from ten modules before its first bar to
+        // as many past the last, four pixels each: a mark of its own is seen
+        // there, and not farther away
+        let marked = |from: usize| {
+            let mut pixels = plane.data().to_vec();
+            let row = 50 * plane.width() as usize;
+            pixels[row + from..row + from + 8].fill(20);
+            let marked = LumaImage::new(pixels, plane.width(), plane.height());
+            line.mean_beside(&marked, true).expect("a band").0
+        };
+        for (within, past) in [(72, 52), (492, 528)] {
+            assert_eq!(marked(past), below.0, "from {past}");
+            let near = marked(within);
+            assert!(near < below.0 - 0.01, "{near} from {within}, {below:?}");
+        }
+        // two lines of the band are enough, and one is not, nor none
+        for (at, after, is_one) in [
+            (86.0, true, true),
+            (87.0, true, false),
+            (99.0, true, false),
+            (13.0, false, true),
+            (12.0, false, false),
+        ] {
+            let edge = ScanLine { line: at, ..line };
+            let band = edge.band(100, after);
+            let mean = edge.mean_beside(&plane, after);
+            assert_eq!(mean.is_some(), is_one, "line {at}, {band:?}");
+        }
     }
 
     #[test]

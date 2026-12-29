@@ -1852,6 +1852,22 @@ mod tests {
     }
 
     #[test]
+    fn a_point_is_in_an_image_by_both_its_places() {
+        let black = [false; 6];
+        let image = Bitmap::new(3, &black);
+        for (x, y, held) in [
+            (0, 0, true),
+            (2, 1, true),
+            (3, 1, false),
+            (2, 2, false),
+            (-1, 0, false),
+            (0, -1, false),
+        ] {
+            assert_eq!(image.holds(Point { x, y }), held, "{x} {y}");
+        }
+    }
+
+    #[test]
     fn a_place_goes_to_the_nearest_whole_number() {
         assert_eq!(whole(2.5), Some(3));
         assert_eq!(whole(-2.5), Some(-3));
@@ -2451,6 +2467,22 @@ mod tests {
             shown.sort_unstable();
             assert_eq!(shown, [(4, 4), (4, 5), (5, 4)], "flooded: {flooded}");
         }
+    }
+
+    /// A module of more pixels than the image has two of is nowhere in it: the
+    /// walk does not start.
+    #[test]
+    fn a_module_larger_than_the_image_is_not_looked_for() {
+        let page = Page::new(40, 40, 1);
+        let guess = Point { x: 18, y: 18 };
+        let looked_at = |module: u64| {
+            let mut search = Search::of(Bitmap::new(40, &page.black), Ends::NEVER);
+            let none = search.alignment_pattern(guess, module, |_, at| Some(at));
+            assert_eq!(none, None);
+            search.work.done
+        };
+        assert_eq!(looked_at(2 * 40 * 40 + 2), 0);
+        assert!(looked_at(2 * 40 * 40) > 0);
     }
 
     /// Codes side by side that verify neither way round, each found by its
@@ -3083,6 +3115,35 @@ mod tests {
         );
     }
 
+    /// A module far from the eye takes fewer pixels than a near one: as many as
+    /// the shape its three corners make on the image.
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_module_takes_the_pixels_its_corners_hold_between_them() {
+        let corners = [(100, 100), (700, 220), (560, 500), (140, 640)];
+        let corners = corners.map(|(x, y)| Point { x, y });
+        let place = super::Perspective::onto(&corners, 7.0).unwrap();
+        let mut sizes = Vec::new();
+        for (u, v) in [(0.5, 0.5), (3.5, 3.5), (5.5, 0.5), (0.5, 5.5)] {
+            let at = |u, v| place.map(u, v).map(|at| (f64::from(at.x), f64::from(at.y)));
+            let (here, along, down) = (
+                at(u, v).unwrap(),
+                at(u + 1.0, v).unwrap(),
+                at(u, v + 1.0).unwrap(),
+            );
+            let held = (along.0 - here.0) * (down.1 - here.1);
+            let held = (held - (along.1 - here.1) * (down.0 - here.0)).abs();
+            let said = place.pixels(u, v).unwrap() as f64;
+            // the corners stand on whole pixels
+            assert!(
+                (said - held).abs() < 0.06 * held,
+                "({u}, {v}): {said} {held}"
+            );
+            sizes.push(said);
+        }
+        assert!(sizes[0] > 1.5 * sizes[1], "{sizes:?}");
+    }
+
     /// Both looks for bent codes go over any page to their end: the walks of
     /// the grids that do not read, and the timing patterns of the finder
     /// patterns no grid took. First as a reader goes over the page, then each
@@ -3368,6 +3429,22 @@ mod tests {
             assert_eq!(looked(&[one], flat).0, [1], "flat: {flat}");
             assert_eq!(looked(&[other], flat).0, [0], "flat: {flat}");
             assert_eq!(looked(&[one, other], flat), (vec![], 0), "flat: {flat}");
+        }
+    }
+
+    /// The patterns of a grid that did not read flat are given back when
+    /// nothing read it bent, and are those of a code read when it did.
+    #[test]
+    fn the_patterns_of_a_code_read_bent_are_not_given_back() {
+        let mut page = Page::new(210, 210, 1);
+        page.modules((21, 21), 8, &refused());
+        let image = Bitmap::new(page.width, &page.black);
+        for reads in [false, true] {
+            let left = find(image, Ends::NEVER, |_| false);
+            assert_eq!((left.unread.len(), left.stones.len()), (1, 0));
+            let rest = left.bent(&[], |_| reads);
+            let given_back = if reads { 0 } else { 3 };
+            assert_eq!((rest.cut, rest.patterns.len()), (false, given_back));
         }
     }
 

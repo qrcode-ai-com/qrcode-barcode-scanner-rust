@@ -1102,6 +1102,75 @@ mod tests {
         }
     }
 
+    /// What rxing reads of a version 1-L code with the first `wrong` codewords
+    /// of its data wrong, on that page.
+    #[cfg(all(feature = "engine-qr-grid", feature = "engine-rxing"))]
+    fn rxing_reads_with(wrong: usize) -> (LumaImage, RawDetection) {
+        let (page, _) = qr_luma(b"left aside", qrcode::EcLevel::L, 6);
+        let side = page.width() as usize;
+        assert_eq!(side, (21 + 8) * 6);
+        let mut pixels = page.data().to_vec();
+        for word in 0..wrong {
+            // the low corner of each: four rows of the last two columns
+            let (x, y) = ((4 + 20) * 6, (4 + 20 - 4 * word) * 6);
+            for at in (y..y + 6).flat_map(|y| (x..x + 6).map(move |x| y * side + x)) {
+                pixels[at] = 255 - pixels[at];
+            }
+        }
+        let page = LumaImage::new(pixels, page.width(), page.height());
+        let found = decode_filtered(&page, FormatFilter::Only(Symbology::QrCode)).detections;
+        let of_rxing = |read: &RawDetection| read.engine == EngineKind::Rxing;
+        let mut read = found.into_iter().find(of_rxing).unwrap();
+        read.margin = crate::rescue::Margin::Unknown;
+        (page, read)
+    }
+
+    /// What [`standing`] keeps of `reads`, with the patterns of that code left:
+    /// they are looked for on the same page without what the code says.
+    #[cfg(all(feature = "engine-qr-grid", feature = "engine-rxing"))]
+    fn aside(page: &LumaImage, reads: &mut [RawDetection]) -> usize {
+        let side = page.width() as usize;
+        let (near, far) = ((4 + 8) * 6, side - (4 + 8) * 6);
+        let mut blank = page.data().to_vec();
+        for (at, light) in blank.iter_mut().enumerate() {
+            let (x, y) = (at % side, at / side);
+            let pattern = (x < near || x >= far) && (y < near || y >= far) && (x < far || y < far);
+            if !pattern {
+                *light = 255;
+            }
+        }
+        let inked = qr_grid_engine::binarize(&LumaImage::new(blank, page.width(), page.height()));
+        let (_, left) = qr_grid_engine::read_flat(qr_grids::Bitmap::new(side, &inked), Ends::NEVER);
+        standing(page, reads, &left).len()
+    }
+
+    /// Seven parity codewords, three of them in reserve: a read may correct two
+    /// and still keep it whole. The one that corrects three has spent it, and
+    /// the code is looked for again.
+    #[cfg(all(feature = "engine-qr-grid", feature = "engine-rxing"))]
+    #[test]
+    fn a_read_that_keeps_its_reserve_to_the_last_is_left_aside() {
+        for (wrong, margin, kept) in [(0, 2, 1), (1, 1, 1), (2, 0, 1), (3, -1, 0)] {
+            let (page, read) = rxing_reads_with(wrong);
+            let mut reads = [read];
+            assert_eq!(aside(&page, &mut reads), kept, "{wrong} wrong");
+            assert_eq!(reads[0].margin, crate::rescue::Margin::Known(margin));
+        }
+    }
+
+    /// The margin is asked of sixteen reads of one pass and of no other: each
+    /// question goes over a whole code again.
+    #[cfg(all(feature = "engine-qr-grid", feature = "engine-rxing"))]
+    #[test]
+    fn a_pass_asks_the_margin_of_sixteen_reads() {
+        let (page, read) = rxing_reads_with(0);
+        let mut reads = vec![read; 20];
+        assert_eq!(aside(&page, &mut reads), 20);
+        let known = |read: &RawDetection| matches!(read.margin, crate::rescue::Margin::Known(_));
+        let asked: Vec<bool> = reads.iter().map(known).collect();
+        assert_eq!(asked, [[true; 16].as_slice(), &[false; 4]].concat());
+    }
+
     #[cfg(feature = "engine-rxing")]
     #[test]
     fn a_cancelled_pass_ends_at_its_next_region() {
