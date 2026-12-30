@@ -1119,7 +1119,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/score/mod.rs"
-line = 180
+line = 185
 column = 47
 mutation = "replace == with != in Pair::slot"
 category = "equivalent"
@@ -1503,7 +1503,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grid_engine.rs"
-line = 442
+line = 443
 column = 34
 mutation = "replace + with - in paper_of"
 category = "equivalent"
@@ -1512,7 +1512,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grid_engine.rs"
-line = 443
+line = 444
 column = 34
 mutation = "replace + with - in paper_of"
 category = "equivalent"
@@ -1574,7 +1574,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
-line = 814
+line = 848
 column = 38
 mutation = "delete - in Search<'b>::stone"
 category = "equivalent"
@@ -1585,7 +1585,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
-line = 1588
+line = 1630
 column = 36
 mutation = "replace < with <= in Way::between"
 category = "equivalent"
@@ -1595,7 +1595,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
-line = 1599
+line = 1641
 column = 56
 mutation = "replace > with >= in Way::between"
 category = "equivalent"
@@ -1626,7 +1626,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
-line = 1620
+line = 1662
 column = 9
 mutation = "replace <impl Iterator for Way>::next -> Option<Point> with Some(Default::default())"
 category = "timeout-structural"
@@ -1636,7 +1636,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
-line = 1055
+line = 1090
 column = 50
 mutation = "replace < with <= in Search<'b>::fit_by_patterns"
 category = "equivalent"
