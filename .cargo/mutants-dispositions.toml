@@ -943,7 +943,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1825
+line = 1826
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -955,7 +955,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1914
+line = 1915
 column = 17
 mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
 category = "equivalent"
@@ -970,7 +970,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2586
+line = 2587
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -982,7 +982,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 3269
+line = 3270
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -1371,7 +1371,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1672
+line = 1673
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"
@@ -1521,7 +1521,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2765
+line = 2766
 column = 49
 mutation = "replace * with / in Run<'_>::small_copy"
 category = "equivalent"
@@ -1696,7 +1696,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2759
+line = 2760
 column = 26
 mutation = "replace > with >= in Run<'_>::small_copy"
 category = "equivalent"

@@ -57,8 +57,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     now reads 306, `fast` 74 and 333, `full` 189 and 360. No other text came out;
   - what was read before is still read, first, with the same score. A scan does
     all that it did, then adds such a code at the end of its report, after the
-    barcodes too, as far as the 16 places of a report go. One whose text was read
-    already is not added, so it is no other copy in `occurrences`;
+    barcodes too, as far as the 16 places of a report go. One whose content was
+    read already is not added, so it is no other copy in `occurrences`. Like any
+    other, a GS1 one that is added counts for the packs of the `retail` option;
   - where the picture holds nothing else, the code is judged. The score says how a
     code reads without this, as before, so it is low, down to 0 on a black ground,
     because another reader may not read it. Where the missing margin can be

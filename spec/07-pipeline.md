@@ -210,17 +210,19 @@ Normative properties:
      attempt is given all the patterns with a dark ring of their own that no grid
      above took.
 
-     A read of this look with a correction margin of zero or more (§ Acceptance)
-     is kept apart, and nothing asks for it before the end of the scan: every
-     stage, every look, the walk over the opposite background, the small copy of
-     property 9 and the judgment are what they are without it. The last step of
-     the scan, after the look of property 12, adds these QR Codes to the report:
-     those of the walk whose background the report keeps, after all the other
-     detections, barcodes included, and while there are fewer than 16. One whose
-     content is among the detections is left out, and is none of its copies. The
-     first of them is the primary detection where the scan read nothing else, and
-     is judged then, in the time that is left. The score cells and probes take no
-     such look: they say how a code reads without what is recovered here.
+     A read of this look with a correction margin of zero or more (§
+     Acceptance) is kept apart, and nothing asks for it before the end of the
+     scan: every stage, every look, the walk over the opposite background, the
+     small copy of property 9 and the judgment are what they are without it.
+     The last step of the scan, after the look of property 12, adds these QR
+     Codes to the report: those of the walk whose background the report keeps,
+     after all the other detections, barcodes included, and while there are
+     fewer than 16. The `retail` block reads them as it reads the others. One
+     whose content (the bytes, the ECI account and the FNC1 position) is among
+     the detections is left out, and is none of its copies. The first of them
+     is the primary detection where the scan read nothing else, and is judged
+     then, in the time that is left. The score cells and probes take no such
+     look: they say how a code reads without what is recovered here.
 
      Outside S4, score cells and probes, and once both engines have read
      the image, a grid that gave no read with a correction margin of

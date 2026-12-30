@@ -137,9 +137,9 @@ Semantics that bite:
 - **Detections are ordered QR-family first** (stable within each group) —
   the scored "primary" (`detections[0]`) is contract, not detector
   iteration order. On a flyer with a QR + a retail barcode, the QR leads.
-  Only a QR Code read without its light margin, by the light rings of its
-  patterns alone (07-pipeline.md property 1), comes after all the others,
-  barcodes included, and leads where nothing else was read.
+  Only a QR Code that the look for light rings read, as one without its light
+  margin (07-pipeline.md property 1), comes after all the others, barcodes
+  included, and leads where nothing else was read.
 - **EXIF orientation is NOT applied**: decode is rotation-robust anyway
   (pinned by tests), but `corners` are in STORED pixel space — a browser
   that displays the JPEG EXIF-rotated will disagree with them.

@@ -1265,7 +1265,8 @@ impl LadderOutcome {
         let is_first = self.merged.is_empty();
         let (mut added, mut left_out) = (0_u32, false);
         for (one, content) in read.merged.into_iter().zip(read.contents) {
-            if !self.lacks_one_of(std::slice::from_ref(&one)) {
+            let mut own = self.merged.iter().zip(&self.contents);
+            if own.any(|(own, (key, _))| own.symbology == one.symbology && key.agrees(&content.0)) {
                 continue;
             }
             if self.merged.len() >= engine::reconcile::MAX_DETECTIONS {
@@ -8967,13 +8968,25 @@ mod second_look {
             let is_new = outcome.add_without_margin(image, &CancelToken::new(), past);
             assert_eq!(is_new.unwrap(), before.is_empty() && added > 0);
             let bare = bare.into_iter().filter(|name| *name != read);
-            let want = before.into_iter().chain(bare.take(added as usize));
+            let want = before.iter().cloned().chain(bare.take(added as usize));
             let now: Vec<_> = outcome.merged.iter().map(|one| one.text.clone()).collect();
             assert_eq!(now, want.collect::<Vec<_>>());
             let told = outcome.contents.iter().map(|(key, _)| &key.raw[..]);
             assert!(told.eq(now.iter().map(String::as_bytes)));
             assert_eq!(direct(&outcome), Some(found + added));
             assert_eq!(outcome.trace.saturation.unwrap().detections, is_full);
+            // the same bytes in another character set are another content
+            let key = ContentKey {
+                raw: read.clone().into_bytes(),
+                eci: EciEvidence::Signalled,
+                fnc1: Fnc1::None,
+            };
+            let other = Read::new(Symbology::QrCode, key, EngineKind::QrGrid, Rank::default());
+            let mut with_other = walked(image);
+            with_other.without_margin.collect(other);
+            let is_new = with_other.add_without_margin(image, &CancelToken::new(), None);
+            assert_eq!(is_new.unwrap(), before.is_empty());
+            assert_eq!(with_other.merged.len(), before.len() + 1);
             // once
             let again = outcome.add_without_margin(image, &CancelToken::new(), None);
             assert!(!again.unwrap() && outcome.merged.len() == now.len());
