@@ -857,6 +857,8 @@ pub(crate) struct LadderOutcome {
     /// planned for a scan that has read nothing is left out for them.
     found: bool,
     aside: Vec<Read>,
+    /// Whether it published a matrix code without them.
+    reads_a_matrix_code: bool,
     /// The image a second look would be at ([`LadderOutcome::look_again`]).
     kept: Option<Kept>,
     /// The images of the last look, two at most ([`LadderOutcome::look_past`]);
@@ -916,13 +918,6 @@ struct Published {
     saturation: Saturation,
     /// The deadline left the outline of a copy as its reader measured it.
     late: bool,
-}
-
-impl Published {
-    /// Whether one of the detections `family` names is published.
-    fn reads(&self, family: impl Fn(Symbology) -> bool) -> bool {
-        self.merged.iter().any(|d| family(d.symbology))
-    }
 }
 
 /// What a scan looks for in an image that its walk kept, once every stage is
@@ -999,6 +994,7 @@ impl LadderOutcome {
         self.contents = published.contents;
         self.trace.saturation = Some(published.saturation);
         self.found = true;
+        self.reads_a_matrix_code = true;
         if published.late {
             self.trace.budget_exhausted = Some(true);
         }
@@ -1013,17 +1009,22 @@ impl LadderOutcome {
     /// and applied them place by place, so whatever it publishes already
     /// stands against them; and from what the look of this walk along bars on a
     /// slant read, which it publishes with its own and which is no detection it
-    /// found. The small copies come after both: this walk's where the fallback
+    /// found. A QR Code that this walk knows by the light rings of its patterns
+    /// alone is one the fallback finds: over that background it has its margin.
+    /// The small copies come after both: this walk's where the fallback
     /// found nothing, else the fallback's. Returns whether the fallback found a
     /// detection. The scan goes on from the reads and refusals of the walk it
     /// publishes, or of the fallback's when it publishes nothing, and its looks
     /// after both are at images over the background that is kept.
     pub(crate) fn fold_fallback(&mut self, mut fallback: LadderOutcome) -> bool {
-        let own = !self.lacks_one_of(&fallback.merged) && self.adopt_small_copy();
+        let adds = |own: &Self, other: &LadderOutcome| {
+            other.reads_a_matrix_code || own.lacks_one_of(&other.merged)
+        };
+        let own = !adds(self, &fallback) && self.adopt_small_copy();
         if !own {
             fallback.adopt_small_copy();
         }
-        let found = !own && self.lacks_one_of(&fallback.merged);
+        let found = !own && adds(self, &fallback);
         let stages = self.trace.stages.len();
         self.trace.stages.extend(fallback.trace.stages);
         self.trace.engine_panics = self
@@ -1051,6 +1052,7 @@ impl LadderOutcome {
             self.merged = fallback.merged;
             self.contents = fallback.contents;
             self.found = fallback.found;
+            self.reads_a_matrix_code = fallback.reads_a_matrix_code;
             let after = |kept: Kept| Kept {
                 stage: kept.stage + stages,
                 ..kept
@@ -1792,7 +1794,8 @@ impl Run<'_> {
     }
 
     /// One attempt's engine pass, collected: its refusals recorded, the
-    /// re-reads (which record their own), then the reads.
+    /// re-reads (which record their own), then the reads. Those that wait for the
+    /// end of the walk are set aside.
     /// Returns the reads the adapters delivered — what the trace counts.
     fn collect_attempt(
         &mut self,
@@ -1802,9 +1805,18 @@ impl Run<'_> {
     ) -> u32 {
         self.panics = self.panics.saturating_add(outcome.panics);
         self.cut |= outcome.cut;
-        let delivered = u32::try_from(outcome.detections.len()).unwrap_or(u32::MAX);
+        let delivered = outcome.detections.len() + outcome.aside.len();
         let dims = (img.width(), img.height());
         let index = self.next_attempt();
+        for (i, hit) in outcome.aside.into_iter().enumerate() {
+            let rank = Rank {
+                attempt: index,
+                source: source::QR_GRID,
+                index: u32::try_from(i).unwrap_or(u32::MAX),
+            };
+            let (read, _) = self.read_of(hit, rank, dims, inverts);
+            self.store.wait(read);
+        }
         let mut reads: Vec<(Read, Option<LocateHint>)> = outcome
             .detections
             .into_iter()
@@ -1843,7 +1855,7 @@ impl Run<'_> {
             self.store.collect(read);
         }
         self.collect_rescue(outcome.rescue, dims, inverts);
-        delivered
+        u32::try_from(delivered).unwrap_or(u32::MAX)
     }
 
     /// The confirmation decodes after an attempt (07-pipeline
@@ -2639,9 +2651,10 @@ impl Run<'_> {
     /// (refused, re-read and reconciled the same way), with their margins
     /// measured on the copy whatever a stage measured of the same content: a
     /// stage that read it past the reserve does not decide for the copy. What
-    /// the walk would publish with them comes back, `None` where they add no
+    /// the walk has read with them comes back, `None` where they add no
     /// QR-family symbol, and the walk's own reads and re-reads stay as they
-    /// were for a walk over the opposite background.
+    /// were for a walk over the opposite background. What waits for the end of
+    /// the walk is the walk's own, whatever the copy adds.
     ///
     /// It reads [`SMALL_PIXELS`] at most, whatever the deadline: counted and
     /// not timed, it is no planned unit the deadline could cut.
@@ -2649,9 +2662,8 @@ impl Run<'_> {
         &mut self,
         work: &LumaImage,
         qr_family: engine::FormatFilter,
-        luma: &LumaImage,
         stages: &mut Vec<StageTrace>,
-    ) -> Result<Option<(Published, ReadStore)>> {
+    ) -> Result<Option<ReadStore>> {
         self.check_cancel()?;
         #[cfg(test)]
         DONE.with_borrow_mut(|done| done.push("attempt"));
@@ -2671,8 +2683,8 @@ impl Run<'_> {
         outcome.cut = false;
         let (store, rereads) = (self.store.clone(), self.rereads);
         let measured = std::mem::take(&mut self.margin_rereads);
+        let first = self.attempts;
         let found = self.collect_attempt(&img, outcome, false);
-        let all = (found > 0).then(|| self.published(luma)).transpose()?;
         let read = std::mem::replace(&mut self.store, store);
         (self.rereads, self.margin_rereads) = (rereads, measured);
         stages.push(StageTrace {
@@ -2681,9 +2693,9 @@ impl Run<'_> {
             ms: started.elapsed().as_secs_f64() * 1_000.0,
             detections_found: found,
         });
-        Ok(all
-            .filter(|all| all.reads(Symbology::is_qr_family))
-            .map(|all| (all, read)))
+        self.store.wait_for_all_of(&read);
+        // it reads the QR family alone
+        Ok(read.reads_since(first).then_some(read))
     }
 }
 
@@ -3560,7 +3572,8 @@ impl Run<'_> {
     /// decides ([`LadderOutcome::adopt_small_copy`]). A walk that never
     /// started reads nothing here either, and one that its first stage ended
     /// (a barcode, read at once) stays that short. What the look along bars on a
-    /// slant had set aside is taken in first, and decides nothing of that.
+    /// slant had set aside, and each pass the QR Codes read by the light rings of
+    /// their patterns alone, is taken in first, and decides nothing of that.
     fn finish(
         mut self,
         mut stages: Vec<StageTrace>,
@@ -3569,20 +3582,30 @@ impl Run<'_> {
         small: Option<(&LumaImage, engine::FormatFilter)>,
     ) -> Result<LadderOutcome> {
         self.check_cancel()?;
-        let found = self.store.found();
-        let aside = self.store.take_in();
-        let own = self.published(luma)?;
-        self.cut |= own.late;
+        let read = self.store.reconcile();
+        let found = !read.is_empty();
+        let reads_a_matrix_code = read.iter().any(|d| !d.symbology.is_linear());
         let ended = match stages.len() {
             0 => true,
             1 => found,
-            _ => own.reads(|symbology| !symbology.is_linear()),
+            _ => reads_a_matrix_code,
         };
-        let with_small_copy = match small {
-            Some((work, qr_family)) if !ended => {
-                self.small_copy(work, qr_family, luma, &mut stages)?
-            }
+        let small_copy = match small {
+            Some((work, qr_family)) if !ended => self.small_copy(work, qr_family, &mut stages)?,
             _ => None,
+        };
+        let last = self.next_attempt();
+        let aside = self.store.take_in(last);
+        let own = self.published(luma)?;
+        self.cut |= own.late;
+        let with_small_copy = match small_copy {
+            Some(mut store) => {
+                store.take_in(last);
+                let walk = std::mem::replace(&mut self.store, store);
+                let published = self.published(luma)?;
+                Some((published, std::mem::replace(&mut self.store, walk)))
+            }
+            None => None,
         };
         Ok(LadderOutcome {
             merged: own.merged,
@@ -3601,6 +3624,7 @@ impl Run<'_> {
             attempts: self.attempts,
             found,
             aside,
+            reads_a_matrix_code,
             kept: self.kept,
             last: self.last,
             closer: self.closer,
@@ -5174,6 +5198,7 @@ mod ladder_mutant_kills {
             attempts: 0,
             found: false,
             aside: Vec::new(),
+            reads_a_matrix_code: false,
             kept: None,
             last: None,
             closer: None,
@@ -5965,10 +5990,14 @@ mod ladder_mutant_kills {
         let mut late = fresh_run(&cancel, (page.width(), page.height()));
         late.deadline = Some(Instant::now());
         let mut stages = Vec::new();
-        let added = late.small_copy(&page, family, &page, &mut stages).unwrap();
-        let (added, _) = added.expect("the code");
-        assert_eq!(added.merged.len(), 1);
-        assert_eq!(added.contents[0].0.raw, b"late");
+        let added = late.small_copy(&page, family, &mut stages).unwrap();
+        let added = Run {
+            store: added.expect("the code"),
+            ..fresh_run(&cancel, late.orig)
+        };
+        let published = added.published(&page).unwrap();
+        assert_eq!(published.merged.len(), 1);
+        assert_eq!(published.contents[0].0.raw, b"late");
         assert!(!late.cut);
         assert_eq!(stages.len(), 1);
         assert_eq!(
@@ -5980,9 +6009,46 @@ mod ladder_mutant_kills {
         assert_eq!(late.rereads, 0);
         // cancelled, it reads nothing
         cancel.cancel();
-        let end = late.small_copy(&page, family, &page, &mut stages);
+        let end = late.small_copy(&page, family, &mut stages);
         assert!(matches!(end, Err(ScanError::Cancelled)));
         assert_eq!(stages.len(), 1, "no other pass ran");
+    }
+
+    /// A code without a margin that the small copy reads waits with the others of
+    /// the walk: the copy adds nothing, and the end of the walk publishes the code.
+    #[test]
+    #[cfg(feature = "engine-qr-grid")]
+    fn a_code_without_a_margin_on_the_small_copy_is_the_walks() {
+        let code = qrcode::QrCode::new(b"no margin").unwrap();
+        let modules = u32::try_from(code.width()).unwrap();
+        let colors = code.to_colors();
+        let side = (modules + 8) * 20;
+        let gray = (0..side * side).map(|at| {
+            let (x, y) = ((at % side) / 20, (at / side) / 20);
+            let is_in = |at: u32| (4..4 + modules).contains(&at);
+            let color =
+                (is_in(x) && is_in(y)).then(|| colors[((y - 4) * modules + x - 4) as usize]);
+            255 * u8::from(color == Some(qrcode::Color::Light))
+        });
+        let page = LumaImage::new(gray.collect(), side, side);
+        let cancel = CancelToken::new();
+        let mut run = fresh_run(&cancel, (side, side));
+        let family = engine::FormatFilter::QrFamily;
+        let added = run.small_copy(&page, family, &mut Vec::new()).unwrap();
+        assert!(added.is_none() && !run.store.found());
+        let small = Some((&page, family));
+        let stage = StageTrace {
+            stage: "direct".to_owned(),
+            transforms_tried: 1,
+            ms: 0.0,
+            detections_found: 0,
+        };
+        let mut outcome = fresh_run(&cancel, (side, side))
+            .finish(vec![stage], Instant::now(), &page, small)
+            .unwrap();
+        assert!(outcome.is_bare() && !outcome.reads_a_matrix_code);
+        assert_eq!(outcome.merged[0].text, "no margin");
+        assert!(!outcome.adopt_small_copy());
     }
 
     /// What a look along bars on a slant read counts for nothing there: here the one
@@ -6067,8 +6133,13 @@ mod ladder_mutant_kills {
         run.margin_rereads.push((Symbology::QrCode, key));
         assert!(run.published(&page).unwrap().merged.is_empty(), "refused");
         let family = engine::FormatFilter::QrFamily;
-        let added = run.small_copy(&page, family, &page, &mut Vec::new());
-        let (added, store) = added.unwrap().expect("its own margin keeps the content");
+        let added = run.small_copy(&page, family, &mut Vec::new());
+        let store = added.unwrap().expect("its own margin keeps the content");
+        let added = Run {
+            store: store.clone(),
+            ..fresh_run(&cancel, (width, height))
+        };
+        let added = added.published(&page).unwrap();
         assert_eq!(added.merged.len(), 1);
         assert_eq!(added.merged[0].engines, [EngineKind::Rxing]);
         assert_eq!(added.contents[0].0.raw, text);
@@ -8833,20 +8904,28 @@ mod second_look {
 
     /// The walk over the opposite background publishes what this one had set
     /// aside too. That alone is no read of it: this walk stays the one of the
-    /// scan, with what its small copy read.
+    /// scan, with what its small copy read. A matrix code that the other walk reads
+    /// by itself is another matter: this one read none, or only by its light
+    /// rings.
     #[test]
     fn a_walk_that_reads_what_was_set_aside_adds_nothing() {
-        let read = |bytes: &[u8]| walked(&inked(&[(&code_of(bytes, 8), true)], 0));
+        // a code stands for bars here, but where the other walk reads one
+        let read = |bytes: &[u8], is_matrix: bool| LadderOutcome {
+            reads_a_matrix_code: is_matrix,
+            ..walked(&inked(&[(&code_of(bytes, 8), true)], 0))
+        };
         let of = |outcome: &LadderOutcome| {
             let read = outcome.merged.iter().map(|one| one.text.clone());
             read.collect::<Vec<_>>()
         };
-        for (other, has_small_copy, want) in [
-            (&b"set aside"[..], true, "on the small copy"),
-            (b"set aside", false, "set aside"),
-            (b"over there", true, "over there"),
+        for (other, is_matrix, has_small_copy, adds, want) in [
+            (&b"set aside"[..], false, true, false, "on the small copy"),
+            (b"set aside", false, false, false, "set aside"),
+            (b"set aside", true, true, true, "set aside"),
+            (b"over there", false, true, true, "over there"),
         ] {
-            let (mut first, small) = (read(b"set aside"), read(b"on the small copy"));
+            let mut first = read(b"set aside", false);
+            let small = read(b"on the small copy", true);
             first.found = false;
             let published = Published {
                 merged: small.merged,
@@ -8855,8 +8934,10 @@ mod second_look {
                 late: false,
             };
             first.with_small_copy = has_small_copy.then_some((published, small.store));
-            assert_eq!(first.fold_fallback(read(other)), want == "over there");
+            assert_eq!(first.fold_fallback(read(other, is_matrix)), adds);
             assert_eq!(of(&first), [want]);
+            let small = has_small_copy && !adds;
+            assert_eq!(first.reads_a_matrix_code, is_matrix || small);
         }
     }
 

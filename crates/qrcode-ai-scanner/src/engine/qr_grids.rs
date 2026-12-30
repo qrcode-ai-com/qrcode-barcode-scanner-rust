@@ -224,6 +224,9 @@ pub(super) struct Grid {
     /// Whether one perspective puts them all at their places. If not, each
     /// was followed on the surface it lies on ([`Surface`]).
     pub(super) flat: bool,
+    /// Whether its patterns, one of them at least, were found by their light
+    /// rings alone ([`Search::shown_open`]).
+    pub(super) open: bool,
 }
 
 /// Shows `each` the flat grids `image` holds, with their corners in it, until
@@ -240,6 +243,7 @@ pub(super) fn find<'b>(
         return Left {
             image,
             work,
+            late: false,
             unread: Vec::new(),
             stones: Vec::new(),
         };
@@ -260,6 +264,9 @@ pub(super) fn find<'b>(
 pub(super) struct Left<'b> {
     image: Bitmap<'b>,
     work: Work<'b>,
+    /// Whether the scan ended the look for the codes with no margin on a dark
+    /// ground. The others go on: they come before it, or take it for none.
+    late: bool,
     /// The patterns of each grid that does not read, and its size.
     unread: Vec<([Stone; 3], usize)>,
     /// The patterns that no grid took.
@@ -270,6 +277,11 @@ impl Left<'_> {
     /// Whether the scan ended the search: grids may be missing.
     pub(super) fn is_cut(&self) -> bool {
         self.work.cut
+    }
+
+    /// Whether it ended the look for the codes with no margin on a dark ground.
+    pub(super) fn is_late(&self) -> bool {
+        self.late
     }
 
     /// Whether a pattern that no flat grid read lies in the code with these
@@ -310,6 +322,7 @@ impl Left<'_> {
         }
         Rest {
             cut: self.work.cut,
+            late: self.late,
             patterns,
             done: self.work.done,
             most: self.work.most,
@@ -349,6 +362,7 @@ impl Left<'_> {
             bounds: surface.bounds()?,
             modules,
             flat: false,
+            open: false,
         })
     }
 
@@ -401,6 +415,8 @@ impl Left<'_> {
 pub(super) struct Rest {
     /// Whether the scan ended the search: grids may be missing.
     pub(super) cut: bool,
+    /// Whether it ended the look for the codes with no margin on a dark ground.
+    pub(super) late: bool,
     /// The finder patterns that no code read holds.
     pub(super) patterns: Vec<Stone>,
     /// The pixels looked at, and how many might be.
@@ -597,12 +613,9 @@ impl<'e> Work<'e> {
         self.done = self.done.saturating_sub(std::mem::take(&mut self.held));
     }
 
-    /// Goes on from what `other` did after this, or from the end of what it was
-    /// left: pairs past that are counted, and not looked at.
-    fn goes_on(&mut self, other: &Work<'_>) {
-        self.done = other.done.min(other.most);
-        self.next = other.next.min(self.done.saturating_add(WORK_A_QUESTION));
-        self.cut = other.cut;
+    /// Counts no more what a grid took that reads: a page holds few of them.
+    fn give_back(&mut self, pixels: u64) {
+        self.done = self.done.saturating_sub(pixels);
     }
 
     /// The pairs of `one` patterns with `other` ones.
@@ -984,10 +997,11 @@ impl<'b> Search<'b> {
                 }
             }
         }
-        self.shown_open(&mut stones, each);
+        let open = self.shown_open(&stones, each);
         Left {
             image: self.image,
             work: self.work,
+            late: open.is_some_and(|open| open.cut),
             unread,
             stones,
         }
@@ -1023,6 +1037,7 @@ impl<'b> Search<'b> {
             bounds,
             modules,
             flat: true,
+            open: false,
         })
     }
 
@@ -2793,8 +2808,8 @@ mod tests {
     }
 
     /// The ground is black around the left half of a code: one of its patterns is
-    /// whole and two are light rings. All leave with the code. Where it does not
-    /// read, the whole one is left for the looks that follow, and no light ring.
+    /// whole and two are light rings. The whole one is left for the looks that
+    /// follow, and no light ring, whether the code reads or not.
     #[test]
     fn a_light_ring_is_left_to_no_other_look() {
         let mut page = alone(2, 4);
@@ -2810,16 +2825,14 @@ mod tests {
             .collect();
         for reads in [false, true] {
             let image = Bitmap::new(width, &page.black).with(&luma);
-            let mut search = Search::of(image, Ends::NEVER);
-            let mut stones = search.finder_patterns();
-            let whole: Vec<_> = stones.iter().map(|stone| stone.center.x > 70).collect();
-            assert_eq!(whole, [true]);
-            let mut shown = 0;
-            search.shown_open(&mut stones, |_| {
-                shown += 1;
+            let mut shown = Vec::new();
+            let left = find(image, Ends::NEVER, |grid| {
+                shown.push(grid.open);
                 reads
             });
-            assert_eq!((shown, stones.len()), (1, usize::from(!reads)), "{reads}");
+            assert_eq!(shown, [true], "{reads}");
+            let mut whole = left.stones.iter().map(|stone| stone.center.x > 70);
+            assert_eq!((whole.next(), whole.next()), (Some(true), None), "{reads}");
         }
     }
 
@@ -2912,6 +2925,7 @@ mod tests {
         Left {
             image,
             work: Work::of(page.black.len(), Ends::NEVER),
+            late: false,
             unread: Vec::new(),
             stones: Search::of(image, Ends::NEVER).finder_patterns(),
         }
@@ -3607,7 +3621,7 @@ mod tests {
             assert_eq!(groups.len(), 1, "{name}");
             let fit = search.fit(&groups[0]).unwrap();
             search.settled(fit.place, fit.size, None);
-            search.shown_open(&mut Vec::new(), |_| false);
+            search.shown_open(&[], |_| false);
             // and the four corners
             let placed = MAPPED.replace(0) + 4;
             let pass = qr_grid_engine::decode(&page);

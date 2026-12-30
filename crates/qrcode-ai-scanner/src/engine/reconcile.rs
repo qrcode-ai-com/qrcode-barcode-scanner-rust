@@ -168,6 +168,9 @@ pub(crate) struct Read {
     /// The least and the greatest longest side of the planes it was read
     /// on (`None`: none recorded).
     pub(crate) scales: Option<(u32, u32)>,
+    /// Every read folded into it is one by the light rings of its patterns
+    /// alone ([`ReadStore::wait`]).
+    by_light_rings: bool,
 }
 
 /// Which read of a fold supplied each part: every part comes from the
@@ -214,6 +217,7 @@ impl Read {
             linked_composite: false,
             identifier: Stated::Nothing,
             scales: None,
+            by_light_rings: false,
         }
     }
 
@@ -221,6 +225,23 @@ impl Read {
     pub(crate) fn at(mut self, location: Option<[Point; 4]>) -> Self {
         self.location = location;
         self.places = location.into_iter().collect();
+        self
+    }
+
+    /// The read, as if made in `attempt`.
+    fn moved_to(mut self, attempt: u32) -> Self {
+        let Sources {
+            location,
+            corners,
+            stream,
+            ec,
+        } = &mut self.sources;
+        let ranks = [&mut self.rank, location, corners, stream, ec];
+        let engines = self.engines.iter_mut().map(|(_, rank)| rank);
+        for rank in ranks.into_iter().chain(engines) {
+            rank.attempt = attempt;
+        }
+        self.last_attempt = attempt;
         self
     }
 
@@ -250,6 +271,7 @@ impl Read {
         }
         self.rank = self.rank.min(other.rank);
         self.last_attempt = self.last_attempt.max(other.last_attempt);
+        self.by_light_rings &= other.by_light_rings;
         // one symbol read at every attempt scale is one place: the slots
         // stay for other symbols (a twin elsewhere)
         for place in other.places {
@@ -522,11 +544,39 @@ impl ReadStore {
             .extend(new.filter(|own| own.last_attempt >= first));
     }
 
-    /// Collect the reads set aside, once the walk has ended, and return them.
-    pub(crate) fn take_in(&mut self) -> Vec<Read> {
+    /// Keep for the end of the walk, in the same way, a QR Code read by the
+    /// light rings of its patterns alone (07-pipeline property 1).
+    pub(crate) fn wait(&mut self, read: Read) {
+        let read = Read {
+            by_light_rings: true,
+            ..read
+        };
+        if let Some(own) = self.aside.iter_mut().find(|own| own.identical(&read)) {
+            own.fold(read);
+        } else if self.aside.len() < MAX_DISTINCT_READS {
+            self.aside.push(read);
+        } else {
+            self.dropped = self.dropped.saturating_add(1);
+        }
+    }
+
+    /// Keep for the end of the walk what `other`, this store and what a pass read
+    /// after it, keeps for it.
+    pub(crate) fn wait_for_all_of(&mut self, other: &Self) {
+        self.aside.clone_from(&other.aside);
+    }
+
+    /// Collect the reads set aside, once the walk has ended, and return them. The
+    /// QR Codes among them come after those that the walk read, as if made in
+    /// `attempt`: the first of these stays the first.
+    pub(crate) fn take_in(&mut self, attempt: u32) -> Vec<Read> {
         let aside = std::mem::take(&mut self.aside);
-        for read in &aside {
-            self.collect(read.clone());
+        for read in aside.iter().cloned() {
+            self.collect(if read.by_light_rings {
+                read.moved_to(attempt)
+            } else {
+                read
+            });
         }
         aside
     }
@@ -742,7 +792,6 @@ impl ReadStore {
 
     /// Whether a read made in attempt `attempt` or later stands that the
     /// acceptance admits.
-    #[cfg(feature = "engine-rxing")]
     pub(crate) fn reads_since(&self, attempt: u32) -> bool {
         self.accepted()
             .iter()
@@ -779,12 +828,14 @@ impl ReadStore {
     }
 
     /// Where the QR-family reads that the acceptance admits lie, in original
-    /// image space: the patterns there are explained.
+    /// image space: the patterns there are explained. One read by its light rings
+    /// alone is not among them: the looks that the others leave to be taken may
+    /// read more than it.
     #[cfg(feature = "engine-qr-grid")]
     pub(crate) fn qr_places(&self) -> Vec<[Point; 4]> {
         let accepted = self.accepted().into_iter();
         accepted
-            .filter(|read| read.symbology.is_qr_family())
+            .filter(|read| read.symbology.is_qr_family() && !read.by_light_rings)
             .filter_map(|read| read.location)
             .collect()
     }
@@ -1640,7 +1691,7 @@ mod tests {
         walk.set_aside(store, 1);
         assert_eq!((walk.reconcile().len(), walk.dropped), (1, 2));
         // another walk starts with what this one still holds aside
-        let aside = walk.clone().take_in();
+        let aside = walk.clone().take_in(9);
         assert_eq!(aside.len(), 1);
         let mut next = ReadStore::seeded(Seed {
             aside,
@@ -1648,10 +1699,61 @@ mod tests {
         });
         assert!(!next.found());
         for (store, want) in [(&mut walk, 2), (&mut next, 1)] {
-            assert_eq!(store.take_in().len(), 1);
+            assert_eq!(store.take_in(9).len(), 1);
             assert_eq!(store.reconcile().len(), want);
-            assert_eq!(store.take_in().len(), 0);
+            assert_eq!(store.take_in(9).len(), 0);
         }
+        // where it was read says what it is: no other place in line
+        let ranks = walk.reconcile().into_iter().map(|own| own.rank.attempt);
+        assert!(ranks.eq([0, 3]));
+    }
+
+    /// The codes read by their light rings, once each however often they are read,
+    /// come after what the walk read, at whatever attempt. One that the walk reads
+    /// too is the walk's, with what that look adds.
+    #[test]
+    fn a_code_read_by_its_light_rings_comes_after_the_others() {
+        let bare = |n, raw| {
+            let mut read = read(n, raw, NoEci, Q, L);
+            read.parsed = true;
+            read
+        };
+        let mut walk = ReadStore::default();
+        walk.wait(bare(0, b"bare"));
+        walk.wait(bare(0, b"both"));
+        walk.collect(read(1, b"both", NoEci, X, L));
+        walk.wait(bare(2, b"bare"));
+        walk.collect(read(3, b"late", NoEci, X, R));
+        assert_eq!(walk.reconcile().len(), 2);
+        assert!(walk.reads_since(3) && !walk.reads_since(4));
+        assert_eq!(walk.take_in(5).len(), 2);
+        assert_eq!(walk.dropped, 0);
+        // where it lies hides nothing from the looks after the walk
+        #[cfg(feature = "engine-qr-grid")]
+        assert_eq!(walk.qr_places().len(), 2);
+        let read = walk.reconcile();
+        let told: Vec<_> = read
+            .iter()
+            .map(|own| (&own.key.raw[..], own.rank.attempt, &own.engines[..]))
+            .collect();
+        assert_eq!(
+            told,
+            [
+                (&b"both"[..], 1, &[X, Q][..]),
+                (b"late", 3, &[X]),
+                (b"bare", 5, &[Q]),
+            ]
+        );
+    }
+
+    /// As many wait as a walk may hold, and the rest is counted.
+    #[test]
+    fn the_reads_that_wait_are_bounded() {
+        let mut walk = ReadStore::default();
+        for n in 0..=u32::try_from(MAX_DISTINCT_READS).unwrap() {
+            walk.wait(read(n, &n.to_be_bytes(), NoEci, Q, L));
+        }
+        assert_eq!((walk.aside.len(), walk.dropped), (MAX_DISTINCT_READS, 1));
     }
 
     #[test]

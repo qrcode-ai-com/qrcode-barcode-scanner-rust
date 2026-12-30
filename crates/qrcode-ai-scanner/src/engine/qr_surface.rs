@@ -1028,7 +1028,7 @@ mod tests {
             let image = Bitmap::new(page.width, &page.black);
             let left = qr_grids::find_again(image, Ends::NEVER, u64::MAX, &[], |_| false);
             assert_eq!(left.patterns.len(), 3, "version {version}");
-            let (reads, cut) =
+            let (reads, _, cut) =
                 qr_grid_engine::read_near(&luma, u64::MAX, &left.patterns, &[], Ends::NEVER);
             let raws: Vec<_> = reads.iter().map(|read| &read.raw).collect();
             assert_eq!((raws, cut), (vec![&code.text], false), "version {version}");

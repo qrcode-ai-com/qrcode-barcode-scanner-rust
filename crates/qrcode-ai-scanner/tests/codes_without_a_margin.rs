@@ -15,9 +15,13 @@
 )]
 
 use qrcode::{Color, EcLevel, QrCode, Version};
-use qrcode_barcode_scanner::{Hint, ImageInput, ScanProfile, ScanReport, Scanner, ScoreDepth};
+use qrcode_barcode_scanner::{
+    EngineKind, Hint, ImageInput, ScanProfile, ScanReport, Scanner, ScoreDepth,
+};
 
 const TEXT: &str = "https://qrcode-ai.com";
+/// The corners of a code whose place no test asks.
+const PLACE: [(f64, f64); 4] = [(0.0, 0.0); 4];
 /// Pixels of the ground around a code.
 const GROUND: f64 = 40.0;
 
@@ -33,6 +37,7 @@ struct Picture {
 /// `degrees`, in the grays of its ink, its paper and the ground around it.
 #[derive(Clone, Copy, Debug)]
 struct Print {
+    text: &'static str,
     version: i16,
     module: f64,
     degrees: f64,
@@ -44,6 +49,7 @@ struct Print {
 }
 
 const PRINT: Print = Print {
+    text: TEXT,
     version: 3,
     module: 6.0,
     degrees: 0.0,
@@ -56,13 +62,19 @@ const PRINT: Print = Print {
 /// The picture of `print`, each pixel the mean of the sixteen places in it.
 fn picture(print: Print) -> Picture {
     let version = Version::Normal(print.version);
-    let code = QrCode::with_version(TEXT, version, EcLevel::L).unwrap();
-    let modules = code.width() as f64;
+    let code = QrCode::with_version(print.text, version, EcLevel::L).unwrap();
+    drawn(print, &code.to_colors())
+}
+
+/// The picture of `print` with the modules of `colors` for its code.
+fn drawn(print: Print, colors: &[Color]) -> Picture {
+    let side = colors.len().isqrt();
+    let modules = side as f64;
     let half = modules * print.module / 2.0;
-    let side = (2.0 * (half * std::f64::consts::SQRT_2 + print.margin * print.module + GROUND))
+    let width = (2.0 * (half * std::f64::consts::SQRT_2 + print.margin * print.module + GROUND))
         .ceil() as usize;
     let (sin, cos) = print.degrees.to_radians().sin_cos();
-    let middle = side as f64 / 2.0;
+    let middle = width as f64 / 2.0;
     let gray_at = |x: f64, y: f64| {
         let (x, y) = (x - middle, y - middle);
         let (u, v) = (
@@ -71,7 +83,7 @@ fn picture(print: Print) -> Picture {
         );
         let inside = |at: f64, more: f64| at >= -more && at < modules + more;
         if inside(u, 0.0) && inside(v, 0.0) {
-            match code[(u as usize, v as usize)] {
+            match colors[v as usize * side + u as usize] {
                 Color::Dark => print.ink,
                 Color::Light => print.paper,
             }
@@ -81,9 +93,9 @@ fn picture(print: Print) -> Picture {
             print.ground
         }
     };
-    let gray = (0..side * side)
+    let gray = (0..width * width)
         .map(|at| {
-            let (x, y) = ((at % side) as f64, (at / side) as f64);
+            let (x, y) = ((at % width) as f64, (at / width) as f64);
             let places = (0..16).map(|k| {
                 let (dx, dy) = (f64::from(k % 4), f64::from(k / 4));
                 u32::from(gray_at(x + dx / 4.0 + 0.125, y + dy / 4.0 + 0.125))
@@ -93,11 +105,44 @@ fn picture(print: Print) -> Picture {
         .collect();
     let code = [(-half, -half), (half, -half), (half, half), (-half, half)]
         .map(|(x, y)| (middle + x * cos - y * sin, middle + x * sin + y * cos));
+    Picture { gray, width, code }
+}
+
+/// These pictures side by side, each from the top on, on a ground of the gray
+/// `ground`. The code of the first one is that of the whole.
+fn beside(pictures: &[&Picture], ground: u8) -> Picture {
+    let height = |picture: &Picture| picture.gray.len() / picture.width;
+    let heights = pictures.iter().map(|picture| height(picture));
+    let rows = 0..heights.max().unwrap();
+    let mut gray = Vec::new();
+    for y in rows {
+        for picture in pictures {
+            match picture.gray.chunks_exact(picture.width).nth(y) {
+                Some(row) => gray.extend_from_slice(row),
+                None => gray.resize(gray.len() + picture.width, ground),
+            }
+        }
+    }
     Picture {
         gray,
-        width: side,
-        code,
+        width: pictures.iter().map(|picture| picture.width).sum(),
+        code: pictures[0].code,
     }
+}
+
+/// A code of version 1 on a black ground, `module` pixels a module, that no
+/// reader reads: its marks are whole, and its format information, and two
+/// modules in three of the corner without a mark are of the other color.
+fn unreadable(module: f64) -> Picture {
+    let code = QrCode::with_version("no code", Version::Normal(1), EcLevel::L).unwrap();
+    let mut colors = code.to_colors();
+    for (at, color) in colors.iter_mut().enumerate() {
+        let (x, y) = (at % 21, at / 21);
+        if x > 8 && y > 8 && (x + 2 * y) % 3 > 0 {
+            *color = !*color;
+        }
+    }
+    drawn(Print { module, ..PRINT }, &colors)
 }
 
 fn scan(picture: &Picture, profile: &ScanProfile) -> ScanReport {
@@ -114,6 +159,15 @@ fn scan(picture: &Picture, profile: &ScanProfile) -> ScanReport {
             height as u32,
         ))
         .unwrap()
+}
+
+/// The report of `fast` with its score.
+fn judged(input: ImageInput<'_>) -> ScanReport {
+    let mut config = ScanProfile::Fast.config();
+    config.budget_ms = None;
+    let profile = ScanProfile::Custom(config);
+    let scanner = Scanner::builder().profile(profile).build();
+    scanner.scan(input).unwrap()
 }
 
 fn texts(report: &ScanReport) -> Vec<&str> {
@@ -194,8 +248,7 @@ fn a_code_without_a_margin_scores_low_and_says_why() {
     let scored = |print: Print| {
         let Picture { gray, width, .. } = picture(print);
         let side = width as u32;
-        let scanner = Scanner::builder().profile(ScanProfile::Fast).build();
-        let report = scanner.scan(ImageInput::luma8(&gray, side, side)).unwrap();
+        let report = judged(ImageInput::luma8(&gray, side, side));
         assert_eq!(texts(&report), [TEXT], "{print:?}");
         let score = report.score.unwrap();
         let is_clear = score.structural.unwrap().quiet_zone_ok;
@@ -262,24 +315,11 @@ fn light_rings_of_no_code_give_nothing() {
             *gray = 255;
         }
     }
-    let both: Vec<u8> = (0..height)
-        .flat_map(|y| {
-            [
-                &rings[y * width..][..width],
-                &code.gray[y * width..][..width],
-            ]
-            .concat()
-        })
-        .collect();
     let alone = Picture {
         gray: rings,
         ..picture(PRINT)
     };
-    let both = Picture {
-        gray: both,
-        width: 2 * width,
-        code: code.code,
-    };
+    let both = beside(&[&alone, &code], 0);
     for profile in &PROFILES {
         assert_eq!(texts(&scan(&alone, profile)), [""; 0], "{profile:?}");
         assert_eq!(texts(&scan(&both, profile)), [TEXT], "{profile:?}");
@@ -311,4 +351,117 @@ fn a_code_among_light_letters_is_read() {
     for profile in &PROFILES {
         assert_eq!(texts(&scan(&page, profile)), [TEXT], "{profile:?}");
     }
+}
+
+/// Each code of a picture takes no share of the look from the next one, however
+/// large the picture makes it.
+#[test]
+fn two_codes_on_one_ground_are_read() {
+    let other = "https://qrcode-ai.com/two";
+    for module in [3.0, 5.0, 8.0] {
+        for ground in [0, 45] {
+            let [one, two] = [TEXT, other].map(|text| {
+                picture(Print {
+                    text,
+                    module,
+                    ground,
+                    ..PRINT
+                })
+            });
+            let both = beside(&[&one, &two], ground);
+            for profile in &PROFILES {
+                let report = scan(&both, profile);
+                let mut read = texts(&report);
+                read.sort_unstable();
+                assert_eq!(read, [TEXT, other], "{module} {ground} {profile:?}");
+            }
+        }
+    }
+}
+
+/// What a scan read before, and in which order, it still reads: a code without a
+/// margin comes after the others, at whatever stage they are read.
+#[test]
+fn a_code_without_a_margin_comes_after_the_others() {
+    let bare = picture(PRINT);
+    // the first reads as it is; the paper of the other one is dark, and it reads
+    // at the end of the walk of `fast` and at a late stage of the one of `full`
+    let (white, faint) = ("https://qrcode-ai.com/white", "https://qrcode-ai.com/faint");
+    let label = |text, ink, paper| {
+        picture(Print {
+            text,
+            margin: 6.0,
+            ink,
+            paper,
+            ..PRINT
+        })
+    };
+    let pictures = [label(white, 0, 255), label(faint, 60, 100)];
+    for (label, text) in pictures.iter().zip([white, faint]) {
+        for profile in [ScanProfile::Fast, ScanProfile::Full] {
+            let alone = scan(label, &profile);
+            assert_eq!(texts(&alone), [text], "the premise, {profile:?}");
+            let both = scan(&beside(&[&bare, label], 0), &profile);
+            assert_eq!(texts(&both), [text, TEXT], "{profile:?}");
+        }
+    }
+}
+
+/// The grids that light rings make and that do not read are no codes to rescue:
+/// the damaged code beside them, whose grid the correction alone does not read,
+/// is rescued as it is without them.
+#[test]
+fn light_rings_take_no_rescue_from_a_damaged_code() {
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../fixtures/degraded/logo-occluded-rescue.png"
+    );
+    let damaged = image::open(path).unwrap().into_luma8();
+    let (width, height) = damaged.dimensions();
+    // light on dark: it has its margin on the black ground of the others
+    let gray: Vec<u8> = damaged.iter().map(|&gray| 255 - gray).collect();
+    let damaged = Picture {
+        width: gray.len() / height as usize,
+        gray,
+        code: PLACE,
+    };
+    assert_eq!(damaged.width, width as usize);
+    let grids: Vec<_> = (0..6).map(|_| unreadable(4.0)).collect();
+    let mut all: Vec<&Picture> = grids.iter().collect();
+    assert_eq!(texts(&scan(&beside(&all, 0), &ScanProfile::Full)), [""; 0]);
+    all.push(&damaged);
+    let report = scan(&beside(&all, 0), &ScanProfile::Full);
+    assert_eq!(texts(&report), ["https://qrcode-ai.com/rescue-pin"]);
+    assert_eq!(report.detections[0].engines, [EngineKind::Rescue]);
+}
+
+/// A code with nothing but transparent pixels around it. Its paper is light, so
+/// the scan lays it on black first, where its rings alone show it. It is laid on
+/// white all the same, where it reads in its margin, and is judged there.
+#[test]
+fn a_transparent_code_is_judged_over_the_ground_that_gives_it_a_margin() {
+    let Picture { gray, width, code } = picture(Print {
+        ink: 45,
+        module: 8.0,
+        ..PRINT
+    });
+    let (left, top) = code[0];
+    let (right, bottom) = code[2];
+    let pixels = gray.iter().enumerate().flat_map(|(at, &gray)| {
+        let (x, y) = ((at % width) as f64 + 0.5, (at / width) as f64 + 0.5);
+        let inside = x > left && x < right && y > top && y < bottom;
+        [gray, gray, gray, 255 * u8::from(inside)]
+    });
+    let pixels: Vec<u8> = pixels.collect();
+    let side = width as u32;
+    let report = judged(ImageInput::rgba8(&pixels, side, side));
+    assert_eq!(texts(&report), [TEXT]);
+    let alpha = report.alpha.as_ref().unwrap();
+    assert_eq!(
+        (&alpha.background[..], alpha.fallback_used),
+        ("white", true)
+    );
+    let score = report.score.unwrap();
+    assert!(score.value > 80, "{}", score.value);
+    assert_eq!(report.hints, []);
 }

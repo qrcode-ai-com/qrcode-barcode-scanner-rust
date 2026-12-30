@@ -4,14 +4,15 @@
 //! around the stone.
 
 use std::cmp::Reverse;
-use std::collections::HashSet;
 
-use super::{Bitmap, Crossed, Grid, Perspective, Point, Run, Search, Stone, charge};
+use super::{Bitmap, Crossed, Grid, Perspective, Point, Run, Search, Stone, Work, charge};
 
-/// Pixels the look for such codes may take for each pixel of the image, of
-/// those that finding and reading the others leave. A code that fills its
-/// image takes under two. A page of light letters on a dark ground, where every
-/// `o` looks like one of its patterns, takes them all.
+/// Pixels the look for such codes may take for each pixel of the image, past
+/// those of the other looks: enough to find the patterns of the codes of an
+/// image. A grid of theirs counts for more than that where it fills the image:
+/// it is read all the same, and the others are looked for after it when it does
+/// ([`Work::give_back`]). A page of light letters on a dark ground, where every
+/// `o` looks like one of these patterns, takes them all.
 const WORK_AN_OPEN_PIXEL: u64 = 4;
 
 /// The modules of a pattern that may be of the wrong color, of its 49.
@@ -57,7 +58,7 @@ pub(super) struct Open {
     y: u32,
 }
 
-impl Search<'_> {
+impl<'b> Search<'b> {
     /// Keeps the stone row `y` crosses at `crossed` for [`Search::shown_open`],
     /// once, when it is as large as it is wide there: a square of three
     /// modules, turned or seen from the side.
@@ -91,23 +92,30 @@ impl Search<'_> {
     }
 
     /// Shows `each` the grids that the kept stones make, with one another and
-    /// with the patterns of `stones`, which no grid took. `stones` loses those
-    /// of what reads. The patterns found here are given to no other look: a
-    /// letter can look like one of them, and a page is full of letters. The
-    /// largest are tried first, before the letters around a code.
-    pub(super) fn shown_open(&mut self, stones: &mut Vec<Stone>, each: impl FnMut(&Grid) -> bool) {
+    /// with the patterns of `stones`, which no grid took. The patterns found here
+    /// are given to no other look: a letter can look like one of them, and a page
+    /// is full of letters. The largest are tried first, before the letters around
+    /// a code. The looks that follow go on as if this one had not been made, with
+    /// the same patterns and as many pixels: it has a count of its own, given
+    /// back when there was something to look at.
+    pub(super) fn shown_open(
+        &mut self,
+        stones: &[Stone],
+        each: impl FnMut(&Grid) -> bool,
+    ) -> Option<Work<'b>> {
         let open = std::mem::take(&mut self.open);
-        let Some(luma) = self.image.luma else {
-            return;
-        };
+        let luma = self.image.luma?;
         if open.is_empty() || self.work.is_past() {
-            return;
+            return None;
         }
-        let most = self.work.most;
         let pixels = self.image.black.len() as u64;
-        self.work.leave(WORK_AN_OPEN_PIXEL.saturating_mul(pixels));
+        let own = Work {
+            most: WORK_AN_OPEN_PIXEL.saturating_mul(pixels),
+            ..Work::of(0, self.work.ends)
+        };
+        let others = std::mem::replace(&mut self.work, own);
         let mut darkest = u8::MAX;
-        let mut patterns = stones.clone();
+        let mut patterns = stones.to_vec();
         for at in open {
             if self.work.is_past() {
                 break;
@@ -124,31 +132,36 @@ impl Search<'_> {
             let mut inked = Search::of(self.image, self.work.ends);
             inked.image.black = &black;
             inked.work = self.work;
-            inked.shown_together(&mut patterns, each);
-            self.work.goes_on(&inked.work);
-            let left: HashSet<_> = patterns.iter().map(place).collect();
-            stones.retain(|stone| left.contains(&place(stone)));
+            inked.shown_together(patterns, each);
+            let Work { done, cut, .. } = inked.work;
+            (self.work.done, self.work.cut) = (done, cut);
         }
-        self.work.most = most;
+        Some(std::mem::replace(&mut self.work, others))
     }
 
-    /// Shows `each` the grids that `patterns` make, which lose those of what
-    /// reads.
-    fn shown_together(&mut self, patterns: &mut Vec<Stone>, mut each: impl FnMut(&Grid) -> bool) {
-        let groups = self.groups(patterns);
-        self.work.release();
-        for group in groups {
-            if self.work.is_cut() {
-                break;
-            }
-            let Some(grid) = self.grid(&group) else {
-                continue;
-            };
-            self.work
-                .add(charge(grid.modules.size(), self.image.height));
-            if each(&grid) {
-                let read = group.map(|stone| place(&stone));
-                patterns.retain(|stone| !read.contains(&place(stone)));
+    /// Shows `each` the grids that `patterns` make, without those of what reads,
+    /// until none of the grids they still make does.
+    fn shown_together(&mut self, mut patterns: Vec<Stone>, mut each: impl FnMut(&Grid) -> bool) {
+        let mut goes_on = true;
+        while std::mem::take(&mut goes_on) {
+            let groups = self.groups(&patterns);
+            self.work.release();
+            for group in groups {
+                if self.work.is_cut() {
+                    return;
+                }
+                let Some(grid) = self.grid(&group) else {
+                    continue;
+                };
+                let grid = Grid { open: true, ..grid };
+                let took = charge(grid.modules.size(), self.image.height);
+                self.work.add(took);
+                if each(&grid) {
+                    self.work.give_back(took);
+                    let read = group.map(|stone| place(&stone));
+                    patterns.retain(|stone| !read.contains(&place(stone)));
+                    goes_on = true;
+                }
             }
         }
     }
@@ -527,15 +540,13 @@ mod tests {
         assert!(search.finder_patterns().is_empty());
         assert_eq!(search.open.len(), 60 * 60);
         let (before, most) = (search.work.done, search.work.most);
-        let mut stones = Vec::new();
-        search.shown_open(&mut stones, |_| false);
-        let done = search.work.done - before;
-        let share = WORK_AN_OPEN_PIXEL * (side * side) as u64;
-        assert!(done > share / 2, "{done} of {share}");
-        assert!(done <= share, "{done} of {share}");
-        // what comes after has the rest, and is asked for its time as before
-        assert!(search.work.next <= search.work.done + WORK_A_QUESTION);
-        assert_eq!(search.work.most, most);
+        let mut own = search.shown_open(&[], |_| false).unwrap();
+        assert_eq!(own.most, WORK_AN_OPEN_PIXEL * (side * side) as u64);
+        assert!(own.is_past() && !own.cut, "{} of {}", own.done, own.most);
+        // what comes after has as much as without it, and is asked for its time
+        // as then
+        assert_eq!((search.work.done, search.work.most), (before, most));
+        assert!(search.work.next <= before + WORK_A_QUESTION);
     }
 
     /// How far a light ring is looked for is said by the width of the stone on

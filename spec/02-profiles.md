@@ -123,8 +123,9 @@ a large one needs `fast` or `full`.
   tried together, where each grid they give also counts for its settling
   and its reading, both ways round, and up to 72 of what is left of them
   for the codes on surfaces that are not flat and for the second look at an
-  image, which come last, and up to four of it for the codes with no light
-  margin on a dark ground, before them, 07-pipeline.md
+  image, which come last; and up to four more, taken from none of these, for the
+  codes with no light margin on a dark ground, one that reads left out of the
+  count; 07-pipeline.md
   property 6; counted and not timed, so the same
   image gives an unbounded scan the same grids on every machine; past it the
   grids found so

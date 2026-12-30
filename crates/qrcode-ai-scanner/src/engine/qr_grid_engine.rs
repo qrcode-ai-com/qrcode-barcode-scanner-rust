@@ -33,6 +33,9 @@ use crate::rescue::{Margin, Rederived, RescueCandidate};
 pub(super) struct Pass {
     /// The grids read.
     pub(super) found: Vec<RawDetection>,
+    /// Those read by the light rings of their patterns alone
+    /// ([`qr_grids::Grid::open`]).
+    pub(super) aside: Vec<RawDetection>,
     /// The S5 rescue inputs: the grids found but not read whose format
     /// information reads, and those read past the Annex B reserve.
     pub(super) rescue: Vec<RescueCandidate>,
@@ -41,6 +44,9 @@ pub(super) struct Pass {
     pub(super) refused: Vec<Refusal>,
     /// The scan ended before the pass did: grids may be missing.
     pub(super) cut: bool,
+    /// It ended the look for the codes with no margin on a dark ground
+    /// ([`Left::is_late`]).
+    pub(super) late: bool,
 }
 
 /// rqrr's binarization of a luma plane, `true` where it paints a pixel
@@ -211,11 +217,18 @@ pub(super) fn read(image: Bitmap<'_>) -> Pass {
 pub(super) fn read_flat<'b>(image: Bitmap<'b>, ends: Ends<'b>) -> (Pass, Left<'b>) {
     let mut pass = Pass {
         found: Vec::new(),
+        aside: Vec::new(),
         rescue: Vec::new(),
         refused: Vec::new(),
         cut: false,
+        late: false,
     };
     let left = qr_grids::find(image, ends, |grid| {
+        // a letter looks like one of these patterns: a grid of theirs that does
+        // not read is no code to rescue, and refuses nothing
+        if grid.open {
+            return show(&mut pass.aside, late_read(grid, None));
+        }
         match decide(&grid.modules) {
             Decision::Read {
                 way,
@@ -252,6 +265,7 @@ pub(super) fn read_flat<'b>(image: Bitmap<'b>, ends: Ends<'b>) -> (Pass, Left<'b
         }
     });
     pass.cut = left.is_cut();
+    pass.late = left.is_late();
     (pass, left)
 }
 
@@ -335,7 +349,8 @@ pub(super) fn read_all(image: Bitmap<'_>) {
 /// where a pixel is held to what stands right around it ([`binarize_near`]),
 /// then with no light above the paper of the `patterns` still in no code
 /// ([`without_the_lamp`]), for `most` pixels in all and outside the codes read,
-/// whose corners `read` holds. `true` when `ends` ended the scan first.
+/// whose corners `read` holds. Those read by the light rings of their patterns
+/// alone come apart ([`Pass::aside`]). `true` when `ends` ended the scan first.
 ///
 /// What stands right around a pixel may put every pattern in a code. A lamp
 /// hides another code all the same, patterns and all, so the paper is then the
@@ -346,16 +361,18 @@ pub(super) fn read_near(
     patterns: &[qr_grids::Stone],
     read: &[[Point; 4]],
     ends: Ends<'_>,
-) -> (Vec<RawDetection>, bool) {
+) -> (Vec<RawDetection>, Vec<RawDetection>, bool) {
     let width = luma.width() as usize;
-    let mut found = Vec::new();
+    let (mut found, mut aside) = (Vec::new(), Vec::new());
     let near = binarize_near(luma);
     let image = Bitmap::new(width, &near).with(luma.data());
     let rest = qr_grids::find_again(image, ends, most, read, |grid| {
-        show(&mut found, late_read(grid, None))
+        let to = if grid.open { &mut aside } else { &mut found };
+        show(to, late_read(grid, None))
     });
+    let late = rest.cut || rest.late;
     if rest.cut || rest.work() == 0 {
-        return (found, rest.cut);
+        return (found, aside, late);
     }
     let known: Vec<_> = read
         .iter()
@@ -369,14 +386,15 @@ pub(super) fn read_near(
     let all_read = outside(&known[..]).next().is_none();
     let told = outside(if all_read { read } else { &known });
     let Some(even) = without_the_lamp(luma, told) else {
-        return (found, false);
+        return (found, aside, late);
     };
     let black = binarize(&even);
     let image = Bitmap::new(width, &black).with(even.data());
     let rest = qr_grids::find_again(image, ends, rest.work(), &known, |grid| {
-        show(&mut found, late_read(grid, None))
+        let to = if grid.open { &mut aside } else { &mut found };
+        show(to, late_read(grid, None))
     });
-    (found, rest.cut)
+    (found, aside, late || rest.cut || rest.late)
 }
 
 /// An image with nothing much lighter than the paper of these finder
@@ -1388,6 +1406,7 @@ pub(super) mod tests {
                 colors[row * 25 + column] == qrcode::Color::Dark
             }),
             flat: true,
+            open: false,
         }
     }
 
@@ -1797,7 +1816,8 @@ pub(super) mod tests {
         first.extend(bent);
         let read: Vec<_> = first.iter().filter_map(|read| read.location).collect();
         let second = (!rest.patterns.is_empty())
-            .then(|| read_near(luma, rest.work(), &rest.patterns, &read, ends));
+            .then(|| read_near(luma, rest.work(), &rest.patterns, &read, ends))
+            .map(|(found, _, cut)| (found, cut));
         (first, second)
     }
 
@@ -1954,7 +1974,7 @@ pub(super) mod tests {
                 cancelled: &cancelled,
                 ..Ends::NEVER
             };
-            let (reads, cut) = read_near(luma, u64::MAX, &patterns, &[], ends);
+            let (reads, _, cut) = read_near(luma, u64::MAX, &patterns, &[], ends);
             (reads.len(), cut)
         };
         assert_eq!(until(&luma, u32::MAX), (1, false));
@@ -1978,7 +1998,7 @@ pub(super) mod tests {
         let (near, _) = passed(&luma, &binarize_near(&luma), u64::MAX);
         assert_eq!(near, [b"small"]);
         assert!(without_the_lamp(&luma, patterns.iter()).is_none());
-        let (reads, cut) = read_near(&luma, u64::MAX, &patterns, &[], Ends::NEVER);
+        let (reads, _, cut) = read_near(&luma, u64::MAX, &patterns, &[], Ends::NEVER);
         let mut raws: Vec<_> = reads.into_iter().map(|read| read.raw).collect();
         raws.sort();
         assert_eq!(

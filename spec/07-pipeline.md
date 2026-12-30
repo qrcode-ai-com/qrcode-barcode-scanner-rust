@@ -187,27 +187,36 @@ Normative properties:
      read and no refusal: it is an input of S5, as sampled, when its format
      information decodes there.
 
-     A finder pattern is looked for as a dark ring around a light one around
-     a dark stone. A code printed to the edge of a dark ground, with no light
-     margin, melts its dark rings into that ground, and what is whole of each
-     is the light ring. So once the grids above have been read, each stone
-     that a row crosses with a module of light on both sides, and that is in
-     no dark ring of its own, is looked at once. The pixels lighter than the
-     gray halfway from that stone to that light form one region, from the
-     lightest one of the row on, which has to end within twice the width of the
-     stone from its middle. The square laid on its four sides, a module wider on
-     each, holds the colors of a finder pattern but for four of its 49 modules
-     at most. These patterns make grids with one another and with those that
-     no grid took, the largest first. A pixel is dark there where the bitmap
-     says so, and where it is no lighter than the darkest of the grays a
-     quarter of the way from each stone to its light: the threshold calls
-     an even black ground light. The grids are read as above, in every attempt.
-     The look takes four pixels for each one of the image at most, which a page
-     of light letters on a dark ground does: an `o` looks like one of these
-     patterns. So none of them is left for what follows, which has the
-     patterns with a dark ring of their own that no grid took, as before. The
-     score cells and probes take no such look: they say how a code reads
-     without what is recovered here.
+     A finder pattern is looked for as a dark ring around a light one around a
+     dark stone. A code printed to the edge of a dark ground, with no light
+     margin, melts its dark rings into that ground, and what is whole of each is
+     the light ring. So once the grids above have been read, each stone that a
+     row crosses with a module of light on both sides, and that is in no dark
+     ring of its own, is looked at once. The pixels lighter than the gray
+     halfway from that stone to that light form one region, from the lightest
+     one of the row on, which has to end within twice the width of the stone
+     from its middle. The square laid on its four sides, a module wider on each,
+     holds the colors of a finder pattern but for four of its 49 modules at
+     most. These patterns make grids with one another and with those that no
+     grid took, the largest first. A pixel is dark there where the bitmap says
+     so, and where it is no lighter than the darkest of the grays a quarter of
+     the way from each stone to its light: the threshold calls an even black
+     ground light. The grids are read as above, in every attempt. The look takes
+     four pixels for each one of the image at most, and none from the other
+     looks: what a grid that reads took is given back, and the one that goes
+     past the bound is still read. A page of light letters on a dark ground
+     takes them all: an `o` looks like one of these patterns. So a grid that
+     does not read is no input of S5 and refuses nothing. What follows in the
+     attempt goes on as if this look had not been made: it is given none of
+     these patterns, and all those with a dark ring of their own that no grid
+     above took, whether one of these grids reads them or not. A read with a
+     correction margin of zero or more (§ Acceptance) waits for the end of the
+     walk, which goes on as if it had not been made: no stage, no look and no
+     walk over the opposite background is left out for it, its patterns count as
+     in no code read for the second look at an image and for the one of property
+     10, and it is published after the QR Codes that the walk read. The score
+     cells and probes take no such look: they say how a code reads without what
+     is recovered here.
 
      Outside S4, score cells and probes, and once both engines have read
      the image, a grid that gave no read with a correction margin of
@@ -506,6 +515,11 @@ Normative properties:
    `pyramid` is off, when `pyramid_side` is 224 or less, or under a `formats`
    list without a QR-family symbology. Nor is it read by a walk that never
    started, or by one its first stage ended (it read a barcode at once).
+
+   A QR Code that the stages read by the light rings of its patterns alone
+   (property 1) is none of the matrix codes meant here: the copy is read all the
+   same, and one that the copy reads so waits for the end of the walk like
+   those of the stages.
 
    A transparent input's walk over the opposite background comes before what
    the first walk's small copy read, and publishes instead of it when it finds
