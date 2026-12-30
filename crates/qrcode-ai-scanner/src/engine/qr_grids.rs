@@ -694,6 +694,8 @@ struct Search<'b> {
     ways: HashMap<[i32; 4], usize>,
     /// The stones met whose dark ring is no region of its own, each once.
     open: Vec<open::Open>,
+    /// What following these stones took, in the count of their own look.
+    asked: u64,
     work: Work<'b>,
 }
 
@@ -707,6 +709,7 @@ impl<'b> Search<'b> {
             spare: None,
             ways: HashMap::new(),
             open: Vec::new(),
+            asked: 0,
             work: Work::of(pixels, ends),
         }
     }

@@ -287,8 +287,8 @@ pub(crate) struct EngineOutcome {
     /// Every detection from every engine (deduplication is the ladder's job).
     pub detections: Vec<RawDetection>,
     /// The QR Codes that `qr_grid` read by the light rings of their finder
-    /// patterns alone (07-pipeline property 1). Nothing asks for them while a
-    /// walk goes on: it reads what it would without them.
+    /// patterns alone (07-pipeline property 1). Nothing asks for them before the
+    /// end of the scan: it reads what it would without them.
     pub aside: Vec<RawDetection>,
     /// Grids found and NOT read (their format information reads, no way
     /// round error-corrects), and those read past the Annex B reserve — the

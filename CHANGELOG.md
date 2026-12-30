@@ -55,19 +55,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   - of 366 drawn codes without a margin, on grounds from black to dark gray, even,
     shaded or grainy, turned, seen from the side and blurred, `frame` read 69 and
     now reads 306, `fast` 74 and 333, `full` 189 and 360. No other text came out;
-  - what was read before is still read: a scan goes on as if it had not seen such
-    a code, for as long as it did, then adds it after the other QR Codes. They
-    come before the barcodes of the picture, as always. A transparent picture is
-    still laid on the ground that gives its code a margin, and judged there;
-  - the score says how a code reads without this, as before. Such a code has a
-    low one, down to 0 on a black ground, because another reader may not read
-    it. Where the missing margin can be measured, `quiet_zone_ok` is false and the
-    hint `restore_quiet_zone` comes with it;
-  - a code that was read already, by the reader that says nothing of its
-    structure, can now be read by the other one too. It then has a `structural`,
-    a `uec` and an `iso15415` where they were null, and what they show can lower
-    its score, as it does for any other code: 60 at most where the margin is
-    missing or too thin. No other score moves;
+  - what was read before is still read, first, with the same score. A scan does
+    all that it did, then adds such a code at the end of its report, after the
+    barcodes too, as far as the 16 places of a report go. One whose text was read
+    already is not added, so it is no other copy in `occurrences`;
+  - where the picture holds nothing else, the code is judged. The score says how a
+    code reads without this, as before, so it is low, down to 0 on a black ground,
+    because another reader may not read it. Where the missing margin can be
+    measured, `quiet_zone_ok` is false and the hint `restore_quiet_zone` comes
+    with it;
   - the outline of the code is the one of its modules, as for any other.
 - **The `full` profile reads small codes in large photographs.** A picture of
   more than 2,048 pixels a side is made smaller before the readers see it, and a

@@ -202,21 +202,25 @@ Normative properties:
      so, and where it is no lighter than the darkest of the grays a quarter of
      the way from each stone to its light: the threshold calls an even black
      ground light. The grids are read as above, in every attempt. The look takes
-     four pixels for each one of the image at most, and none from the other
+     five pixels for each one of the image at most, and none from the other
      looks: what a grid that reads took is given back, and the one that goes
      past the bound is still read. A page of light letters on a dark ground
      takes them all: an `o` looks like one of these patterns. So a grid that
-     does not read is no input of S5 and refuses nothing. What follows in the
-     attempt goes on as if this look had not been made: it is given none of
-     these patterns, and all those with a dark ring of their own that no grid
-     above took, whether one of these grids reads them or not. A read with a
-     correction margin of zero or more (§ Acceptance) waits for the end of the
-     walk, which goes on as if it had not been made: no stage, no look and no
-     walk over the opposite background is left out for it, its patterns count as
-     in no code read for the second look at an image and for the one of property
-     10, and it is published after the QR Codes that the walk read. The score
-     cells and probes take no such look: they say how a code reads without what
-     is recovered here.
+     does not read is no input of S5 and refuses nothing, and what follows in the
+     attempt is given all the patterns with a dark ring of their own that no grid
+     above took.
+
+     A read of this look with a correction margin of zero or more (§ Acceptance)
+     is kept apart, and nothing asks for it before the end of the scan: every
+     stage, every look, the walk over the opposite background, the small copy of
+     property 9 and the judgment are what they are without it. The last step of
+     the scan, after the look of property 12, adds these QR Codes to the report:
+     those of the walk whose background the report keeps, after all the other
+     detections, barcodes included, and while there are fewer than 16. One whose
+     content is among the detections is left out, and is none of its copies. The
+     first of them is the primary detection where the scan read nothing else, and
+     is judged then, in the time that is left. The score cells and probes take no
+     such look: they say how a code reads without what is recovered here.
 
      Outside S4, score cells and probes, and once both engines have read
      the image, a grid that gave no read with a correction margin of
@@ -410,7 +414,8 @@ Normative properties:
    01-report rule 1d; none parsed → not observed). Each detection's content
    is interpreted once: located → `eci` entries; signalled → `eci: []`;
    otherwise no key; FNC1 first/second → `fnc1`. At most 16 detections are
-   published: QR family first, then by earliest read.
+   published: QR family first, then by earliest read, then the QR Codes read by
+   light rings alone (property 1).
 
    Each published detection then groups its reads' footprints into
    occurrences (01-report § Occurrences). An unparsed QR Code read that
@@ -515,11 +520,6 @@ Normative properties:
    `pyramid` is off, when `pyramid_side` is 224 or less, or under a `formats`
    list without a QR-family symbology. Nor is it read by a walk that never
    started, or by one its first stage ended (it read a barcode at once).
-
-   A QR Code that the stages read by the light rings of its patterns alone
-   (property 1) is none of the matrix codes meant here: the copy is read all the
-   same, and one that the copy reads so waits for the end of the walk like
-   those of the stages.
 
    A transparent input's walk over the opposite background comes before what
    the first walk's small copy read, and publishes instead of it when it finds
@@ -803,13 +803,13 @@ Normative properties:
    reader cuts dark from light by the light around a pixel. Beside a label that
    is not white, that light is the paper's: the label's own margin comes out as
    dark as its ink, the frames of its finder patterns melt into it, and no reader
-   finds a pattern there, but for some by their light rings (property 6). A label
-   of about half the light of the paper is often lost so, and one of two thirds of
-   it is lost at some sizes. A walk that read nothing goes on to the stages that
-   would show it; one that read the same code on a white label has stopped. So a
-   scan that has read something, in every profile that plans S2, asks its working
-   plane for such codes, after every stage, every judgment and the looks of
-   properties 6, 10 and 11, and before the one of property 12.
+   finds a whole pattern there. A label of about half the light of the
+   paper is always lost so, and one of two thirds of it is lost at some sizes. A
+   walk that read nothing goes on to the stages that would show it; one that read
+   the same code on a white label has stopped. So a scan that has read something,
+   in every profile that plans S2, asks its working plane for such codes, after
+   every stage, every judgment and the looks of properties 6, 10 and 11, and
+   before the one of property 12.
 
    - *What it asks.* A finder pattern says by itself what its ink and its ground
      are: the ring between its middle and its frame is ground, whatever lies

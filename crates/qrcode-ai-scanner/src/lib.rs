@@ -346,6 +346,8 @@ impl Scanner {
             ladder::LadderOutcome::look_closer,
             ladder::LadderOutcome::look_at_grounds,
             ladder::LadderOutcome::look_finer,
+            // no look: the codes with no light margin that all of these met
+            ladder::LadderOutcome::add_without_margin,
         ] {
             if look(&mut outcome, &planes.luma, cancel, deadline)? {
                 judged = self.judge(

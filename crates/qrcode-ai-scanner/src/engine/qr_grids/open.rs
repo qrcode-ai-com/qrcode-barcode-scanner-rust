@@ -13,7 +13,7 @@ use super::{Bitmap, Crossed, Grid, Perspective, Point, Run, Search, Stone, Work,
 /// it is read all the same, and the others are looked for after it when it does
 /// ([`Work::give_back`]). A page of light letters on a dark ground, where every
 /// `o` looks like one of these patterns, takes them all.
-const WORK_AN_OPEN_PIXEL: u64 = 4;
+const WORK_AN_OPEN_PIXEL: u64 = 5;
 
 /// The modules of a pattern that may be of the wrong color, of its 49.
 const WRONG: usize = 4;
@@ -71,7 +71,11 @@ impl<'b> Search<'b> {
             return;
         }
         let across = (crossed.light - crossed.stone) as u64;
-        let Some(stone) = self.region(crossed.stone, y) else {
+        let others = self.work.done;
+        let stone = self.region(crossed.stone, y);
+        self.asked += self.work.done - others;
+        self.work.done = others;
+        let Some(stone) = stone else {
             return;
         };
         let Some(stone) = self.known_mut(stone) else {
@@ -110,6 +114,7 @@ impl<'b> Search<'b> {
         }
         let pixels = self.image.black.len() as u64;
         let own = Work {
+            done: std::mem::take(&mut self.asked),
             most: WORK_AN_OPEN_PIXEL.saturating_mul(pixels),
             ..Work::of(0, self.work.ends)
         };

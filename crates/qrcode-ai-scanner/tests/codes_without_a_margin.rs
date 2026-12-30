@@ -254,7 +254,7 @@ fn a_code_without_a_margin_scores_low_and_says_why() {
         let is_clear = score.structural.unwrap().quiet_zone_ok;
         (score.value, is_clear, report.hints)
     };
-    for ground in [0, 45, 70] {
+    for ground in [0, 20, 45] {
         let (value, is_clear, hints) = scored(Print { ground, ..PRINT });
         assert!(value < 50 && !is_clear, "{ground}: {value}");
         assert!(

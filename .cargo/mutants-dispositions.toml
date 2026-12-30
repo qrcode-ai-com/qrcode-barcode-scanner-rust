@@ -732,7 +732,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/reconcile.rs"
-line = 293
+line = 271
 column = 43
 mutation = "replace < with <= in Read::fold"
 category = "equivalent"
@@ -744,7 +744,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/reconcile.rs"
-line = 379
+line = 357
 column = 13
 mutation = "replace / with * in same_symbol"
 category = "equivalent"
@@ -943,7 +943,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1754
+line = 1825
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -955,7 +955,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1842
+line = 1914
 column = 17
 mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
 category = "equivalent"
@@ -970,7 +970,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2514
+line = 2586
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -982,7 +982,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 3197
+line = 3269
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -1371,7 +1371,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1601
+line = 1672
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"
@@ -1521,7 +1521,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2693
+line = 2765
 column = 49
 mutation = "replace * with / in Run<'_>::small_copy"
 category = "equivalent"
@@ -1574,7 +1574,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
-line = 861
+line = 864
 column = 38
 mutation = "delete - in Search<'b>::stone"
 category = "equivalent"
@@ -1585,7 +1585,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
-line = 1645
+line = 1648
 column = 36
 mutation = "replace < with <= in Way::between"
 category = "equivalent"
@@ -1595,7 +1595,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
-line = 1656
+line = 1659
 column = 56
 mutation = "replace > with >= in Way::between"
 category = "equivalent"
@@ -1626,7 +1626,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
-line = 1677
+line = 1680
 column = 9
 mutation = "replace <impl Iterator for Way>::next -> Option<Point> with Some(Default::default())"
 category = "timeout-structural"
@@ -1636,7 +1636,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/qr_grids.rs"
-line = 1105
+line = 1108
 column = 50
 mutation = "replace < with <= in Search<'b>::fit_by_patterns"
 category = "equivalent"
@@ -1693,6 +1693,17 @@ reason = """\
   they differ only where the correlation of two rows of bytes is SAME_BARS to the last bit"""
 
 # ── timeout-structural ──────────────────────────────────────────────────────
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/ladder.rs"
+line = 2759
+column = 26
+mutation = "replace > with >= in Run<'_>::small_copy"
+category = "equivalent"
+reason = """\
+  they differ where the pass over the small copy found nothing: the reads are then those of the \
+  walk, which publishes no matrix code when this pass runs, so what is published again holds no \
+  QR Code and the next lines drop it"""
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/outline.rs"
