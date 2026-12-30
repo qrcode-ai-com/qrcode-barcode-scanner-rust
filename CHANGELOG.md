@@ -58,7 +58,11 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   - the score says how a code reads without this, as before. Such a code has a
     low one, down to 0 on a black ground, because another reader may not read
     it: on a black or a dark gray ground `quiet_zone_ok` is false, and the hint
-    `restore_quiet_zone` comes with it. No other code changes its score;
+    `restore_quiet_zone` comes with it;
+  - a code on a dark ground that was read already, by the reader that says
+    nothing of its structure, can now have a `structural` and an `iso15415`
+    where they were null. Where its margin is then found missing or too thin,
+    its score is 60 at most, as for any other code. No other score moves;
   - the outline of the code is the one of its modules, as for any other;
   - a scan ends at the first stage that reads a code. Where a picture holds such
     a code and a harder one that only a later stage reads, it can now end before
