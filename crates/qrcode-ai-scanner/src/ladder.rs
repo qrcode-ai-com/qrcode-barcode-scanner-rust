@@ -8902,6 +8902,36 @@ mod second_look {
         assert!(read.eq(["in the shade", "beside a lamp"]));
     }
 
+    /// A code read by its light rings alone leaves the second look as it was
+    /// without that read: a pattern in it may be the only one that asks for the
+    /// look, which reads another code.
+    #[test]
+    fn a_code_read_by_its_light_rings_leaves_the_second_look_to_be_taken() {
+        let dusk = at_dusk();
+        let whole = [(0.0, 0.0), (9e3, 0.0), (9e3, 9e3), (0.0, 9e3)];
+        let key = ContentKey {
+            raw: b"all over it".to_vec(),
+            eci: EciEvidence::NoEci,
+            fnc1: Fnc1::None,
+        };
+        let read = Read::new(Symbology::QrCode, key, EngineKind::QrGrid, Rank::default());
+        let read = read.at(Some(whole.map(|(x, y)| Point { x, y })));
+        for (by_light_rings, reads) in [(false, false), (true, true)] {
+            let mut outcome = walked(&dusk);
+            assert!(outcome.kept.is_some() && !outcome.store.found());
+            if by_light_rings {
+                outcome.store.wait(read.clone());
+                assert_eq!(outcome.store.take_in(1).len(), 1);
+            } else {
+                outcome.store.collect(read.clone());
+            }
+            let is_new = outcome.look_again(&dusk, &CancelToken::new(), None);
+            assert_eq!(is_new.unwrap(), reads, "{by_light_rings}");
+            let read = outcome.merged.iter().any(|one| one.text == "beside a lamp");
+            assert_eq!(read, reads, "{by_light_rings}");
+        }
+    }
+
     /// The walk over the opposite background publishes what this one had set
     /// aside too. That alone is no read of it: this walk stays the one of the
     /// scan, with what its small copy read. A matrix code that the other walk reads

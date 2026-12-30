@@ -54,7 +54,7 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   caller:
   - of 366 drawn codes without a margin, on grounds from black to dark gray, even,
     shaded or grainy, turned, seen from the side and blurred, `frame` read 69 and
-    now reads 306, `fast` 74 and 334, `full` 189 and 360. No other text came out;
+    now reads 306, `fast` 74 and 333, `full` 189 and 360. No other text came out;
   - what was read before is still read: a scan goes on as if it had not seen such
     a code, for as long as it did, then adds it after the other QR Codes. They
     come before the barcodes of the picture, as always. A transparent picture is
